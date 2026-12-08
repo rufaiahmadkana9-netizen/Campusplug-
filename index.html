@@ -51,14 +51,30 @@ body.hasnav #adminBtn,body.hasnav #privacyBtn,body.hasnav #deleteBtn,body.hasnav
 .row img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
 .row span{display:block;min-width:0;flex:1;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row i{font-style:normal;min-width:22px;border-radius:11px;background:#0B8A55;color:#fff;text-align:center;font-size:12px;line-height:22px}
-#threadHead{display:flex;gap:12px;align-items:center}#threadHead img{width:56px;height:56px;flex:none}
-#bubbles{display:flex;flex-direction:column;gap:6px;margin-top:12px}
-.msg{max-width:82%;align-self:flex-start;padding:10px 14px;border-radius:20px;background:var(--field);overflow-wrap:anywhere;white-space:pre-wrap}
-.msg.mine{align-self:flex-end;background:#0B6B45;color:#fff}
-.msg small{display:block;opacity:.75;font-size:11px}
-.msg button{width:auto;min-height:44px;margin:0;padding:0;background:none;box-shadow:none;font-size:12px;font-weight:600;text-decoration:underline;color:inherit}
-#send{position:sticky;bottom:0;display:flex;gap:8px;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:var(--bg)}
-#send button{width:auto;margin:0;padding:0 20px}
+body.inthread header,body.inthread #msg:empty{display:none}
+body.inthread main{padding:0 12px}
+#thread:not([hidden]){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;animation:slide .28s cubic-bezier(.2,.8,.2,1)}
+.bar,#send{position:sticky;z-index:5;display:flex;align-items:center;gap:8px;padding:8px;border-radius:30px;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 1px var(--edge),0 8px 24px rgba(10,40,30,.16);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+.bar{top:calc(6px + env(safe-area-inset-top))}
+#send{bottom:calc(8px + env(safe-area-inset-bottom));margin:8px 0}
+#thread .round{flex:none;width:46px;min-height:46px;margin:0;padding:0;border-radius:50%}
+#threadBack{background:transparent;color:var(--ink);box-shadow:none}
+#threadWho{justify-content:flex-start;min-width:0;margin:0;padding:0;background:none;box-shadow:none;color:var(--ink);text-align:left}
+#threadWho strong,#threadWho small{display:block;line-height:1.25}#threadWho small{font-weight:500;color:var(--soft);font-size:12px}
+.face{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;object-fit:cover;background:#0B6B45;color:#fff;font-weight:800}
+#threadHead{display:flex;align-items:center;gap:10px;align-self:center;max-width:100%;margin:10px 0;padding:6px 14px 6px 6px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);font-size:13px;font-weight:600}
+#threadHead img{width:36px;height:36px;border-radius:12px;object-fit:cover}
+#bubbles{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+.day{align-self:center;margin:10px 0 4px;font-size:12px;font-weight:600;color:var(--soft)}
+.msg{max-width:80%;align-self:flex-start;padding:8px 13px 6px;border-radius:20px 20px 20px 6px;background:var(--field);box-shadow:0 1px 2px rgba(0,0,0,.12);overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.mine{align-self:flex-end;border-radius:20px 20px 6px 20px;background:linear-gradient(160deg,#118558,#0A5E3D);color:#fff;cursor:pointer}
+.msg small{float:right;margin:7px 0 0 10px;font-size:10.5px;opacity:.7;line-height:1}
+.msg button{display:none;clear:both;width:auto;min-height:44px;margin:0;padding:0;background:none;box-shadow:none;color:inherit;font-size:13px;text-decoration:underline}
+.msg.open button{display:block}
+.msg.new{animation:pop .32s cubic-bezier(.2,1.4,.4,1)}.msg.new.mine{transform-origin:bottom right}.msg.new:not(.mine){transform-origin:bottom left}
+#send input{flex:1;min-width:0;min-height:46px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.85)}}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
 body.inthread main{padding-bottom:0}body.inthread #install{display:none!important}
 [hidden]{display:none!important}
 </style></head><body class="intro"><main>
@@ -139,11 +155,13 @@ body.inthread main{padding-bottom:0}body.inthread #install{display:none!importan
 <label for="chatSearch">Search chats</label><input id="chatSearch" type="search">
 <div id="chatList"></div></section>
 <div id="thread" hidden>
-<button id="threadBack" class="alt">Back to chats</button>
-<article id="threadHead"></article>
+<div class="bar">
+<button id="threadBack" class="round" aria-label="Back to chats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="threadWho" aria-label="View profile"></button>
+</div>
+<div id="threadHead"></div>
 <div id="bubbles" aria-live="polite"></div>
-<div id="threadActions" class="two"><div><button id="blockBtn" class="alt">Block</button></div><div><button id="reportChat" class="alt">Report</button></div></div>
-<form id="send"><input id="text" aria-label="Message" placeholder="Message" maxlength="1000" autocomplete="off"><button>Send</button></form>
+<form id="send"><input id="text" aria-label="Message" placeholder="Message" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="round" aria-label="Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
 </div>
 <button id="adminBtn" hidden>Admin: review students</button>
 <button id="privacyBtn" class="alt">Privacy notice</button>
@@ -322,6 +340,7 @@ async function extras(item, box){
   }, true));
 }
 async function openProfile(person){
+  const fromChat = current;
   say('Loading...');
   const card_ = await db.rpc('student_card', { person });
   if (card_.error) return say(card_.error.message);
@@ -361,6 +380,8 @@ async function openProfile(person){
     button('Delete my account', () => $('deleteBtn').click(), true)); }
   page(box, el('h3', 'Listings'), ...(theirs.data && theirs.data.length ? theirs.data.map(card) : [el('p', 'No listings yet.')]));
   if (person === me) { $('aCourse').value = about.course; $('aBio').value = about.bio; }
+  else safety(person, box);
+  if (fromChat) { const back = $('detail').firstChild; back.textContent = 'Back to chat'; back.onclick = () => openThread(fromChat); }
 }
 const youIcon = $('tabs').querySelector('[data-tab=you] .ic').innerHTML;
 async function loadAvatar(){
@@ -489,7 +510,7 @@ $('deleteBtn').onclick = async () => {
   await db.auth.signOut({ scope: 'local' }); history.replaceState(null, '', '#login'); say('Your account was deleted.'); route();
 };
 
-let current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
+let drawn = null, current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
 const when = t => new Date(t).toLocaleString('en-NG', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
 async function refreshChats(){
   if (!approved) return;
@@ -531,15 +552,17 @@ async function openThread(id, draft){
   if (error) return say(error.message);
   const chat = chatRows.find(c => c.id === id);
   if (!chat) return say('This chat is not available.');
-  show('thread'); current = id; other = chat.other; say('');
-  const img = picture(chat.photo_path, chat.title); img.onerror = () => img.remove();
-  const who = el('div'); who.append(el('strong', chat.other_name), el('div', chat.title));
-  $('threadHead').replaceChildren(img, who);
+  show('thread'); current = id; other = chat.other; say(''); drawn = null;
+  const face = el('span', chat.other_name.slice(0, 1).toUpperCase()); face.className = 'face';
+  const who = el('span'); who.append(el('strong', chat.other_name), el('small', 'View profile'));
+  $('threadWho').replaceChildren(face, who);
+  db.from('about').select('avatar_path').eq('id', chat.other).maybeSingle().then(({ data }) => {
+    if (data && data.avatar_path && face.isConnected) { const pic = picture(data.avatar_path, ''); pic.className = 'face'; face.replaceWith(pic); }
+  });
+  const img = picture(chat.photo_path, ''); img.onerror = () => img.remove();
+  $('threadHead').replaceChildren(img, el('span', chat.title));
   $('text').value = chat.last_body ? '' : (draft || '');
   $('bubbles').replaceChildren(el('p', 'Loading...'));
-  const blocked = await db.from('blocks').select('blocked').eq('blocked', other);
-  iBlocked = !!(blocked.data && blocked.data.length);
-  $('blockBtn').textContent = iBlocked ? 'Unblock' : 'Block';
   await loadMessages();
 }
 async function loadMessages(){
@@ -548,19 +571,35 @@ async function loadMessages(){
   if (id !== current) return;
   if (error) return say(error.message);
   const list = data.slice().reverse();
-  $('bubbles').replaceChildren(...(list.length ? list.map(m => {
-    const mine = m.sender === me, bubble = el('div'); bubble.className = mine ? 'msg mine' : 'msg';
-    bubble.append(el('div', m.body), el('small', when(m.created_at) + (mine && m.read_at ? ' · Seen' : '')));
-    if (mine) bubble.append(button('Delete', async () => {
-      if (!confirm('Delete this message?')) return;
-      const r = await db.from('messages').delete().eq('id', m.id).select();
-      if (r.error) return say(r.error.message);
-      if (!r.data.length) return say('Messages in a reported chat cannot be deleted.');
-      loadMessages();
-    }));
-    return bubble;
-  }) : [el('p', 'Say hello. Never pay before you see the item.')]));
-  scrollTo(0, document.body.scrollHeight);
+  const before = drawn, open = $('bubbles').querySelector('.open'), openId = open && open.dataset.id;
+  const nodes = [];
+  let day = '';
+  for (const m of list) {
+    const d = new Date(m.created_at), label = d.toLocaleDateString('en-NG', { weekday:'short', day:'numeric', month:'short' });
+    if (label !== day) { day = label; const head = el('div', label); head.className = 'day'; nodes.push(head); }
+    const mine = m.sender === me, bubble = el('div'); bubble.dataset.id = m.id;
+    bubble.className = 'msg' + (mine ? ' mine' : '') + (before && !before.has(m.id) ? ' new' : '') + (String(m.id) === openId ? ' open' : '');
+    bubble.append(el('span', m.body), el('small', d.toLocaleTimeString('en-NG', { hour:'2-digit', minute:'2-digit' }) + (mine ? (m.read_at ? ' · Seen' : ' · Sent') : '')));
+    if (mine) {
+      bubble.tabIndex = 0;
+      bubble.onclick = () => bubble.classList.toggle('open');
+      bubble.onkeydown = e => { if (e.key === 'Enter' && e.target === bubble) bubble.classList.toggle('open'); };
+      bubble.append(button('Delete', async e => {
+        e.stopPropagation();
+        if (!confirm('Delete this message?')) return;
+        const r = await db.from('messages').delete().eq('id', m.id).select();
+        if (r.error) return say(r.error.message);
+        if (!r.data.length) return say('Messages in a reported chat cannot be deleted.');
+        loadMessages();
+      }));
+    }
+    nodes.push(bubble);
+  }
+  const hint = el('div', 'Say hello. Never pay before you see the item.'); hint.className = 'day';
+  const added = !before || list.some(m => !before.has(m.id));
+  drawn = new Set(list.map(m => m.id));
+  $('bubbles').replaceChildren(...(nodes.length ? nodes : [hint]));
+  if (added) scrollTo(0, document.body.scrollHeight);
   if (list.some(m => m.sender !== me && !m.read_at)) { await db.rpc('mark_read', { c: id }); refreshChats(); }
 }
 $('send').onsubmit = async e => {
@@ -575,20 +614,28 @@ $('send').onsubmit = async e => {
 };
 $('threadBack').onclick = () => { say(''); openChats(); };
 $('chatSearch').oninput = drawChats;
-$('blockBtn').onclick = async () => {
-  if (!iBlocked && !confirm('Block this student? Neither of you can send messages.')) return;
-  const { error } = iBlocked ? await db.from('blocks').delete().eq('blocked', other) : await db.from('blocks').insert({ blocked: other });
-  if (error) return say(error.message);
-  iBlocked = !iBlocked; $('blockBtn').textContent = iBlocked ? 'Unblock' : 'Block';
-  say(iBlocked ? 'Blocked.' : 'Unblocked.');
-};
-$('reportChat').onclick = async () => {
-  const reason = (prompt('What is wrong? An admin will be able to read this chat.') || '').trim();
-  if (!reason) return;
-  if (reason.length < 3) return say('Please give a little more detail.');
-  const { error } = await db.from('chat_reports').insert({ chat_id: current, reason: reason.slice(0, 300) });
-  alert(!error ? 'Thank you. An admin will review it.' : error.code === '23505' ? 'You already reported this chat.' : error.message);
-};
+async function safety(person, box){
+  await refreshChats();
+  const chat = chatRows.find(c => c.other === person && c.last_body);
+  if (!chat) return;
+  const { data } = await db.from('blocks').select('blocked').eq('blocked', person);
+  let blocked = !!(data && data.length);
+  const block = button(blocked ? 'Unblock' : 'Block', async () => {
+    if (!blocked && !confirm('Block this student? Neither of you can send messages.')) return;
+    const { error } = blocked ? await db.from('blocks').delete().eq('blocked', person) : await db.from('blocks').insert({ blocked: person });
+    if (error) return say(error.message);
+    blocked = !blocked; block.textContent = blocked ? 'Unblock' : 'Block'; say(blocked ? 'Blocked.' : 'Unblocked.');
+  }, true);
+  const report = button('Report', async () => {
+    const reason = (prompt('What is wrong? An admin will be able to read your chat with this student.') || '').trim();
+    if (!reason) return;
+    if (reason.length < 3) return say('Please give a little more detail.');
+    const { error } = await db.from('chat_reports').insert({ chat_id: chat.id, reason: reason.slice(0, 300) });
+    alert(!error ? 'Thank you. An admin will review it.' : error.code === '23505' ? 'You already reported this chat.' : error.message);
+  }, true);
+  const row = el('div'); row.className = 'two'; row.append(block, report); box.append(row);
+}
+$('threadWho').onclick = () => openProfile(other);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && approved) current ? loadMessages() : refreshChats(); });
 async function loadChatReports(){
   const { data, error } = await db.from('chat_reports').select('id, reason, reporter, chats(id, title, buyer, seller, buyer_name, seller_name)').order('created_at').limit(20);
