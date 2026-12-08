@@ -85,6 +85,7 @@ body.intro header,body.intro #install{display:none!important}
 <label for="photo">Photos (up to 4)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
 <button>Publish</button>
 </form></section>
+<div class="two"><div><button id="myProfile" class="alt">My profile</button></div><div><button id="savedBtn" class="alt">Saved items</button></div></div>
 <p><strong>Stay safe:</strong> see the item or apartment before you pay anyone. CampusPlug does not handle payments yet.</p>
 <div id="list"></div>
 <button id="more" class="alt" hidden>Load more</button>
@@ -97,12 +98,13 @@ body.intro header,body.intro #install{display:none!important}
 <h2>Admin</h2>
 <label for="which">Students</label><select id="which"><option value="pending">Waiting for review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option></select>
 <div id="people"></div>
+<h3>Reported listings</h3><div id="reports"></div>
 <button id="closeAdmin" class="alt">Back to the app</button></section>
 <section id="privacy" hidden>
 <h2>Privacy notice</h2>
 <p><strong>What we collect:</strong> your email, name, university, matric number, student ID photo and selfie, and anything you post.</p>
 <p><strong>Why:</strong> to check you are a student and run the marketplace.</p>
-<p><strong>Who sees it:</strong> only CampusPlug admins see your ID, selfie and matric number. Verified students at your university see your name and listings, including your phone number. Listing photos can be opened by anyone who has their link.</p>
+<p><strong>Who sees it:</strong> only CampusPlug admins see your ID, selfie and matric number. Verified students at your university see your name and listings, including your phone number. Verified students can also see the course, bio and profile photo you choose to add. Profile and listing photos can be opened by anyone who has their link.</p>
 <p><strong>Where it is kept:</strong> with our database provider, Supabase.</p>
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
@@ -241,7 +243,79 @@ function openItem(item){
   }
   const back = el('button', 'Back to listings'); back.className = 'alt'; back.onclick = close;
   $('detail').replaceChildren(back, box); say(''); show('detail'); scrollTo(0, 0);
+  extras(item, box);
 }
+function button(text, onclick, alt){ const b = el('button', text); if (alt) b.className = 'alt'; b.onclick = onclick; return b; }
+function page(...parts){
+  $('detail').replaceChildren(button('Back to listings', () => { say(''); show('market'); loadListings(); }, true), ...parts);
+  say(''); show('detail'); scrollTo(0, 0);
+}
+async function extras(item, box){
+  const { data } = await db.from('favourites').select('listing_id').eq('listing_id', item.id);
+  let saved = !!(data && data.length);
+  const fav = button(saved ? 'Remove from saved' : 'Save item', async () => {
+    fav.disabled = true;
+    const { error } = saved ? await db.from('favourites').delete().eq('listing_id', item.id) : await db.from('favourites').insert({ listing_id: item.id });
+    fav.disabled = false;
+    if (error) return say(error.message);
+    saved = !saved; fav.textContent = saved ? 'Remove from saved' : 'Save item';
+  }, true);
+  box.append(fav, button('View seller profile', () => openProfile(item.seller), true));
+  if (item.seller !== me) box.append(button('Report listing', async () => {
+    const reason = (prompt('What is wrong with this listing?') || '').trim();
+    if (!reason) return;
+    if (reason.length < 3) return say('Please give a little more detail.');
+    const { error } = await db.from('reports').insert({ listing_id: item.id, reason: reason.slice(0, 300) });
+    alert(!error ? 'Thank you. An admin will review it.' : error.code === '23505' ? 'You already reported this listing.' : error.message);
+  }, true));
+}
+async function openProfile(person){
+  say('Loading...');
+  const card_ = await db.rpc('student_card', { person });
+  if (card_.error) return say(card_.error.message);
+  const who = card_.data[0];
+  if (!who) return say('This profile is not available.');
+  const about = (await db.from('about').select('*').eq('id', person).maybeSingle()).data || { course:'', bio:'', avatar_path:null };
+  const box = el('article');
+  if (about.avatar_path) { const img = picture(about.avatar_path, who.full_name); img.style.cssText = 'width:110px;height:110px;border-radius:50%'; box.append(img); }
+  box.append(el('h2', who.full_name), el('p', who.university), el('small', who.verified ? 'Verified student' : 'Not verified'));
+  if (about.course) box.append(el('p', 'Course: ' + about.course));
+  if (about.bio) box.append(el('p', about.bio));
+  if (person === me) {
+    const form = el('form');
+    form.innerHTML = '<label for="aCourse">Course (optional)</label><input id="aCourse" maxlength="60"><label for="aBio">Short bio (optional)</label><textarea id="aBio" rows="3" maxlength="200"></textarea><label for="aPhoto">Profile photo (optional)</label><input id="aPhoto" type="file" accept="image/jpeg,image/png,image/webp"><button>Save profile</button>';
+    form.onsubmit = async e => {
+      e.preventDefault(); const btn = e.submitter; btn.disabled = true; say('Saving...');
+      let avatar_path = about.avatar_path;
+      const file = $('aPhoto').files[0];
+      if (file) {
+        avatar_path = `${me}/avatar-${Date.now()}`;
+        const up = await photos().upload(avatar_path, await shrink(file));
+        if (up.error) { btn.disabled = false; return say(up.error.message); }
+      }
+      const { error } = await db.from('about').upsert({ id: me, course: $('aCourse').value.trim(), bio: $('aBio').value.trim(), avatar_path });
+      if (error) { btn.disabled = false; return say(error.message); }
+      if (file && about.avatar_path) await photos().remove([about.avatar_path]);
+      await openProfile(me); say('Profile saved.');
+    };
+    box.append(form);
+  }
+  const theirs = await db.from('listings').select('*').eq('seller', person).order('created_at', { ascending:false }).range(0, 19);
+  page(box, el('h3', 'Listings'), ...(theirs.data && theirs.data.length ? theirs.data.map(card) : [el('p', 'No listings yet.')]));
+  if (person === me) { $('aCourse').value = about.course; $('aBio').value = about.bio; }
+}
+$('myProfile').onclick = () => openProfile(me);
+$('savedBtn').onclick = async () => {
+  const f = await db.from('favourites').select('listing_id');
+  if (f.error) return say(f.error.message);
+  let items = [];
+  if (f.data.length) {
+    const r = await db.from('listings').select('*').in('id', f.data.map(x => x.listing_id));
+    if (r.error) return say(r.error.message);
+    items = r.data;
+  }
+  page(el('h2', 'Saved items'), ...(items.length ? items.map(card) : [el('p', 'Nothing saved yet.')]));
+};
 let typing;
 for (const id of ['search','min','max']) $(id).oninput = () => { clearTimeout(typing); typing = setTimeout(loadListings, 400); };
 $('filter').onchange = () => loadListings();
@@ -299,7 +373,27 @@ async function loadPeople(){
     return card;
   }) : [el('p', 'Nobody here.')]));
 }
-$('adminBtn').onclick = () => { say(''); show('admin'); $('adminBtn').hidden = true; loadPeople(); };
+async function loadReports(){
+  const { data, error } = await db.from('reports').select('id, reason, listings(id, title, seller_name, photo_path, extra_photos)').order('created_at').limit(20);
+  if (error) return say(error.message);
+  $('reports').replaceChildren(...(data.length ? data.map(r => {
+    const item = r.listings, c = el('article');
+    c.append(picture(item.photo_path, item.title), el('h3', item.title), el('small', 'Seller: ' + item.seller_name), el('p', 'Reason: ' + r.reason),
+      button('Remove listing', async () => {
+        if (!confirm('Remove this listing?')) return;
+        const { error } = await db.from('listings').delete().eq('id', item.id);
+        if (error) return say(error.message);
+        await photos().remove([item.photo_path, ...(item.extra_photos || [])]); loadReports();
+      }),
+      button('Dismiss report', async () => {
+        const { error } = await db.from('reports').delete().eq('id', r.id);
+        if (error) return say(error.message);
+        loadReports();
+      }, true));
+    return c;
+  }) : [el('p', 'No reports.')]));
+}
+$('adminBtn').onclick = () => { say(''); show('admin'); $('adminBtn').hidden = true; loadPeople(); loadReports(); };
 $('which').onchange = loadPeople;
 $('closeAdmin').onclick = route;
 $('privacyBtn').onclick = () => { show('privacy'); scrollTo(0, 0); };
