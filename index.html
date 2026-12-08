@@ -33,6 +33,7 @@ article p{margin:6px 0}article small{display:block;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .switch{display:block;text-align:center;padding:14px 0 0;font-weight:700;color:var(--link)}
 body.intro header,body.intro #install{display:none!important}
+.two{display:flex;gap:10px}.two>div{flex:1;min-width:0}
 [hidden]{display:none!important}
 </style></head><body class="intro"><main>
 <header><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#0B6B45"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11" d="M62 28a28 28 0 1 0 0 44"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" d="M60 41h20M60 59h20"/></svg><h1>Campus<span>Plug</span></h1></header>
@@ -69,20 +70,26 @@ body.intro header,body.intro #install{display:none!important}
 <section id="done" hidden><h2 id="statusTitle"></h2></section>
 <div id="market" hidden>
 <section>
-<label for="filter">Show</label><select id="filter"><option>All</option><option>Items</option><option>Food</option><option>Housing</option><option>Services</option></select>
+<label for="search">Search</label><input id="search" type="search" placeholder="What are you looking for?">
+<label for="filter">Category</label><select id="filter"><option>All</option><option>Items</option><option>Food</option><option>Housing</option><option>Services</option></select>
+<div class="two"><div><label for="min">Lowest ₦</label><input id="min" type="number" min="0" inputmode="numeric"></div><div><label for="max">Highest ₦</label><input id="max" type="number" min="0" inputmode="numeric"></div></div>
 <button id="openSell"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Post a listing</button>
 <form id="sellForm" hidden>
 <label for="category">Category</label><select id="category"><option>Items</option><option>Food</option><option>Housing</option><option>Services</option></select>
 <label for="title">Title</label><input id="title" required minlength="3" maxlength="80">
 <label for="price">Price (₦)</label><input id="price" type="number" min="1" step="1" required>
+<label for="condition">Condition</label><select id="condition"><option>New</option><option>Like new</option><option>Used</option><option>Not applicable</option></select>
+<label for="location">Where on or near campus</label><input id="location" required maxlength="60">
 <label for="desc">Description</label><textarea id="desc" rows="3" maxlength="500"></textarea>
 <label for="phone">WhatsApp number (verified students on your campus will see it)</label><input id="phone" type="tel" required pattern="[0-9+ ]{7,20}">
-<label for="photo">Photo</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" required>
+<label for="photo">Photos (up to 4)</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
 <button>Publish</button>
 </form></section>
 <p><strong>Stay safe:</strong> see the item or apartment before you pay anyone. CampusPlug does not handle payments yet.</p>
 <div id="list"></div>
+<button id="more" class="alt" hidden>Load more</button>
 </div>
+<div id="detail" hidden></div>
 <section id="install" hidden><strong>Add CampusPlug to your home screen</strong>
 <p id="iosHint" hidden>Tap your browser's Share button, then "Add to Home Screen".</p>
 <button id="installBtn" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Install app</button></section>
@@ -111,7 +118,7 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
 for (const u of ["Nasarawa State University, Keffi", "ACE Open University", "AbdulKadir Kure University, Minna", "Abdulfattah Durojaiye University", "Abdulrasaq Abubakar Toyin University", "Abdulsalam Abubakar University of Agriculture and Climate Action, Mokwa", "Abia State University, Uturu", "Abubakar Tafawa Balewa University, Bauchi", "Achievers University", "Adamawa State University, Mubi", "Adeche Momoh University", "Adekunle Ajasin University, Akungba", "Adeleke University", "Adeyemi Federal University of Education, Ondo", "Adin Open University", "Admiralty University, Ibusa", "Adorable University of Nigeria", "Afe Babalola University", "African Aviation and Aerospace University", "African University of Economics", "African University of Science and Technology", "Agga University", "Ahmadu Bello University, Zaria", "Ahman Pategi University", "Air Force Institute of Technology, Kaduna", "Ajayi Crowther University", "Akwa Ibom State University", "Al-Ansar University", "Al-Bayan University", "Al-Hikmah University", "Al-Istiqama University", "Al-Muhibbah Open University", "Al-Qalam University", "Aletheia University", "Alex Ekwueme University, Ndufu-Alike", "Aliko Dangote University of Science and Technology, Wudil", "Alolade Oyinlola University", "Alvan Ikoku Federal University of Education, Owerri", "Amadeus University", "Amaj University", "Ambrose Alli University, Ekpoma", "American Imperial University of Nigeria", "American Open University", "American University of Nigeria", "Aminu Dabo University of Health Sciences", "Anan University", "Anchor University", "Arthur Jarvis University", "Atiba University", "Augustine University", "Ave Maria University", "Azione Verde University", "Azman University", "Baba Ahmed University", "Babcock University", "Bamidele Olumilua University of Science and Technology, Ikere", "Bauchi State University, Gadau", "Bayelsa Medical University", "Bayero University, Kano", "Baze University", "Bells University of Technology", "Benson Idahosa University", "Benue State University of Agriculture, Science and Technology, Ihugh", "Bingham University", "Bloomwoods Open University", "Bowen University, Iwo", "Bridget University", "British Canadian University", "Caleb University", "Canaanland University", "Canadian University of Nigeria", "Capital City University", "Caritas University", "Chrisland University", "Christopher University", "Chukwuemeka Odumegwu Ojukwu University, Uli", "City University Abuja", "Claretian University of Nigeria", "Clifford University", "Coal City University", "College of Petroleum and Energy Studies", "Confluence University of Science and Technology, Osara", "Cosmopolitan University", "Covenant University", "Crawford University", "Crescent University", "Crestfield University", "Cross River University of Education and Entrepreneurship", "David Maduemezia University", "David Umahi Federal University of Medical Sciences, Uburu", "Delta State University, Abraka", "Delta University of Science and Technology, Ozoro", "Dennis Osadebe University, Asaba", "Dolphin Maria University", "Dominican University", "Dominion University", "Ebonyi State University of ICT, Science and Technology", "Ebonyi State University, Abakaliki", "Edo State University, Iyamho", "Edusoko University", "Edwin Clark University", "Ekiti State University", "Ekiti-North University", "Eko University of Medical and Health Sciences", "El-Amin University", "Elizade University", "Elrazi Medical University", "Emanuel Alayande University of Education, Oyo", "Emmanuel Ekot University", "Enugu State University of Science and Technology", "Eranova University", "European University of Nigeria", "Euston University", "Evangel University", "Federal University Gashua", "Federal University of Agriculture and Developmental Studies, Iragbuji", "Federal University of Agriculture and Technology, Obio-Akpa", "Federal University of Agriculture and Technology, Okeho", "Federal University of Agriculture, Abeokuta", "Federal University of Agriculture, Bassam-Biri", "Federal University of Agriculture, Mubi", "Federal University of Agriculture, Zuru", "Federal University of Allied Health Sciences, Enugu", "Federal University of Applied Sciences, Kachia", "Federal University of Education, Kontagora", "Federal University of Education, Pankshin", "Federal University of Education, Zaria", "Federal University of Environment and Technology, Tai", "Federal University of Health Science and Technology, Tsafe", "Federal University of Health Sciences, Azare", "Federal University of Health Sciences, Ila Orangun", "Federal University of Health Sciences, Katsina", "Federal University of Health Sciences, Kwale", "Federal University of Health Sciences, Otukpo", "Federal University of Medicine and Medical Sciences, Abeokuta", "Federal University of Petroleum Resources, Effurun", "Federal University of Science and Technology, Epe", "Federal University of Science and Technology, Kabo", "Federal University of Technology and Environmental Studies, Iyin-Ekiti", "Federal University of Technology, Akure", "Federal University of Technology, Babura", "Federal University of Technology, Ikot Abasi", "Federal University of Technology, Minna", "Federal University of Technology, Owerri", "Federal University of Transportation, Daura", "Federal University, Birnin Kebbi", "Federal University, Dutse", "Federal University, Dutsin-Ma", "Federal University, Gusau", "Federal University, Kashere", "Federal University, Lafia", "Federal University, Lokoja", "Federal University, Otuoke", "Federal University, Oye-Ekiti", "Federal University, Wukari", "First Technical University, Ibadan", "Fortune University", "Fountain University", "Franco British International University", "Frontier Open University", "Gerar University of Medical Science", "Glorious Vision University", "Godday Erewa University", "Godfrey Okoye University", "Godswill Akpabio University", "Gombe State University", "Greenfield University", "Greenland University", "Gregory University", "Hallmark University", "Havilla University", "Heerey University", "Hensard University", "Hezekiah University", "High Flyers University", "Hillside University of Science and Technology", "Huda University", "Ibrahim Badamasi Babangida University, Lapai", "Iconic Open University", "Igbinedion University, Okada", "Ignatius Ajuru University of Education", "Imo State University, Owerri", "Isaac Balami University of Aeronautics and Management", "JEFAP University", "James Hope University", "Jewel University", "Jigawa State University of Medical and Allied Health Sciences", "Jimoh Babalola University", "Joseph Ayo Babalola University", "Joseph Sarwuan Tarka University, Makurdi", "Kaduna State University", "Karl-Kumm University", "Kashim Ibrahim University, Maiduguri", "Kebbi State University of Science and Technology, Aliero", "Kevin Eze University", "Khalifa Isiyaku Rabiu University", "Kings University", "Kingsley Ozumba Mbadiwe University, Ogboko", "Kogi State University, Kabba", "Kola Daisi University", "Kwara State University", "Kwara State University of Education", "Kwararafa University", "Ladoke Akintola University of Technology, Ogbomoso", "Lagos State University of Education", "Lagos State University of Science and Technology", "Lagos State University, Ojo", "Landmark University", "Lead City University", "Leadership University", "Legacy University", "Legend Metropolitan University", "Lens University", "Lighthouse University", "Lux Mundi University", "Madonna University, Okija", "Maduka University", "Maranatha University", "Margaret Lawrence University", "Maria Assumpta University", "Maryam Abacha American University of Nigeria", "McPherson University", "Mercy Medical University", "Mewar International University", "Michael Okpara University of Agriculture, Umudike", "Michael and Cecilia Ibru University", "Millennium Crest University", "Minaret University", "Miva Open University", "Modibbo Adama University of Technology, Yola", "Monarch University", "Moshood Abiola University of Science and Technology, Abeokuta", "Mountain Top University", "Mu'azu University", "Mudiame University", "Muhammad Kamalud University", "Nancy Ann Spring University", "National Open University of Nigeria", "National University of Science and Technology, Abuja", "New City University", "Newgate University", "Niger Delta University, Yenagoa", "Nigeria Police Academy, Wudil", "Nigerian Army University, Biu", "Nigerian British University", "Nigerian Defence Academy, Kaduna", "Nigerian Maritime University, Okerenkoko", "Nigerian University of Technology and Management", "Nile University of Nigeria", "Nnamdi Azikiwe University, Awka", "North Eastern University", "NorthWest University Sokoto", "Northwest University, Kano", "Novena University", "Obafemi Awolowo University, Ile-Ife", "Obokun University", "Obong University", "Oduduwa University", "Ojaja University", "Okunland University", "Olabisi Onabanjo University, Ago Iwoye", "Olusegun Agagu University of Science and Technology, Okitipupa", "Omega University", "Osun State University, Osogbo", "Owolabi University", "Oyo Empire University", "PAMO University of Medical Sciences", "Pan-Atlantic University", "Paul University", "PeaceLand University", "Pearl University", "Peter University", "Philomath University", "Phoenix University", "Plateau State University, Bokkos", "Precious Cornerstone University", "Prime University", "Prince Abubakar Audu University, Anyigba", "Rayhaan University", "Redeemer's University", "Regnum Medical University", "Renaissance University", "Rev. Fr. Moses Orshio Adasu University, Makurdi", "Rhema University", "Ritman University", "Rivers State University", "SKAUP Open University", "Saisa University of Medical Sciences and Technology", "Salem University", "Sam Maris University", "Sani Bello University", "Shanahan University", "Shehu Shagari University of Education, Sokoto", "Skyline University", "Sokoto State University", "Southern Atlantic University", "Southwestern University", "Spiritan University", "Sports University", "State University of Medical and Applied Sciences, Igbo-Eno", "Stella Maris University", "Sule Lamido University, Kafin Hausa", "Summit University", "Tai Solarin Federal University of Education, Ijagun", "Tansian University", "Taraba State University of Tropical Agriculture, Gembu", "Taraba State University, Jalingo", "Tazkiyah University", "The Duke Medical University", "The Rock University", "Thomas Adewumi University", "Tonie Iredia University of Communication", "Topfaith University", "Transatlantic University of Medicine and Health Sciences", "Trinity University", "Umaru Musa Yar'Adua University, Katsina", "Ummah University of Nigeria", "Unique Open University", "University of Abuja", "University of Aeronautics and Aerospace Engineering, Ezza", "University of Africa, Toru-Orua", "University of Agriculture and Environmental Sciences, Umuagwo", "University of Benin", "University of Calabar", "University of Cross River State, Calabar", "University of Delta, Agbor", "University of Fortune", "University of Ibadan", "University of Ilesa", "University of Ilorin", "University of Innovation, Science and Technology, Omuma", "University of Jos", "University of Lagos", "University of Maiduguri", "University of Maritime Studies, Oron", "University of Medical Sciences, Ondo City", "University of Mkar", "University of Nigeria, Nsukka", "University of Offa", "University of Port Harcourt", "University of Uyo", "University on the Niger", "Usmanu Danfodiyo University", "Venite University", "Veritas University", "Vision University", "Wellspring University", "Wesley University", "West Midlands Open University", "Western Delta University", "Westland University", "Wigwe University", "Yobe State University, Damaturu", "Yusuf Maitama Sule Federal University of Education, Kano", "Zamfara State University"]) $('uni').add(new Option(u));
-function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','admin','privacy']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro'); }
+function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro'); }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
   if (!session) return show(location.hash === '#signup' ? 'signup' : 'auth');
@@ -172,48 +179,92 @@ async function shrink(file){
 }
 const photos = () => db.storage.from('listing-photos');
 function el(tag, text){ const e = document.createElement(tag); if (text) e.textContent = text; return e; }
-async function loadListings(){
-  const isAdmin = (await db.rpc('is_admin')).data === true;
-  const { data:{ user } } = await db.auth.getUser();
-  let q = db.from('listings').select('*').order('created_at', { ascending:false }).limit(50);
-  if ($('filter').value !== 'All') q = q.eq('category', $('filter').value);
-  const { data, error } = await q;
-  if (error) return say(error.message);
-  $('list').replaceChildren(...(data.length ? data.map(item => {
-    const card = el('article'), img = el('img');
-    img.src = photos().getPublicUrl(item.photo_path).data.publicUrl; img.alt = item.title; img.loading = 'lazy'; img.decoding = 'async';
-    card.append(img, el('h3', item.title), el('strong', '₦' + item.price.toLocaleString('en-NG')), el('p', item.description), el('small', item.category + ' · ' + item.seller_name));
-    if (item.seller === user.id || isAdmin) {
-      const b = el('button', item.seller === user.id ? 'Remove my listing' : 'Remove (admin)');
-      b.onclick = async () => {
-        if (!confirm('Remove this listing?')) return;
-        const { error } = await db.from('listings').delete().eq('id', item.id);
-        if (error) return say(error.message);
-        await photos().remove([item.photo_path]); loadListings();
-      };
-      card.append(b);
-    }
-    if (item.seller !== user.id) {
-      const a = el('a', 'Message on WhatsApp');
-      a.href = 'https://wa.me/' + item.phone.replace(/\D/g,'').replace(/^0/,'234'); a.target = '_blank'; a.rel = 'noopener';
-      card.append(a);
-    }
-    return card;
-  }) : [el('p', 'No listings yet. Be the first to post.')]));
+const PAGE = 12;
+let shown = 0, loadRun = 0, me, isAdmin = false;
+const url = path => photos().getPublicUrl(path).data.publicUrl;
+const naira = n => '₦' + n.toLocaleString('en-NG');
+function picture(path, alt){ const img = el('img'); img.src = url(path); img.alt = alt; img.loading = 'lazy'; img.decoding = 'async'; return img; }
+function card(item){
+  const c = el('article'), open = el('button', 'View details'); open.className = 'alt';
+  open.onclick = () => openItem(item);
+  c.append(picture(item.photo_path, item.title), el('h3', item.title), el('strong', naira(item.price) + (item.sold ? ' · SOLD' : '')),
+    el('small', [item.category, item.location].filter(Boolean).join(' · ')), open);
+  return c;
 }
-$('filter').onchange = loadListings;
+async function loadListings(more){
+  const run = ++loadRun, start = more === true ? shown : 0;
+  me = (await db.auth.getUser()).data.user.id;
+  isAdmin = (await db.rpc('is_admin')).data === true;
+  let q = db.from('listings').select('*').order('created_at', { ascending:false }).range(start, start + PAGE - 1);
+  if ($('filter').value !== 'All') q = q.eq('category', $('filter').value);
+  const words = $('search').value.trim().replace(/[%_\\]/g, '');
+  if (words) q = q.ilike('title', '%' + words + '%');
+  if ($('min').value) q = q.gte('price', Math.floor(Number($('min').value)));
+  if ($('max').value) q = q.lte('price', Math.floor(Number($('max').value)));
+  const { data, error } = await q;
+  if (run !== loadRun) return;
+  if (error) return say(error.message);
+  if (!start) $('list').replaceChildren();
+  $('list').append(...data.map(card));
+  shown = start + data.length;
+  if (!shown) $('list').append(el('p', 'No listings found.'));
+  $('more').hidden = data.length < PAGE;
+}
+function openItem(item){
+  const box = el('article');
+  for (const path of [item.photo_path, ...(item.extra_photos || [])]) { const img = picture(path, item.title); img.style.cssText = 'height:auto;max-height:420px;object-fit:contain;margin-bottom:8px'; box.append(img); }
+  box.append(el('h2', item.title), el('strong', naira(item.price) + (item.sold ? ' · SOLD' : '')), el('p', item.description),
+    el('p', 'Category: ' + item.category), el('p', 'Condition: ' + item.condition), el('p', 'Location: ' + (item.location || 'Not given')), el('small', 'Seller: ' + item.seller_name));
+  const close = () => { show('market'); scrollTo(0, 0); };
+  if (item.seller === me) {
+    const b = el('button', item.sold ? 'Mark as available' : 'Mark as sold');
+    b.onclick = async () => {
+      const { error } = await db.from('listings').update({ sold: !item.sold }).eq('id', item.id);
+      if (error) return say(error.message);
+      close(); loadListings();
+    };
+    box.append(b);
+  } else if (!item.sold) {
+    const a = el('a', 'Message on WhatsApp');
+    a.href = 'https://wa.me/' + item.phone.replace(/\D/g,'').replace(/^0/,'234'); a.target = '_blank'; a.rel = 'noopener';
+    box.append(a);
+  }
+  if (item.seller === me || isAdmin) {
+    const b = el('button', item.seller === me ? 'Remove my listing' : 'Remove (admin)'); b.className = 'alt';
+    b.onclick = async () => {
+      if (!confirm('Remove this listing?')) return;
+      const { error } = await db.from('listings').delete().eq('id', item.id);
+      if (error) return say(error.message);
+      await photos().remove([item.photo_path, ...(item.extra_photos || [])]); close(); loadListings();
+    };
+    box.append(b);
+  }
+  const back = el('button', 'Back to listings'); back.className = 'alt'; back.onclick = close;
+  $('detail').replaceChildren(back, box); say(''); show('detail'); scrollTo(0, 0);
+}
+let typing;
+for (const id of ['search','min','max']) $(id).oninput = () => { clearTimeout(typing); typing = setTimeout(loadListings, 400); };
+$('filter').onchange = () => loadListings();
+$('more').onclick = () => loadListings(true);
 $('openSell').onclick = () => $('sellForm').hidden = !$('sellForm').hidden;
 $('sellForm').onsubmit = async e => {
-  e.preventDefault(); const btn = e.submitter; btn.disabled = true; say('Publishing...');
+  e.preventDefault();
+  const files = [...$('photo').files];
+  if (files.length > 4) return say('Choose no more than 4 photos.');
+  const btn = e.submitter; btn.disabled = true; say('Publishing...');
+  const paths = [];
   try {
     const { data:{ user } } = await db.auth.getUser();
-    const photo_path = `${user.id}/${Date.now()}`;
-    const up = await photos().upload(photo_path, await shrink($('photo').files[0]));
-    if (up.error) throw up.error;
-    const { error } = await db.from('listings').insert({ category:$('category').value, title:$('title').value.trim(), price:Number($('price').value), description:$('desc').value.trim(), phone:$('phone').value.trim(), photo_path });
+    for (const [i, file] of files.entries()) {
+      const path = `${user.id}/${Date.now()}-${i}`;
+      const up = await photos().upload(path, await shrink(file));
+      if (up.error) throw up.error;
+      paths.push(path);
+    }
+    const { error } = await db.from('listings').insert({ category:$('category').value, title:$('title').value.trim(), price:Number($('price').value), condition:$('condition').value, location:$('location').value.trim(), description:$('desc').value.trim(), phone:$('phone').value.trim(), photo_path:paths[0], extra_photos:paths.slice(1) });
     if (error) throw error;
     e.target.reset(); e.target.hidden = true; say('Your listing is live.'); await loadListings();
-  } catch (err) { say(err.message); }
+  } catch (err) { if (paths.length) await photos().remove(paths); say(err.message); }
   btn.disabled = false;
 };
 async function loadPeople(){
