@@ -78,11 +78,11 @@ body.inthread main{padding:0 12px}
 #recLive,#recPreview{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 6px}
 .dot{width:10px;height:10px;border-radius:50%;background:#e5484d;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
-.voice{display:flex;align-items:center;gap:10px;min-width:210px}
+.voice{display:flex;align-items:center;gap:10px;min-width:220px}.voice+small{display:block;float:none!important;text-align:right;margin:2px 0 0!important}
 .voice button{width:auto;min-height:44px;margin:0;display:flex!important;align-items:center;justify-content:center;background:rgba(255,255,255,.16);color:inherit;border-radius:22px;box-shadow:none;text-decoration:none!important;font-size:13px;font-weight:700;clear:none!important}
-.vplay{width:44px;flex:none;padding:0;border-radius:50%!important}.vplay .i{width:20px;height:20px;fill:currentColor}.vplay .p2,.vplay.on .p1{display:none}.vplay.on .p2{display:block}
+.voice .vplay{width:44px;min-width:44px;height:44px;flex:none;padding:0;border-radius:50%!important}.vplay .i{width:20px;height:20px;fill:currentColor}.vplay .p2,.vplay.on .p1{display:none}.vplay.on .p2{display:block}
 .vbar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.vbar i{display:block;height:100%;width:0;background:currentColor}
-.vspeed{min-width:46px;padding:0 8px}.voice small{float:none;margin:0;min-width:34px}
+.vspeed{min-width:48px;height:34px;min-height:34px!important;padding:0 8px}.voice small{float:none;margin:0;min-width:34px}
 .msg img{display:block;width:min(240px,62vw);min-height:120px;border-radius:14px;margin:0 0 4px;object-fit:cover;background:rgba(255,255,255,.08);cursor:zoom-in}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.85)}}
 @keyframes slide{from{opacity:0;transform:translateX(24px)}}
@@ -585,6 +585,7 @@ async function openThread(id, draft){
   $('threadHead').replaceChildren(img, el('span', chat.title));
   $('text').value = chat.last_body ? '' : (draft || ''); typed();
   $('bubbles').replaceChildren(el('p', 'Loading...'));
+  joinRoom(id);
   await loadMessages();
 }
 const media = () => db.storage.from('chat-media');
@@ -684,9 +685,26 @@ $('send').onsubmit = async e => {
   const { error } = await db.from('messages').insert({ chat_id: current, body });
   btn.disabled = false;
   if (error) return sendFail(error);
-  $('text').value = ''; typed(); say(''); loadMessages();
+  $('text').value = ''; clearTimeout(typingOff); tell(false); typed(); say(''); loadMessages();
 };
-function typed(){ const has = !!$('text').value.trim(); $('go').hidden = !has; $('mic').hidden = has; }
+let room = null, lastTrack = 0, typingOff = null;
+function status(text){ const t = $('threadWho').querySelector('small'); if (t) t.textContent = text; }
+function leaveRoom(){ clearTimeout(typingOff); if (room && db.removeChannel) db.removeChannel(room); room = null; status('View profile'); }
+function joinRoom(id){
+  leaveRoom(); if (!db.channel) return;
+  const r = room = db.channel('chat-' + id, { config: { private: true, presence: { key: me } } });
+  r.on('presence', { event: 'sync' }, () => {
+    if (room !== r) return;
+    const them = Object.entries(r.presenceState()).filter(([k]) => k !== me).flatMap(([, v]) => v);
+    status(them.some(x => x.typing && Date.now() - x.at < 7000) ? 'typing...' : them.length ? 'Online' : 'View profile');
+  }).subscribe(st => { if (st === 'SUBSCRIBED' && room === r) r.track({ typing: false, at: Date.now() }); });
+}
+function tell(typing){ if (room) { lastTrack = Date.now(); room.track({ typing, at: lastTrack }); } }
+function typed(){
+  if ($('text').value.trim()) {
+    if (Date.now() - lastTrack > 2500) tell(true);
+    clearTimeout(typingOff); typingOff = setTimeout(() => tell(false), 3000);
+  } const has = !!$('text').value.trim(); $('go').hidden = !has; $('mic').hidden = has; }
 $('text').oninput = typed;
 $('attach').onclick = () => $('photoPick').click();
 $('photoPick').onchange = async () => {
@@ -754,7 +772,7 @@ $('recSend').onclick = async () => {
   $('recSend').disabled = false;
   if (rec === r) dropRec();
 };
-$('threadBack').onclick = () => { dropRec(); if (playing) playing.pause(); say(''); openChats(); };
+$('threadBack').onclick = () => { leaveRoom(); dropRec(); if (playing) playing.pause(); say(''); openChats(); };
 $('chatSearch').oninput = drawChats;
 async function safety(person, box){
   await refreshChats();
