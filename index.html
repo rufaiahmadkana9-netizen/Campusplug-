@@ -73,6 +73,17 @@ body.inthread main{padding:0 12px}
 .msg.open button{display:block}
 .msg.new{animation:pop .32s cubic-bezier(.2,1.4,.4,1)}.msg.new.mine{transform-origin:bottom right}.msg.new:not(.mine){transform-origin:bottom left}
 #send input{flex:1;min-width:0;min-height:46px}
+#send [hidden]{display:none!important}
+#attach{background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
+#recLive,#recPreview{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 6px}
+.dot{width:10px;height:10px;border-radius:50%;background:#e5484d;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+.voice{display:flex;align-items:center;gap:10px;min-width:210px}
+.voice button{width:auto;min-height:44px;margin:0;display:flex!important;align-items:center;justify-content:center;background:rgba(255,255,255,.16);color:inherit;border-radius:22px;box-shadow:none;text-decoration:none!important;font-size:13px;font-weight:700;clear:none!important}
+.vplay{width:44px;flex:none;padding:0;border-radius:50%!important}.vplay .i{width:20px;height:20px;fill:currentColor}.vplay .p2,.vplay.on .p1{display:none}.vplay.on .p2{display:block}
+.vbar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}.vbar i{display:block;height:100%;width:0;background:currentColor}
+.vspeed{min-width:46px;padding:0 8px}.voice small{float:none;margin:0;min-width:34px}
+.msg img{display:block;width:min(240px,62vw);min-height:120px;border-radius:14px;margin:0 0 4px;object-fit:cover;background:rgba(255,255,255,.08);cursor:zoom-in}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.85)}}
 @keyframes slide{from{opacity:0;transform:translateX(24px)}}
 body.inthread main{padding-bottom:0}body.inthread #install{display:none!important}
@@ -161,7 +172,18 @@ body.inthread main{padding-bottom:0}body.inthread #install{display:none!importan
 </div>
 <div id="threadHead"></div>
 <div id="bubbles" aria-live="polite"></div>
-<form id="send"><input id="text" aria-label="Message" placeholder="Message" maxlength="1000" autocomplete="off" enterkeyhint="send"><button class="round" aria-label="Send"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></form>
+<form id="send">
+<button type="button" id="attach" class="round" aria-label="Send a photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button>
+<input id="photoPick" type="file" accept="image/*" hidden>
+<input id="text" aria-label="Message" placeholder="Message" maxlength="1000" autocomplete="off" enterkeyhint="send">
+<button id="go" class="round" aria-label="Send" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<button type="button" id="mic" class="round" aria-label="Record a voice message"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
+<button type="button" id="recCancel" class="round" aria-label="Cancel recording" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+<div id="recLive" hidden><span class="dot"></span><b id="recTime">0:00</b><span>Recording</span></div>
+<div id="recPreview" hidden></div>
+<button type="button" id="recStop" class="round" aria-label="Stop recording" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
+<button type="button" id="recSend" class="round" aria-label="Send voice message" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</form>
 </div>
 <button id="adminBtn" hidden>Admin: review students</button>
 <button id="privacyBtn" class="alt">Privacy notice</button>
@@ -235,13 +257,13 @@ $('verifyForm').onsubmit = async e => {
   } catch (err) { say(err.message); }
   btn.disabled = false;
 };
-async function shrink(file){
+async function shrink(file, force){
   try {
     const bmp = await createImageBitmap(file), k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
     const out = await new Promise(r => c.toBlob(r, 'image/jpeg', .75));
-    return out && out.size < file.size ? out : file;
+    return out && (force || out.size < file.size) ? out : file;
   } catch { return file; }
 }
 const photos = () => db.storage.from('listing-photos');
@@ -552,7 +574,7 @@ async function openThread(id, draft){
   if (error) return say(error.message);
   const chat = chatRows.find(c => c.id === id);
   if (!chat) return say('This chat is not available.');
-  show('thread'); current = id; other = chat.other; say(''); drawn = null;
+  dropRec(); show('thread'); current = id; other = chat.other; say(''); drawn = null;
   const face = el('span', chat.other_name.slice(0, 1).toUpperCase()); face.className = 'face';
   const who = el('span'); who.append(el('strong', chat.other_name), el('small', 'View profile'));
   $('threadWho').replaceChildren(face, who);
@@ -561,9 +583,66 @@ async function openThread(id, draft){
   });
   const img = picture(chat.photo_path, ''); img.onerror = () => img.remove();
   $('threadHead').replaceChildren(img, el('span', chat.title));
-  $('text').value = chat.last_body ? '' : (draft || '');
+  $('text').value = chat.last_body ? '' : (draft || ''); typed();
   $('bubbles').replaceChildren(el('p', 'Loading...'));
   await loadMessages();
+}
+const media = () => db.storage.from('chat-media');
+const signed = async path => { const { data } = await media().createSignedUrl(path, 3600); return data && data.signedUrl; };
+const clock = t => { t = Math.round(t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+let playing = null;
+function voicePlayer(getSrc, secs){
+  const box = el('div'); box.className = 'voice';
+  const play = el('button'); play.type = 'button'; play.className = 'vplay'; play.setAttribute('aria-label', 'Play');
+  play.innerHTML = '<svg class="i p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><svg class="i p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3v16H7zM14 4h3v16h-3z"/></svg>';
+  const bar = el('div'), fill = el('i'); bar.className = 'vbar'; bar.append(fill);
+  const time = el('small', clock(secs)), speed = el('button', '1x'); speed.type = 'button'; speed.className = 'vspeed'; speed.setAttribute('aria-label', 'Playback speed');
+  let a = null, rate = 1;
+  const reset = () => { play.classList.remove('on'); play.setAttribute('aria-label', 'Play'); };
+  play.onclick = async e => {
+    e.stopPropagation();
+    if (!a) {
+      const src = await getSrc(); if (!src) return say('Could not load this voice message.');
+      a = new Audio(src); a.preload = 'auto';
+      a.ontimeupdate = () => { fill.style.width = Math.min(100, a.currentTime / (a.duration || secs || 1) * 100) + '%'; time.textContent = clock(a.currentTime); };
+      a.onended = () => { reset(); fill.style.width = '0'; time.textContent = clock(secs); };
+      a.onpause = reset;
+    }
+    if (!a.paused) return a.pause();
+    if (playing && playing !== a) playing.pause();
+    playing = a; a.playbackRate = rate;
+    try { await a.play(); play.classList.add('on'); play.setAttribute('aria-label', 'Pause'); } catch { say('Your phone would not play this. Try again.'); }
+  };
+  speed.onclick = e => { e.stopPropagation(); rate = rate === 1 ? 1.5 : rate === 1.5 ? 2 : 1; speed.textContent = rate + 'x'; if (a) a.playbackRate = rate; };
+  box.append(play, bar, time, speed);
+  return box;
+}
+function stamp(m){ return new Date(m.created_at).toLocaleTimeString('en-NG', { hour:'2-digit', minute:'2-digit' }) + (m.sender === me ? (m.read_at ? ' · Seen' : ' · Sent') : ''); }
+function makeBubble(m, fresh, wasOpen){
+  const mine = m.sender === me, bubble = el('div'); bubble.dataset.id = m.id;
+  bubble.className = 'msg' + (mine ? ' mine' : '') + (fresh ? ' new' : '') + (wasOpen ? ' open' : '');
+  if (m.kind === 'image') {
+    const img = el('img'); img.alt = 'Photo'; img.decoding = 'async';
+    signed(m.media_path).then(u => { if (u) { img.src = u; img.onclick = e => { e.stopPropagation(); open(u, '_blank', 'noopener'); }; } else img.alt = 'Photo could not load'; });
+    bubble.append(img);
+  } else if (m.kind === 'voice') bubble.append(voicePlayer(() => signed(m.media_path), m.seconds));
+  else bubble.append(el('span', m.body));
+  bubble.append(el('small', stamp(m)));
+  if (mine) {
+    bubble.tabIndex = 0;
+    bubble.onclick = () => bubble.classList.toggle('open');
+    bubble.onkeydown = e => { if (e.key === 'Enter' && e.target === bubble) bubble.classList.toggle('open'); };
+    bubble.append(button('Delete', async e => {
+      e.stopPropagation();
+      if (!confirm('Delete this message?')) return;
+      const r = await db.from('messages').delete().eq('id', m.id).select();
+      if (r.error) return say(r.error.message);
+      if (!r.data.length) return say('Messages in a reported chat cannot be deleted.');
+      if (m.media_path) media().remove([m.media_path]);
+      loadMessages();
+    }));
+  }
+  return bubble;
 }
 async function loadMessages(){
   const id = current;
@@ -571,29 +650,15 @@ async function loadMessages(){
   if (id !== current) return;
   if (error) return say(error.message);
   const list = data.slice().reverse();
-  const before = drawn, open = $('bubbles').querySelector('.open'), openId = open && open.dataset.id;
+  const before = drawn, olds = new Map([...$('bubbles').querySelectorAll('.msg')].map(n => [n.dataset.id, n]));
   const nodes = [];
   let day = '';
   for (const m of list) {
     const d = new Date(m.created_at), label = d.toLocaleDateString('en-NG', { weekday:'short', day:'numeric', month:'short' });
     if (label !== day) { day = label; const head = el('div', label); head.className = 'day'; nodes.push(head); }
-    const mine = m.sender === me, bubble = el('div'); bubble.dataset.id = m.id;
-    bubble.className = 'msg' + (mine ? ' mine' : '') + (before && !before.has(m.id) ? ' new' : '') + (String(m.id) === openId ? ' open' : '');
-    bubble.append(el('span', m.body), el('small', d.toLocaleTimeString('en-NG', { hour:'2-digit', minute:'2-digit' }) + (mine ? (m.read_at ? ' · Seen' : ' · Sent') : '')));
-    if (mine) {
-      bubble.tabIndex = 0;
-      bubble.onclick = () => bubble.classList.toggle('open');
-      bubble.onkeydown = e => { if (e.key === 'Enter' && e.target === bubble) bubble.classList.toggle('open'); };
-      bubble.append(button('Delete', async e => {
-        e.stopPropagation();
-        if (!confirm('Delete this message?')) return;
-        const r = await db.from('messages').delete().eq('id', m.id).select();
-        if (r.error) return say(r.error.message);
-        if (!r.data.length) return say('Messages in a reported chat cannot be deleted.');
-        loadMessages();
-      }));
-    }
-    nodes.push(bubble);
+    const old = before && olds.get(String(m.id));
+    if (old) { old.querySelector('small').textContent = stamp(m); nodes.push(old); }
+    else nodes.push(makeBubble(m, before && !before.has(m.id), false));
   }
   const hint = el('div', 'Say hello. Never pay before you see the item.'); hint.className = 'day';
   const added = !before || list.some(m => !before.has(m.id));
@@ -602,17 +667,94 @@ async function loadMessages(){
   if (added) scrollTo(0, document.body.scrollHeight);
   if (list.some(m => m.sender !== me && !m.read_at)) { await db.rpc('mark_read', { c: id }); refreshChats(); }
 }
+const sendFail = error => say(error.code === '42501' ? 'Not sent. You cannot message this student.' : error.message);
+async function sendMedia(blob, ext, type, kind, seconds){
+  const chat = current, path = chat + '/' + crypto.randomUUID() + '.' + ext;
+  const up = await media().upload(path, blob, { contentType: type });
+  if (up.error) return sendFail(up.error);
+  const { error } = await db.from('messages').insert({ chat_id: chat, kind, media_path: path, seconds });
+  if (error) { media().remove([path]); return sendFail(error); }
+  say(''); if (chat === current) loadMessages();
+}
 $('send').onsubmit = async e => {
   e.preventDefault();
-  const body = $('text').value.trim(), btn = e.submitter || $('send').querySelector('button');
+  const body = $('text').value.trim(), btn = $('go');
   if (!body || btn.disabled) return;
   btn.disabled = true;
   const { error } = await db.from('messages').insert({ chat_id: current, body });
   btn.disabled = false;
-  if (error) return say(error.code === '42501' ? 'Message not sent. You cannot message this student.' : error.message);
-  $('text').value = ''; say(''); loadMessages();
+  if (error) return sendFail(error);
+  $('text').value = ''; typed(); say(''); loadMessages();
 };
-$('threadBack').onclick = () => { say(''); openChats(); };
+function typed(){ const has = !!$('text').value.trim(); $('go').hidden = !has; $('mic').hidden = has; }
+$('text').oninput = typed;
+$('attach').onclick = () => $('photoPick').click();
+$('photoPick').onchange = async () => {
+  const file = $('photoPick').files[0]; $('photoPick').value = '';
+  if (!file) return;
+  say('Sending photo...');
+  const out = await shrink(file, true);
+  if (out.type !== 'image/jpeg') return say('Please choose a JPG, PNG or phone camera photo.');
+  if (out.size > 5e6) return say('That photo is too big.');
+  await sendMedia(out, 'jpg', 'image/jpeg', 'image', null);
+};
+let rec = null;
+function recUi(state){
+  const live = state === 'live', prev = state === 'preview';
+  $('send').classList.toggle('recording', live || prev);
+  for (const id of ['attach', 'text']) $(id).hidden = live || prev;
+  $('go').hidden = true; $('mic').hidden = live || prev;
+  if (!live && !prev) typed();
+  $('recCancel').hidden = !(live || prev); $('recLive').hidden = !live; $('recStop').hidden = !live;
+  $('recPreview').hidden = !prev; $('recSend').hidden = !prev;
+}
+function dropRec(){
+  if (rec) {
+    clearInterval(rec.timer);
+    try { if (rec.mr.state !== 'inactive') { rec.mr.onstop = null; rec.mr.stop(); } } catch {}
+    rec.stream.getTracks().forEach(t => t.stop());
+    if (rec.url) URL.revokeObjectURL(rec.url);
+    rec = null;
+  }
+  recUi('');
+}
+function stopRec(){
+  const r = rec; if (!r || r.mr.state === 'inactive') return;
+  clearInterval(r.timer); r.secs = Math.max(1, Math.round((Date.now() - r.t0) / 1000));
+  r.mr.onstop = () => {
+    r.stream.getTracks().forEach(t => t.stop());
+    if (rec !== r) return;
+    r.blob = new Blob(r.chunks, { type: r.type }); r.url = URL.createObjectURL(r.blob);
+    $('recPreview').replaceChildren(voicePlayer(async () => r.url, r.secs)); recUi('preview');
+  };
+  r.mr.stop();
+}
+$('mic').onclick = async () => {
+  if (rec) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) return say('Voice notes are not supported on this browser.');
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio:true }); }
+  catch { return say('The microphone is blocked. Allow it in your browser settings to send voice notes.'); }
+  const mime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  let mr; try { mr = new MediaRecorder(stream, mime ? { mimeType:mime, audioBitsPerSecond:32000 } : { audioBitsPerSecond:32000 }); }
+  catch { stream.getTracks().forEach(t => t.stop()); return say('Voice notes are not supported on this browser.'); }
+  const r = rec = { stream, mr, chunks:[], t0:Date.now(), type:(mr.mimeType || mime || 'audio/mp4').split(';')[0] };
+  mr.ondataavailable = e => { if (e.data.size) r.chunks.push(e.data); };
+  mr.start(); say(''); recUi('live'); $('recTime').textContent = '0:00';
+  r.timer = setInterval(() => { const s = (Date.now() - r.t0) / 1000; $('recTime').textContent = clock(s); if (s >= 120) stopRec(); }, 250);
+};
+$('recStop').onclick = stopRec;
+$('recCancel').onclick = dropRec;
+$('recSend').onclick = async () => {
+  const r = rec; if (!r || !r.blob || $('recSend').disabled) return;
+  if (r.blob.size > 5e6) return say('That voice message is too big.');
+  $('recSend').disabled = true;
+  const ext = r.type.includes('mp4') ? 'm4a' : r.type.includes('webm') ? 'webm' : r.type.includes('ogg') ? 'ogg' : 'm4a';
+  await sendMedia(r.blob, ext, r.type, 'voice', r.secs);
+  $('recSend').disabled = false;
+  if (rec === r) dropRec();
+};
+$('threadBack').onclick = () => { dropRec(); if (playing) playing.pause(); say(''); openChats(); };
 $('chatSearch').oninput = drawChats;
 async function safety(person, box){
   await refreshChats();
