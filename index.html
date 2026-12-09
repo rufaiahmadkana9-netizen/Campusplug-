@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusPlug</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CampusPlug</title>
 <meta name="description" content="Your Campus. Your Community. Your Marketplace.">
 <meta name="theme-color" content="#0B6B45">
 <link rel="manifest" href="manifest.json">
@@ -50,6 +50,17 @@ body.intro header,body.intro #install{display:none!important}
 .ic em{position:absolute;top:-5px;left:18px;padding:0 5px;border-radius:9px;background:#F2A93B;color:#14201A;font-size:8.5px;font-style:normal;line-height:14px}
 @media (prefers-color-scheme:dark){#tabs{background:rgba(28,44,37,.55);border-color:rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.45)}#tabs button[aria-current]{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.18)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#tabs{background:var(--field)}}
+#bell{display:none;position:relative;flex:none;width:44px;min-height:44px;margin:0;padding:0;border-radius:50%;background:transparent;color:var(--ink);box-shadow:none}
+body.hasnav #bell{display:flex}
+#bellBadge{position:absolute;top:3px;right:1px;min-width:18px;padding:0 5px;border-radius:9px;background:#F2A93B;color:#14201A;font-size:11px;line-height:18px;font-weight:800}
+#notes{position:fixed;z-index:8;left:50%;top:calc(66px + env(safe-area-inset-top));width:min(440px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;padding:14px;border-radius:26px;background:var(--field);border:1px solid var(--edge);box-shadow:inset 0 1px 1px var(--edge),var(--drop);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);transform:translateX(-50%);animation:drop .26s cubic-bezier(.2,.8,.2,1)}
+#notes[hidden]{display:none}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-14px)}}
+.note{display:flex;align-items:center;gap:6px;margin:8px 0;padding:4px 4px 4px 12px;border-radius:18px;background:var(--glass)}
+.note>button:first-child{flex:1;min-width:0;margin:0;justify-content:flex-start;text-align:left;background:none;box-shadow:none;color:var(--ink);font-weight:600;padding:6px 0;display:block}
+.note small{display:block;font-weight:500;color:var(--soft)}.note.new{border-left:4px solid #F2A93B}
+.note .x{width:44px;min-height:44px;margin:0;padding:0;flex:none;background:none;box-shadow:none;color:var(--soft)}
+.flash{animation:flash 1.4s ease-out}@keyframes flash{from{box-shadow:0 0 0 3px #F2A93B}}
 #gear{display:none;flex:none;width:44px;min-height:44px;margin:0;padding:0;border-radius:50%;background:transparent;color:var(--ink);box-shadow:none}
 body.hasnav #gear{display:flex}
 body.hasnav header{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:6;margin-bottom:4px;padding:6px 8px 6px 10px;border-radius:30px;background:var(--glass);border:1px solid var(--edge);box-shadow:inset 0 1px 1px var(--edge),var(--drop);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);transition:transform .25s ease,opacity .25s ease;animation:settle .5s cubic-bezier(.2,.8,.2,1)}
@@ -109,9 +120,84 @@ body.inthread main{padding:0 12px}
 @keyframes slide{from{opacity:0;transform:translateX(24px)}}
 body.inthread main{padding-bottom:0}body.inthread #install{display:none!important}
 [hidden]{display:none!important}
-</style></head><body class="intro"><main>
-<header><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#0B6B45"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11" d="M62 28a28 28 0 1 0 0 44"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" d="M60 41h20M60 59h20"/></svg><h1>Campus<span>Plug</span></h1><button id="gear" type="button" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
-<div id="splash"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#0B6B45"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11" d="M62 28a28 28 0 1 0 0 44"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" d="M60 41h20M60 59h20"/></svg><p>Your Campus. Your Community. Your Marketplace.</p></div>
+
+/* ===== overhaul: flat lists, glass chrome ===== */
+:root{--soft:#52605A;--line:rgba(20,32,26,.1);--chrome-tint:rgba(238,244,242,calc(.5 + var(--shift)*2));--chrome-edge:rgba(255,255,255,.75);--chrome-shadow:0 8px 32px rgba(10,40,30,.12);--chrome-hi:inset 0 1px 0 rgba(255,255,255,.8);--toggle-off:rgba(20,32,26,.2);--arrow:#6b7a73;--chrome-blur:blur(24px) saturate(150%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#fff;--soft:rgba(255,255,255,.55);--line:rgba(255,255,255,.08);--chrome-tint:rgba(12,21,17,calc(.45 + var(--shift)*2));--chrome-edge:rgba(255,255,255,.1);--chrome-shadow:0 8px 32px rgba(0,0,0,.3);--chrome-hi:inset 0 1px 0 rgba(255,255,255,.15);--toggle-off:rgba(255,255,255,.18);--arrow:#9aa8a1}}
+:root[data-theme="dark"]{--ink:#fff;--soft:rgba(255,255,255,.55);--line:rgba(255,255,255,.08);--chrome-tint:rgba(12,21,17,calc(.45 + var(--shift)*2));--chrome-edge:rgba(255,255,255,.1);--chrome-shadow:0 8px 32px rgba(0,0,0,.3);--chrome-hi:inset 0 1px 0 rgba(255,255,255,.15);--toggle-off:rgba(255,255,255,.18);--arrow:#9aa8a1}
+html[data-glass=performance]{--chrome-blur:none}
+html[data-glass=premium]{--chrome-blur:blur(32px) saturate(170%)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pad{padding:0 16px}
+body.hasnav header,#tabs,.gbar{background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),var(--chrome-tint);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:var(--chrome-shadow),var(--chrome-hi)}
+body.hasnav header{position:sticky;top:0;z-index:6;margin:-12px -16px 8px;padding:calc(8px + env(safe-area-inset-top)) 16px 8px;border:0;border-bottom:1px solid var(--chrome-edge);border-radius:0;animation:none}
+body.hasnav header.tuck{transform:translateY(-110%)}
+#tabs{bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid var(--chrome-edge)}
+body.hasnav main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
+body.ingroup header{display:none!important}
+.gbar{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px;margin:-12px -16px 0;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border-bottom:1px solid var(--chrome-edge)}
+.gbar .meta{flex:1;min-width:0}.gbar .meta b,.gbar .meta small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gbar .meta b{font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}.gbar .meta small{color:var(--soft);font-size:13px}
+button.round0{flex:none;width:40px;min-height:40px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:var(--ink)}
+.joinpill{width:auto;min-height:34px;margin:0;padding:0 16px;border:1px solid transparent;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;box-shadow:none}
+.joinpill.on{background:transparent;color:var(--soft);border-color:var(--line)}
+/* flat pages: no cards */
+#settings,#group,#groups{margin:0 -16px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#settings article,#group article,#groups article{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#settings h2,#groups h2{margin:0;padding:14px 16px 4px;font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.ph2{display:flex;align-items:center;gap:4px;padding:4px 8px 0}.ph2 h2{padding:10px 0 4px}
+.sh{margin:0;padding:28px 16px 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.li{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:52px;margin:0;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--ink);font-size:16px;font-weight:500;text-align:left}
+button.li{transition:background .15s}button.li:active{transform:none;background:rgba(128,150,140,.14)}
+.li .t{display:flex;flex-direction:column;gap:2px;min-width:0}.li .t small{color:var(--soft);font-size:13px;line-height:1.3}
+.li .val{color:var(--soft);font-size:15px}.li .chev{width:18px;height:18px;color:var(--soft);flex:none}
+.li.danger{color:#ff6b6b}.li.slide{flex-direction:column;align-items:stretch;gap:4px}
+.li.slide .top{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.ios-toggle{position:relative;flex:none;width:50px;height:30px;min-height:30px;margin:0;padding:0;border:0;border-radius:999px;background:var(--toggle-off);box-shadow:none;transition:background .25s ease}
+.ios-toggle::before{content:"";position:absolute;inset:-8px -4px}
+.ios-toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .25s ease}
+.ios-toggle[aria-checked=true]{background:#4ade80}.ios-toggle[aria-checked=true]::after{transform:translateX(20px)}
+.ios-toggle:active{transform:none}
+select.pill{width:auto;min-height:34px;margin:0;padding:0 30px 0 14px;border:1px solid var(--line);border-radius:999px;-webkit-appearance:none;appearance:none;background:rgba(128,150,140,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239aa8a1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center;color:var(--ink);font-size:15px;font-weight:600}
+#demo{margin:6px 0 0;padding:14px;border-radius:16px}#demo div{padding:10px 12px;font-size:14px}
+/* community list */
+#groupList .row{width:100%;margin:0;padding:14px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;gap:12px}
+#groupList .row .t{display:flex;flex-direction:column;gap:1px;min-width:0}#groupList .row strong{font-size:17px;color:var(--ink)}#groupList .row small{color:var(--soft);font-size:14px;font-weight:500}
+#groups input,#groups form input{border:0;background:rgba(128,150,140,.16)}
+.face{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;object-fit:cover;background:#0B6B45;color:#fff;font-weight:800;font-size:16px}
+/* posts: no cards, hairlines only */
+.compose{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.compose .col{flex:1;min-width:0}.compose textarea{display:block;min-height:64px;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:18px;line-height:1.4;resize:none}
+.postbtn{width:auto;min-height:36px;margin:4px 0 0 auto;padding:0 18px;border-radius:999px;font-size:15px}
+.post{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.post .main{flex:1;min-width:0}.ph{display:flex;align-items:center;gap:6px;min-height:24px}
+button.nm{width:auto;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--ink);font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.ph .ago{color:var(--soft);font-size:14px;white-space:nowrap}
+.post .body{margin:2px 0 6px;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.pa{display:flex;justify-content:space-between;max-width:300px;margin-left:-10px}
+button.ab{width:auto;min-width:44px;min-height:40px;margin:0;padding:0 10px;gap:6px;border:0;border-radius:20px;background:none;box-shadow:none;color:var(--soft);font-size:13px;font-weight:500;transition:background .15s,color .15s}
+button.ab .i{width:18px;height:18px}
+@media (hover:hover){button.ab:hover{background:rgba(128,150,140,.16)}}
+button.ab.like[aria-pressed=true]{color:#f43f7a}button.ab.like[aria-pressed=true] .i{fill:currentColor}
+button.ab.reply[aria-expanded=true]{color:var(--link)}
+button.ab.more{margin-left:auto}
+.pmenu{display:flex;gap:18px;padding:2px 0 6px}
+button.tx{width:auto;min-height:36px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--soft);font-size:14px;font-weight:600}button.tx.danger{color:#ff6b6b}
+.thread{margin:6px 0 0;padding-left:12px;border-left:2px solid var(--line)}
+.cm{padding:6px 0}.cm .ph{min-height:0}.cm p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cform{display:flex;gap:8px;align-items:center;margin-top:8px}.cform input{min-height:40px;border:0;border-radius:999px;background:rgba(128,150,140,.16);font-size:16px}
+.post.flash{animation:flashbg 1.6s ease-out}@keyframes flashbg{from{background:rgba(242,169,59,.25)}}
+#notes{background:var(--bg);border-color:var(--chrome-edge);border-radius:22px;-webkit-backdrop-filter:none;backdrop-filter:none}
+.note{margin:0;padding:4px 0 4px 8px;border-radius:0;background:transparent;border-bottom:1px solid var(--line)}.note.new{border-left:3px solid #F2A93B}
+.cform button{flex:none;width:40px;min-height:40px;margin:0;padding:0;border-radius:50%}
+</style></head><body class="intro">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD59A" stop-opacity=".95"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".82"/><stop offset="1" stop-color="#075A3A" stop-opacity=".9"/></linearGradient>
+<linearGradient id="lgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
+<linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs></svg><main>
+<header><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="url(#lgBody)"/><path d="M10 36C10 19 22 8 38 8h24c16 0 28 11 28 28-18 12-62 12-80 0z" fill="url(#lgShine)"/><rect x=".75" y=".75" width="98.5" height="98.5" rx="25.25" fill="none" stroke="url(#lgRim)" stroke-width="1.5"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11" d="M62 28a28 28 0 1 0 0 44"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" d="M60 41h20M60 59h20"/></svg><h1>Campus<span>Plug</span></h1><button id="bell" type="button" aria-label="Notifications" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellBadge" hidden></b></button><button id="gear" type="button" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
+<div id="splash"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="url(#lgBody)"/><path d="M10 36C10 19 22 8 38 8h24c16 0 28 11 28 28-18 12-62 12-80 0z" fill="url(#lgShine)"/><rect x=".75" y=".75" width="98.5" height="98.5" rx="25.25" fill="none" stroke="url(#lgRim)" stroke-width="1.5"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11" d="M62 28a28 28 0 1 0 0 44"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" d="M60 41h20M60 59h20"/></svg><p>Your Campus. Your Community. Your Marketplace.</p></div>
 <p id="msg" role="status"></p>
 <section id="auth" hidden>
 <h2>Welcome back</h2>
@@ -185,12 +271,13 @@ body.inthread main{padding-bottom:0}body.inthread #install{display:none!importan
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
 <section id="groups" hidden><h2>Communities</h2>
-<label for="groupSearch">Search communities</label><input id="groupSearch" type="search">
+<div class="pad"><label for="groupSearch" class="vh">Search communities</label><input id="groupSearch" type="search" placeholder="Search communities"></div>
 <div id="groupList"></div>
-<h3>Start a community</h3>
-<form id="groupForm"><label for="gName">Name</label><input id="gName" minlength="3" maxlength="40" required><label for="gAbout">What is it about? (optional)</label><input id="gAbout" maxlength="200"><button>Create community</button></form></section>
+<h3 class="sh">Start a community</h3>
+<form id="groupForm" class="pad"><label for="gName">Name</label><input id="gName" minlength="3" maxlength="40" required><label for="gAbout">What is it about? (optional)</label><input id="gAbout" maxlength="200"><button>Create community</button></form></section>
 <section id="group" hidden></section>
 <section id="settings" hidden></section>
+<div id="notes" hidden role="dialog" aria-label="Notifications"></div>
 <section id="soon" hidden><h2 id="soonTitle"></h2><p><strong>Coming soon.</strong></p><p id="soonText"></p></section>
 <section id="chats" hidden><h2>Chats</h2>
 <label for="chatSearch">Search chats</label><input id="chatSearch" type="search">
@@ -220,7 +307,7 @@ body.inthread main{padding-bottom:0}body.inthread #install{display:none!importan
 <button id="deleteBtn" class="alt" hidden>Delete my account</button>
 <button id="logout" class="alt" hidden>Log out</button>
 </main>
-<nav id="tabs" aria-label="Main" hidden><button type="button" data-tab="stories" aria-label="Stories, coming soon"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2a10 10 0 0 1 9 5.6M22 12a10 10 0 0 1-5.6 9M12 22a10 10 0 0 1-9-5.6M2 12a10 10 0 0 1 5.6-9"/></svg><em>Soon</em></span><span>Stories</span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span><span>Marketplace</span></button><button type="button" data-tab="communities" aria-label="Communities"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 13a2.5 2.5 0 1 1 1-4.8M19.5 13a2.5 2.5 0 1 0-1-4.8M2 18c0-2 1-3.4 2.8-3.8M22 18c0-2-1-3.4-2.8-3.8"/></svg></span><span>Communities</span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span><span>Chats</span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>You</span></button></nav>
+<nav id="tabs" aria-label="Main" hidden><button type="button" data-tab="stories" aria-label="Stories"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2a10 10 0 0 1 9 5.6M22 12a10 10 0 0 1-5.6 9M12 22a10 10 0 0 1-9-5.6M2 12a10 10 0 0 1 5.6-9"/></svg></span><span>Stories</span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span><span>Marketplace</span></button><button type="button" data-tab="communities" aria-label="Communities"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 13a2.5 2.5 0 1 1 1-4.8M19.5 13a2.5 2.5 0 1 0-1-4.8M2 18c0-2 1-3.4 2.8-3.8M22 18c0-2-1-3.4-2.8-3.8"/></svg></span><span>Communities</span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span><span>Chats</span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>You</span></button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -233,7 +320,7 @@ function tab(name){ for (const b of $('tabs').children) b.dataset.tab === name ?
 function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
-  document.body.classList.toggle('inthread', id === 'thread');
+  document.body.classList.toggle('inthread', id === 'thread'); document.body.classList.toggle('ingroup', id === 'group');
   if (id === 'market') tab('market');
   if (id !== 'thread') current = null; }
 async function route(){
@@ -245,7 +332,7 @@ async function route(){
   if (error) return say(error.message);
   if (!data) return show('verify');
   approved = data.status === 'approved';
-  if (approved) { me = session.user.id; show('market'); loadAvatar(); listen(); refreshChats(); return loadListings(); }
+  if (approved) { me = session.user.id; show('market'); loadAvatar(); listen(); refreshChats(); refreshNotes(); return loadListings(); }
   $('statusTitle').textContent = { pending:'Your ID is being reviewed.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
   show('done');
 }
@@ -588,6 +675,48 @@ function drawChats(){
   }) : [el('p', words ? 'No chats match.' : 'No chats yet. Open a listing and tap Contact seller.')]));
 }
 async function openChats(){ tab('chats'); show('chats'); scrollTo(0, 0); const error = await refreshChats(); if (error) say(error.message); }
+let notesOpen = false;
+async function refreshNotes(){
+  if (!approved) return;
+  const r = await db.from('notifications').select('id', { count:'exact', head:true }).is('read_at', null);
+  const n = r.error ? 0 : (r.count || 0);
+  $('bellBadge').textContent = n > 99 ? '99+' : n; $('bellBadge').hidden = !n;
+  $('bell').setAttribute('aria-label', n ? 'Notifications, ' + n + ' unread' : 'Notifications');
+}
+function closeNotes(){ notesOpen = false; $('notes').hidden = true; $('bell').setAttribute('aria-expanded', 'false'); }
+async function loadNotes(){
+  const body = $('notesBody');
+  const { data, error } = await db.rpc('my_notifications');
+  if (error) return body.replaceChildren(el('p', 'Could not load notifications. ' + error.message));
+  body.replaceChildren(...(data.length ? data.map(n => {
+    const row = el('div'); row.className = 'note' + (n.read_at ? '' : ' new');
+    const open = el('button'); open.type = 'button';
+    open.append(el('span', n.actor_name + (n.kind === 'like' ? ' liked your post' : ' commented on your post')), el('small', '“' + n.snippet + '” · ' + n.community_name + ' · ' + when(n.created_at)));
+    open.onclick = async () => {
+      closeNotes();
+      if (!n.read_at) { await db.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id); refreshNotes(); }
+      tab('communities'); lastTab = 'communities'; await loadGroups(); openGroup(n.community_id, n.post_id);
+    };
+    const x = button('×', async () => { const d = await db.from('notifications').delete().eq('id', n.id); if (d.error) return say(d.error.message); loadNotes(); refreshNotes(); }); x.className = 'x'; x.setAttribute('aria-label', 'Dismiss notification');
+    row.append(open, x); return row;
+  }) : [el('p', 'No notifications yet. You will see likes and comments on your posts here.')]));
+}
+async function openNotes(){
+  if (notesOpen) return closeNotes();
+  notesOpen = true; $('notes').hidden = false; $('bell').setAttribute('aria-expanded', 'true');
+  const all = button('Mark all read', async () => {
+    const r = await db.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
+    if (r.error) return say(r.error.message); loadNotes(); refreshNotes();
+  }, true);
+  const close = button('Close', closeNotes, true);
+  const top = el('div'); top.className = 'acts'; top.append(all, close);
+  const body = el('div'); body.id = 'notesBody'; body.append(el('p', 'Loading...'));
+  $('notes').replaceChildren(el('h3', 'Notifications'), top, body);
+  loadNotes();
+}
+$('bell').onclick = e => { e.stopPropagation(); say(''); openNotes(); };
+document.addEventListener('click', e => { if (notesOpen && !$('notes').contains(e.target)) closeNotes(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && notesOpen) { closeNotes(); $('bell').focus(); } });
 function listen(){
   if (listening === me || !db.channel) return;
   stopListening(); listening = me;
@@ -598,9 +727,10 @@ function listen(){
   channel = db.channel('messages-' + me)
     .on('postgres_changes', { event:'INSERT', schema:'public', table:'messages' }, heard)
     .on('postgres_changes', { event:'UPDATE', schema:'public', table:'messages' }, heard)
+    .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:'recipient=eq.' + me }, () => { refreshNotes(); if (notesOpen) loadNotes(); })
     .subscribe();
 }
-function stopListening(){ if (channel) db.removeChannel(channel); channel = listening = null; }
+function stopListening(){ if (channel) db.removeChannel(channel); channel = listening = null; closeNotes(); $('bellBadge').hidden = true; }
 async function openThread(id, draft){
   const error = await refreshChats();
   if (error) return say(error.message);
@@ -832,7 +962,7 @@ async function safety(person, box){
   const row = el('div'); row.className = 'two'; row.append(block, report); box.append(row);
 }
 $('threadWho').onclick = () => openProfile(other);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && approved) current ? loadMessages() : refreshChats(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && approved) { current ? loadMessages() : refreshChats(); refreshNotes(); } });
 async function loadChatReports(){
   const { data, error } = await db.from('chat_reports').select('id, reason, reporter, chats(id, title, buyer, seller, buyer_name, seller_name)').order('created_at').limit(20);
   if (error) return say(error.message);
@@ -870,11 +1000,11 @@ function drawGroups(){
   const words = $('groupSearch').value.trim().toLowerCase();
   const rows = groupRows.filter(g => (g.name + ' ' + g.about).toLowerCase().includes(words));
   $('groupList').replaceChildren(...(rows.length ? rows.map(g => {
-    const row = button('', () => openGroup(g.id)); row.className = 'row';
-    const text = el('span');
-    text.append(el('strong', g.name), el('span', g.about || 'No description'), el('span', g.members + (Number(g.members) === 1 ? ' member' : ' members') + (g.joined ? ' · Joined' : '')));
-    row.append(text); return row;
+    const r = el('button'); r.type = 'button'; r.className = 'row'; r.onclick = () => openGroup(g.id);
+    const t = el('span'); t.className = 't'; t.append(el('strong', g.name), el('small', g.about || 'No description'), el('small', g.members + (Number(g.members) === 1 ? ' member' : ' members') + (g.joined ? ' · Joined' : '')));
+    r.append(face(g.name, g.id), t); return r;
   }) : [el('p', words ? 'No communities match.' : 'No communities at your university yet. Start the first one below.')]));
+  for (const f of $('groupList').querySelectorAll('span.face')) delete f.dataset.who;
 }
 async function openGroups(){ tab('communities'); show('groups'); scrollTo(0, 0); if (await loadGroups()) drawGroups(); }
 $('groupSearch').oninput = drawGroups;
@@ -886,91 +1016,118 @@ $('groupForm').onsubmit = async e => {
   $('groupForm').reset(); say(''); await loadGroups(); openGroup(data);
 };
 function actions(...buttons){ const d = el('div'); d.className = 'acts'; d.append(...buttons); return d; }
-async function openGroup(id){
+async function openGroup(id, focusPost){
   if (!groupRows.some(g => g.id === id) && !(await loadGroups())) return;
   const g = groupRows.find(x => x.id === id);
   if (!g) return say('This community is not available.');
   const box = $('group'), feed = el('div');
-  const back = button('Back to communities', () => { say(''); openGroups(); }, true);
-  const join = button(g.joined ? 'Leave community' : 'Join community', async () => {
+  const bar = el('div'); bar.className = 'gbar';
+  const meta = el('div'); meta.className = 'meta'; meta.append(el('b', g.name), el('small', g.members + (Number(g.members) === 1 ? ' member' : ' members') + (g.about ? ' · ' + g.about : '')));
+  const join = el('button', g.joined ? 'Joined' : 'Join'); join.type = 'button'; join.className = 'joinpill' + (g.joined ? ' on' : '');
+  if (g.joined) join.setAttribute('aria-label', 'Joined. Tap to leave this community');
+  join.onclick = async () => {
+    if (g.joined && !confirm('Leave ' + g.name + '?')) return;
     join.disabled = true;
     const r = g.joined ? await db.from('community_members').delete().eq('community_id', id).eq('member', me) : await db.from('community_members').insert({ community_id: id });
     if (r.error) { join.disabled = false; return say(r.error.message); }
     say(''); await loadGroups(); openGroup(id);
-  }, g.joined);
-  box.replaceChildren(back, el('h2', g.name), el('p', g.about), el('small', g.members + (Number(g.members) === 1 ? ' member' : ' members')), join);
+  };
+  bar.append(iconButton('round0', 'Back to communities', 'back', () => { say(''); openGroups(); }), meta, join);
+  box.replaceChildren(bar);
   if (g.joined) {
-    const form = el('form'); form.innerHTML = '<label for="postText">Write a post</label><textarea id="postText" rows="3" maxlength="500" required></textarea><button>Post</button>';
+    const form = el('form'); form.className = 'compose';
+    const col = el('div'); col.className = 'col';
+    const area = el('textarea'); area.rows = 2; area.maxLength = 500; area.required = true; area.placeholder = 'What is happening on campus?'; area.setAttribute('aria-label', 'Write a post'); area.id = 'postText';
+    const go = el('button', 'Post'); go.className = 'postbtn';
+    col.append(area, go); form.append(face(await myName(), me), col);
     form.onsubmit = async e => {
-      e.preventDefault(); const btn = e.submitter, area = form.querySelector('textarea'); if (btn.disabled || !area.value.trim()) return; btn.disabled = true;
+      e.preventDefault(); if (go.disabled || !area.value.trim()) return; go.disabled = true;
       const { error } = await db.from('posts').insert({ community_id: id, body: area.value.trim() });
-      btn.disabled = false; if (error) return say(error.message);
+      go.disabled = false; if (error) return say(error.message);
       area.value = ''; say(''); feed.replaceChildren(); loadFeed(g, feed, null);
     };
     box.append(form);
-  } else box.append(el('p', 'Join this community to post and comment.'));
-  box.append(el('h3', 'Posts'), feed);
-  show('group'); scrollTo(0, 0); loadFeed(g, feed, null);
+  } else { const n = el('p', 'Join this community to post and comment.'); n.className = 'pad'; n.style.color = 'var(--soft)'; box.append(n); }
+  box.append(feed);
+  show('group'); scrollTo(0, 0); dressFaces(box); await loadFeed(g, feed, null);
+  if (focusPost) { const card = feed.querySelector('[data-post="' + focusPost + '"]'); if (card) { card.scrollIntoView({ block:'center' }); card.classList.add('flash'); card.openThread(); } }
 }
 async function loadFeed(g, feed, before){
   const { data, error } = await db.rpc('community_feed', { c: g.id, before });
   if (error) return say(error.message);
   feed.querySelector('.more')?.remove();
-  if (!data.length && before === null) return feed.append(el('p', g.joined ? 'No posts yet. Write the first one.' : 'No posts yet.'));
+  if (!data.length && before === null) { const n = el('p', g.joined ? 'No posts yet. Write the first one.' : 'No posts yet.'); n.className = 'pad'; n.style.color = 'var(--soft)'; return feed.append(n); }
   for (const p of data) feed.append(postCard(g, p));
-  if (data.length === 20) { const more = button('Load more', () => loadFeed(g, feed, data[19].id), true); more.className += ' more'; feed.append(more); }
+  if (data.length === 20) { const more = el('button', 'Load more'); more.type = 'button'; more.className = 'li more'; more.style.justifyContent = 'center'; more.onclick = () => loadFeed(g, feed, data[19].id); feed.append(more); }
+  dressFaces(feed);
 }
 function postCard(g, p){
-  const c = el('article'); c.className = 'post';
-  const who = button(p.author_name, () => { backTo = { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); }, true); who.className = 'who';
-  c.append(who, el('p', p.body), el('small', when(p.created_at)));
+  const c = el('article'); c.className = 'post'; c.dataset.post = p.id;
+  const main = el('div'); main.className = 'main';
+  const nm = el('button', p.author_name); nm.type = 'button'; nm.className = 'nm';
+  nm.onclick = () => { backTo = { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
+  const stamp = el('span', '· ' + ago(p.created_at)); stamp.className = 'ago'; stamp.title = when(p.created_at);
+  const head = el('div'); head.className = 'ph'; head.append(nm, stamp);
+  const body = el('p', p.body); body.className = 'body';
   let likes = Number(p.likes), liked = p.liked, count = Number(p.comments);
-  const like = button('', async () => {
+  const talk = el('div'); talk.className = 'thread'; talk.hidden = true; let loaded = false;
+  const like = iconButton('ab like', 'Like', 'heart', async () => {
     like.disabled = true;
     const r = liked ? await db.from('post_likes').delete().eq('post_id', p.id).eq('liker', me) : await db.from('post_likes').insert({ post_id: p.id });
     like.disabled = false; if (r.error) return say(r.error.message);
     liked = !liked; likes += liked ? 1 : -1; draw();
-  }, true);
-  const talk = el('div'); talk.hidden = true; let loaded = false;
-  const comments = button('', async () => {
-    talk.hidden = !talk.hidden;
+  }, likes);
+  const reply = iconButton('ab reply', 'Replies', 'reply', async () => {
+    talk.hidden = !talk.hidden; reply.setAttribute('aria-expanded', String(!talk.hidden));
     if (!talk.hidden && !loaded) { loaded = true; await thread(); }
-  }, true);
-  const draw = () => { like.textContent = (liked ? 'Liked' : 'Like') + ' · ' + likes; comments.textContent = 'Comments · ' + count; like.setAttribute('aria-pressed', String(liked)); };
+  }, count);
+  const share = iconButton('ab share', 'Share', 'share', async () => {
+    const text = p.body.slice(0, 200) + ' — ' + p.author_name + ' on CampusPlug', data = { title: 'CampusPlug', text, url: location.origin + location.pathname };
+    if (navigator.share) { try { await navigator.share(data); } catch {} return; }
+    try { await navigator.clipboard.writeText(text + ' ' + data.url); say('Copied. You can paste it anywhere.'); } catch { say('Sharing is not available in this browser.'); }
+  });
+  const menu = el('div'); menu.className = 'pmenu'; menu.hidden = true;
+  if (p.author === me) { const d = el('button', 'Delete post'); d.type = 'button'; d.className = 'tx danger'; d.onclick = async () => {
+    if (!confirm('Delete this post?')) return;
+    const r = await db.from('posts').delete().eq('id', p.id).select(); if (r.error) return say(r.error.message); c.remove(); }; menu.append(d); }
+  else { const r0 = el('button', 'Report post'); r0.type = 'button'; r0.className = 'tx'; r0.onclick = async () => {
+    const reason = (prompt('What is wrong with this post?') || '').trim();
+    if (!reason) return; if (reason.length < 3) return say('Please give a little more detail.');
+    const r = await db.from('post_reports').insert({ post_id: p.id, reason: reason.slice(0, 300) });
+    alert(!r.error ? 'Thank you. An admin will review it.' : r.error.code === '23505' ? 'You already reported this post.' : r.error.message); }; menu.append(r0); }
+  const more = iconButton('ab more', 'More actions', 'more', () => { menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', String(!menu.hidden)); });
+  const acts = el('div'); acts.className = 'pa'; acts.append(reply, like, share, more);
+  const draw = () => {
+    like.setAttribute('aria-pressed', String(liked)); like.lastChild.textContent = likes > 0 ? String(likes) : ''; like.setAttribute('aria-label', liked ? 'Unlike' : 'Like');
+    reply.lastChild.textContent = count > 0 ? String(count) : '';
+  };
   async function thread(){
     const { data, error } = await db.rpc('post_thread', { p: p.id });
     if (error) return say(error.message);
     count = data.length; draw();
     const list = data.map(k => {
-      const d = el('div'); d.className = 'cmt'; d.append(el('strong', k.author_name), el('p', k.body), el('small', when(k.created_at)));
-      if (k.author === me) d.append(button('Delete', async () => { const r = await db.from('post_comments').delete().eq('id', k.id); if (r.error) return say(r.error.message); thread(); }, true));
+      const d = el('div'); d.className = 'cm';
+      const h = el('div'); h.className = 'ph'; const who = el('strong', k.author_name); const a = el('span', '· ' + ago(k.created_at)); a.className = 'ago'; h.append(who, a);
+      d.append(h, el('p', k.body));
+      if (k.author === me) { const x = el('button', 'Delete'); x.type = 'button'; x.className = 'tx'; x.onclick = async () => { const r = await db.from('post_comments').delete().eq('id', k.id); if (r.error) return say(r.error.message); thread(); }; d.append(x); }
       return d;
     });
-    const parts = list.length ? list : [el('p', 'No comments yet.')];
+    const parts = list.length ? list : [Object.assign(el('p', 'No replies yet.'), { style: 'color:var(--soft);margin:4px 0' })];
     if (g.joined) {
-      const f = el('form'); f.innerHTML = '<label>Add a comment</label><input maxlength="300" required><button>Send</button>';
+      const f = el('form'); f.className = 'cform'; const inp = el('input'); inp.maxLength = 300; inp.required = true; inp.placeholder = 'Post your reply'; inp.setAttribute('aria-label', 'Reply');
+      const send = iconButton('', 'Send reply', 'send', () => {}); send.type = 'submit'; send.onclick = null; f.append(inp, send);
       f.onsubmit = async e => {
-        e.preventDefault(); const btn = e.submitter, inp = f.querySelector('input'); if (btn.disabled || !inp.value.trim()) return; btn.disabled = true;
+        e.preventDefault(); if (send.disabled || !inp.value.trim()) return; send.disabled = true;
         const r = await db.from('post_comments').insert({ post_id: p.id, body: inp.value.trim() });
-        btn.disabled = false; if (r.error) return say(r.error.message); say(''); thread();
+        send.disabled = false; if (r.error) return say(r.error.message); say(''); thread();
       };
       parts.push(f);
     }
     talk.replaceChildren(...parts);
   }
-  const acts = [like, comments];
-  if (p.author === me) acts.push(button('Delete', async () => {
-    if (!confirm('Delete this post?')) return;
-    const r = await db.from('posts').delete().eq('id', p.id).select();
-    if (r.error) return say(r.error.message); c.remove();
-  }, true));
-  else acts.push(button('Report', async () => {
-    const reason = (prompt('What is wrong with this post?') || '').trim();
-    if (!reason) return; if (reason.length < 3) return say('Please give a little more detail.');
-    const r = await db.from('post_reports').insert({ post_id: p.id, reason: reason.slice(0, 300) });
-    alert(!r.error ? 'Thank you. An admin will review it.' : r.error.code === '23505' ? 'You already reported this post.' : r.error.message);
-  }, true));
-  draw(); c.append(actions(...acts), talk);
+  c.openThread = () => { if (talk.hidden) reply.click(); };
+  draw(); main.append(head, body, acts, menu, talk);
+  c.append(face(p.author_name, p.author), main);
   return c;
 }
 async function loadPostReports(){
@@ -989,39 +1146,97 @@ async function loadPostReports(){
   $('postReports').replaceChildren(...(cards.length ? cards : [el('p', 'No reports.')]));
 }
 
-function pref(label, control){ const l = el('label'); l.className = 'pref'; l.append(el('span', label), control); return l; }
-function box(title, ...parts){ const a = el('article'); a.append(el('h3', title), ...parts); return a; }
+
+const ICON = {
+  back:'<path d="M19 12H5M12 19l-7-7 7-7"/>', chev:'<path d="m9 18 6-6-6-6"/>',
+  reply:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+  heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+  share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+  more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  send:'<path d="M12 19V5M6 11l6-6 6 6"/>' };
+function icon(name){ const t = document.createElement('template'); t.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + '</svg>'; return t.content.firstChild; }
+function iconButton(cls, label, name, onclick, count){
+  const b = el('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.append(icon(name));
+  if (count !== undefined) b.append(el('span', count > 0 ? String(count) : ''));
+  b.onclick = onclick; return b;
+}
+const ago = t => { const s = (Date.now() - new Date(t)) / 1000; return s < 60 ? 'now' : s < 3600 ? Math.floor(s / 60) + 'm' : s < 86400 ? Math.floor(s / 3600) + 'h' : s < 604800 ? Math.floor(s / 86400) + 'd' : new Date(t).toLocaleDateString('en-NG', { day:'numeric', month:'short' }); };
+const avatarCache = new Map();
+function face(name, who){ const f = el('span', (name || '?').trim().slice(0, 1).toUpperCase() || '?'); f.className = 'face'; f.dataset.who = who; return f; }
+async function dressFaces(root){
+  const spans = [...root.querySelectorAll('span.face[data-who]')], ids = [...new Set(spans.map(f => f.dataset.who))].filter(i => !avatarCache.has(i));
+  if (ids.length) {
+    const { data } = await db.from('about').select('id, avatar_path').in('id', ids);
+    for (const i of ids) avatarCache.set(i, null);
+    for (const d of data || []) avatarCache.set(d.id, d.avatar_path);
+  }
+  for (const f of spans) { const path = avatarCache.get(f.dataset.who); if (path && f.isConnected) { const pic = picture(path, ''); pic.className = 'face'; f.replaceWith(pic); } }
+}
+let meName = null;
+async function myName(){ if (meName === null) { const r = await db.rpc('student_card', { person: me }); meName = (r.data && r.data[0] && r.data[0].full_name) || ''; } return meName; }
+
+function section(title, ...rows){ const d = el('div'), h = el('h3', title); h.className = 'sh'; d.append(h, ...rows); return d; }
+function row(title, desc, control){
+  const r = el('div'); r.className = 'li'; const t = el('span'); t.className = 't'; t.append(el('span', title)); if (desc) t.append(el('small', desc));
+  r.append(t); if (control) r.append(control); return r;
+}
+function navRow(title, desc, onclick, danger){
+  const b = el('button'); b.type = 'button'; b.className = 'li' + (danger ? ' danger' : ''); const t = el('span'); t.className = 't'; t.append(el('span', title)); if (desc) t.append(el('small', desc));
+  b.append(t); if (!danger) b.append(icon('chev').cloneNode(true)); b.lastChild.classList && !danger && b.lastChild.classList.add('chev'); b.onclick = onclick; return b;
+}
+function toggle(label, on, set){
+  const b = el('button'); b.type = 'button'; b.className = 'ios-toggle'; b.setAttribute('role', 'switch'); b.setAttribute('aria-label', label); b.setAttribute('aria-checked', String(on));
+  b.onclick = e => { e.stopPropagation(); const next = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', String(next)); Promise.resolve(set(next)).then(ok => { if (ok === false) b.setAttribute('aria-checked', String(!next)); }); };
+  return b;
+}
+function toggleRow(title, desc, on, set){ const t = toggle(title, on, set), r = row(title, desc, t); r.onclick = () => t.click(); return r; }
+function pillSelect(label, options, value, onchange){
+  const sel = el('select'); sel.className = 'pill'; sel.setAttribute('aria-label', label);
+  for (const [v, t] of options) { const o = el('option', t); o.value = v; sel.append(o); }
+  sel.value = value; sel.onchange = () => onchange(sel.value); return sel;
+}
 async function openSettings(){
-  const level = ['performance', 'balanced', 'premium'], names = ['Performance: fastest, least see-through', 'Balanced', 'Premium: most glass, uses more battery'];
-  const theme = el('select'); theme.setAttribute('aria-label', 'Theme');
-  for (const [v, t] of [['', 'Match my phone'], ['light', 'Light'], ['dark', 'Dark']]) { const o = el('option', t); o.value = v; theme.append(o); }
-  theme.value = cpPrefs.theme || ''; theme.onchange = () => { if (theme.value) cpPrefs.theme = theme.value; else delete cpPrefs.theme; cpSave(); };
+  const level = ['performance', 'balanced', 'premium'], names = ['Performance', 'Balanced', 'Premium'];
   const glass = el('input'); glass.type = 'range'; glass.min = 0; glass.max = 2; glass.step = 1; glass.setAttribute('aria-label', 'Glass intensity');
   glass.value = Math.max(0, level.indexOf(cpPrefs.glass || 'balanced'));
-  const said = el('small'); const sync = () => { said.textContent = names[glass.value]; glass.setAttribute('aria-valuetext', names[glass.value]); };
-  glass.oninput = () => { cpPrefs.glass = level[glass.value]; cpSave(); sync(); }; sync();
+  const val = el('span', names[glass.value]); val.className = 'val';
+  glass.oninput = () => { cpPrefs.glass = level[glass.value]; cpSave(); val.textContent = names[glass.value]; glass.setAttribute('aria-valuetext', names[glass.value]); };
+  glass.setAttribute('aria-valuetext', names[glass.value]);
   const demo = el('div'); demo.id = 'demo'; demo.append(el('div', 'This is how glass looks'));
-  const check = (key, on) => { const c = el('input'); c.type = 'checkbox'; c.checked = on; c.onchange = () => { if (key === 'share' ? !c.checked : c.checked) cpPrefs[key] = key === 'share' ? false : true; else delete cpPrefs[key]; cpSave(); }; return c; };
-  const speed = el('select'); speed.setAttribute('aria-label', 'Voice note speed');
-  for (const v of [1, 1.5, 2]) { const o = el('option', v + 'x'); o.value = v; speed.append(o); }
-  speed.value = [1, 1.5, 2].includes(cpPrefs.speed) ? cpPrefs.speed : 1; speed.onchange = () => { cpPrefs.speed = Number(speed.value); cpSave(); };
-  const mail = el('a', 'Contact support'); mail.href = 'mailto:Rufaiahmadkana9@gmail.com?subject=CampusPlug%20support'; mail.style.cssText = 'display:block;padding:12px 0;font-weight:700;color:var(--link)';
+  const slide = el('div'); slide.className = 'li slide'; const top = el('div'); top.className = 'top';
+  const t = el('span'); t.className = 't'; t.append(el('span', 'Glass intensity'), el('small', 'Lower is faster on older phones')); top.append(t, val); slide.append(top, glass, demo);
+  const mail = el('a'); mail.className = 'li'; mail.href = 'mailto:Rufaiahmadkana9@gmail.com?subject=CampusPlug%20support'; mail.style.textDecoration = 'none';
+  { const tt = el('span'); tt.className = 't'; tt.append(el('span', 'Contact support'), el('small', 'Rufaiahmadkana9@gmail.com')); mail.append(tt); const c = icon('chev'); c.classList.add('chev'); mail.append(c); }
   const card = await db.rpc('student_card', { person: me });
   const who = card.data && card.data[0];
-  $('settings').replaceChildren(
-    button('Back', () => $('tabs').querySelector('[data-tab=' + lastTab + ']').click(), true), el('h2', 'Settings'),
-    box('Profile and account', el('p', who ? who.full_name + ' · ' + who.university : 'Your account'),
-      button('Edit profile', () => openProfile(me)), button('Saved items', () => $('savedBtn').click(), true),
-      ...(isAdmin ? [button('Admin: review students and reports', () => $('adminBtn').click(), true)] : []),
-      button('Log out', () => $('logout').click(), true), button('Delete my account', () => $('deleteBtn').click(), true)),
-    box('Appearance', pref('Theme', theme), el('label', 'Glass intensity'), glass, said, demo,
-      pref('High contrast', check('contrast', !!cpPrefs.contrast))),
-    box('Accessibility', pref('Reduce motion', check('calm', !!cpPrefs.calm)), el('small', 'Your phone’s own reduce-motion setting is always respected too.')),
-    box('Chats', pref('Voice note speed', speed), pref('Share typing and online status', check('share', cpPrefs.share !== false))),
-    box('Privacy and data', button('Privacy notice', () => $('privacyBtn').click(), true),
-      button('Reset settings on this phone', () => { for (const k of Object.keys(cpPrefs)) delete cpPrefs[k]; cpSave(); openSettings(); }, true),
-      el('small', 'These settings are kept on this phone only.')),
-    box('About and support', el('p', 'CampusPlug: Your Campus. Your Community. Your Marketplace.'), el('small', 'Early test version'), mail));
+  const back = iconButton('round0', 'Back', 'back', () => $('tabs').querySelector('[data-tab=' + lastTab + ']').click());
+  const head = el('div'); head.className = 'ph2'; head.append(back, el('h2', 'Settings'));
+  const mine = (await db.from('notif_prefs').select('likes, comments').eq('user_id', me).maybeSingle()).data || { likes: true, comments: true };
+  const notify = async (key, on) => {
+    const v = { [key]: on }, u = await db.from('notif_prefs').update(v).eq('user_id', me).select();
+    const r = u.error || u.data.length ? u : await db.from('notif_prefs').insert(v);
+    if (r.error) { say(r.error.message); return false; } say('');
+  };
+  const speedValue = [1, 1.5, 2].includes(cpPrefs.speed) ? cpPrefs.speed : 1;
+  $('settings').replaceChildren(head,
+    section('Account', row(who ? who.full_name : 'Your account', who ? who.university : ''),
+      navRow('Edit profile', 'Photo, course and bio', () => openProfile(me)), navRow('Saved items', '', () => $('savedBtn').click()),
+      ...(isAdmin ? [navRow('Admin', 'Review students and reports', () => $('adminBtn').click())] : []),
+      navRow('Log out', '', () => $('logout').click(), true), navRow('Delete my account', '', () => $('deleteBtn').click(), true)),
+    section('Appearance',
+      row('Theme', '', pillSelect('Theme', [['', 'Match phone'], ['light', 'Light'], ['dark', 'Dark']], cpPrefs.theme || '', v => { if (v) cpPrefs.theme = v; else delete cpPrefs.theme; cpSave(); })),
+      slide),
+    section('Chats',
+      row('Voice note speed', 'Starting speed for playback', pillSelect('Voice note speed', [[1, '1x'], [1.5, '1.5x'], [2, '2x']], speedValue, v => { cpPrefs.speed = Number(v); cpSave(); })),
+      toggleRow('Share typing and online status', 'Let others see when you are typing or online', cpPrefs.share !== false, on => { if (on) delete cpPrefs.share; else cpPrefs.share = false; cpSave(); })),
+    section('Notifications', toggleRow('Likes on my posts', 'Show them in the bell', mine.likes !== false, on => notify('likes', on)), toggleRow('Comments on my posts', 'Show them in the bell', mine.comments !== false, on => notify('comments', on)), row('New messages', 'Appear on the Chats tab. Phone alerts and quiet hours need push setup and are not available yet.')),
+    section('Privacy and data',
+      navRow('Privacy notice', '', () => $('privacyBtn').click()),
+      navRow('Reset settings on this phone', 'Settings are stored on this phone only', () => { for (const k of Object.keys(cpPrefs)) delete cpPrefs[k]; cpSave(); openSettings(); })),
+    section('Accessibility',
+      toggleRow('High contrast', 'Stronger text and borders', !!cpPrefs.contrast, on => { if (on) cpPrefs.contrast = true; else delete cpPrefs.contrast; cpSave(); }),
+      toggleRow('Reduce motion', 'Your phone’s own setting is always respected too', !!cpPrefs.calm, on => { if (on) cpPrefs.calm = true; else delete cpPrefs.calm; cpSave(); })),
+    section('Support', mail, row('CampusPlug', 'Your Campus. Your Community. Your Marketplace. Early test version.')));
   show('settings'); scrollTo(0, 0);
 }
 $('gear').onclick = () => { say(''); openSettings(); };
