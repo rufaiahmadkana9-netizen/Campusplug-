@@ -74,6 +74,9 @@ body.inthread main{padding:0 12px}
 .msg.new{animation:pop .32s cubic-bezier(.2,1.4,.4,1)}.msg.new.mine{transform-origin:bottom right}.msg.new:not(.mine){transform-origin:bottom left}
 #send input{flex:1;min-width:0;min-height:46px}
 #send [hidden]{display:none!important}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acts button{width:auto;min-height:44px;margin:0;padding:0 14px}
+.post p,.cmt p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.post>.who{width:auto;min-height:44px;margin:0;padding:0 4px;background:none;box-shadow:none;font-weight:800}
+.cmt{margin:8px 0 0;padding:8px 12px;border-radius:14px;background:var(--field)}.cmt strong{font-size:13px}
 #attach{background:transparent!important;color:var(--ink)!important;box-shadow:none!important}
 #recLive,#recPreview{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 6px}
 .dot{width:10px;height:10px;border-radius:50%;background:#e5484d;animation:blink 1s infinite}
@@ -152,15 +155,23 @@ body.inthread main{padding-bottom:0}body.inthread #install{display:none!importan
 <div id="people"></div>
 <h3>Reported listings</h3><div id="reports"></div>
 <h3>Reported chats</h3><div id="chatReports"></div>
+<h3>Reported posts</h3><div id="postReports"></div>
 <button id="closeAdmin" class="alt">Back to the app</button></section>
 <section id="privacy" hidden>
 <h2>Privacy notice</h2>
 <p><strong>What we collect:</strong> your email, name, university, matric number, student ID photo and selfie, and anything you post.</p>
 <p><strong>Why:</strong> to check you are a student and run the marketplace.</p>
 <p><strong>Who sees it:</strong> only CampusPlug admins see your ID, selfie and matric number. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Verified students can also see the course, bio and profile photo you choose to add. Profile and listing photos can be opened by anyone who has their link.</p>
+<p><strong>Communities:</strong> posts, likes and comments in a community can be seen by verified students at your university.</p>
 <p><strong>Where it is kept:</strong> with our database provider, Supabase.</p>
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
+<section id="groups" hidden><h2>Communities</h2>
+<label for="groupSearch">Search communities</label><input id="groupSearch" type="search">
+<div id="groupList"></div>
+<h3>Start a community</h3>
+<form id="groupForm"><label for="gName">Name</label><input id="gName" minlength="3" maxlength="40" required><label for="gAbout">What is it about? (optional)</label><input id="gAbout" maxlength="200"><button>Create community</button></form></section>
+<section id="group" hidden></section>
 <section id="soon" hidden><h2 id="soonTitle"></h2><p><strong>Coming soon.</strong></p><p id="soonText"></p></section>
 <section id="chats" hidden><h2>Chats</h2>
 <label for="chatSearch">Search chats</label><input id="chatSearch" type="search">
@@ -190,7 +201,7 @@ body.inthread main{padding-bottom:0}body.inthread #install{display:none!importan
 <button id="deleteBtn" class="alt" hidden>Delete my account</button>
 <button id="logout" class="alt" hidden>Log out</button>
 </main>
-<nav id="tabs" aria-label="Main" hidden><button type="button" data-tab="stories" aria-label="Stories, coming soon"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2a10 10 0 0 1 9 5.6M22 12a10 10 0 0 1-5.6 9M12 22a10 10 0 0 1-9-5.6M2 12a10 10 0 0 1 5.6-9"/></svg><em>Soon</em></span><span>Stories</span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span><span>Marketplace</span></button><button type="button" data-tab="communities" aria-label="Communities, coming soon"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 13a2.5 2.5 0 1 1 1-4.8M19.5 13a2.5 2.5 0 1 0-1-4.8M2 18c0-2 1-3.4 2.8-3.8M22 18c0-2-1-3.4-2.8-3.8"/></svg><em>Soon</em></span><span>Communities</span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span><span>Chats</span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>You</span></button></nav>
+<nav id="tabs" aria-label="Main" hidden><button type="button" data-tab="stories" aria-label="Stories, coming soon"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2a10 10 0 0 1 9 5.6M22 12a10 10 0 0 1-5.6 9M12 22a10 10 0 0 1-9-5.6M2 12a10 10 0 0 1 5.6-9"/></svg><em>Soon</em></span><span>Stories</span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span><span>Marketplace</span></button><button type="button" data-tab="communities" aria-label="Communities"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 13a2.5 2.5 0 1 1 1-4.8M19.5 13a2.5 2.5 0 1 0-1-4.8M2 18c0-2 1-3.4 2.8-3.8M22 18c0-2-1-3.4-2.8-3.8"/></svg></span><span>Communities</span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span><span>Chats</span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>You</span></button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -200,7 +211,7 @@ const say = t => $('msg').textContent = t;
 for (const u of ["Nasarawa State University, Keffi", "ACE Open University", "AbdulKadir Kure University, Minna", "Abdulfattah Durojaiye University", "Abdulrasaq Abubakar Toyin University", "Abdulsalam Abubakar University of Agriculture and Climate Action, Mokwa", "Abia State University, Uturu", "Abubakar Tafawa Balewa University, Bauchi", "Achievers University", "Adamawa State University, Mubi", "Adeche Momoh University", "Adekunle Ajasin University, Akungba", "Adeleke University", "Adeyemi Federal University of Education, Ondo", "Adin Open University", "Admiralty University, Ibusa", "Adorable University of Nigeria", "Afe Babalola University", "African Aviation and Aerospace University", "African University of Economics", "African University of Science and Technology", "Agga University", "Ahmadu Bello University, Zaria", "Ahman Pategi University", "Air Force Institute of Technology, Kaduna", "Ajayi Crowther University", "Akwa Ibom State University", "Al-Ansar University", "Al-Bayan University", "Al-Hikmah University", "Al-Istiqama University", "Al-Muhibbah Open University", "Al-Qalam University", "Aletheia University", "Alex Ekwueme University, Ndufu-Alike", "Aliko Dangote University of Science and Technology, Wudil", "Alolade Oyinlola University", "Alvan Ikoku Federal University of Education, Owerri", "Amadeus University", "Amaj University", "Ambrose Alli University, Ekpoma", "American Imperial University of Nigeria", "American Open University", "American University of Nigeria", "Aminu Dabo University of Health Sciences", "Anan University", "Anchor University", "Arthur Jarvis University", "Atiba University", "Augustine University", "Ave Maria University", "Azione Verde University", "Azman University", "Baba Ahmed University", "Babcock University", "Bamidele Olumilua University of Science and Technology, Ikere", "Bauchi State University, Gadau", "Bayelsa Medical University", "Bayero University, Kano", "Baze University", "Bells University of Technology", "Benson Idahosa University", "Benue State University of Agriculture, Science and Technology, Ihugh", "Bingham University", "Bloomwoods Open University", "Bowen University, Iwo", "Bridget University", "British Canadian University", "Caleb University", "Canaanland University", "Canadian University of Nigeria", "Capital City University", "Caritas University", "Chrisland University", "Christopher University", "Chukwuemeka Odumegwu Ojukwu University, Uli", "City University Abuja", "Claretian University of Nigeria", "Clifford University", "Coal City University", "College of Petroleum and Energy Studies", "Confluence University of Science and Technology, Osara", "Cosmopolitan University", "Covenant University", "Crawford University", "Crescent University", "Crestfield University", "Cross River University of Education and Entrepreneurship", "David Maduemezia University", "David Umahi Federal University of Medical Sciences, Uburu", "Delta State University, Abraka", "Delta University of Science and Technology, Ozoro", "Dennis Osadebe University, Asaba", "Dolphin Maria University", "Dominican University", "Dominion University", "Ebonyi State University of ICT, Science and Technology", "Ebonyi State University, Abakaliki", "Edo State University, Iyamho", "Edusoko University", "Edwin Clark University", "Ekiti State University", "Ekiti-North University", "Eko University of Medical and Health Sciences", "El-Amin University", "Elizade University", "Elrazi Medical University", "Emanuel Alayande University of Education, Oyo", "Emmanuel Ekot University", "Enugu State University of Science and Technology", "Eranova University", "European University of Nigeria", "Euston University", "Evangel University", "Federal University Gashua", "Federal University of Agriculture and Developmental Studies, Iragbuji", "Federal University of Agriculture and Technology, Obio-Akpa", "Federal University of Agriculture and Technology, Okeho", "Federal University of Agriculture, Abeokuta", "Federal University of Agriculture, Bassam-Biri", "Federal University of Agriculture, Mubi", "Federal University of Agriculture, Zuru", "Federal University of Allied Health Sciences, Enugu", "Federal University of Applied Sciences, Kachia", "Federal University of Education, Kontagora", "Federal University of Education, Pankshin", "Federal University of Education, Zaria", "Federal University of Environment and Technology, Tai", "Federal University of Health Science and Technology, Tsafe", "Federal University of Health Sciences, Azare", "Federal University of Health Sciences, Ila Orangun", "Federal University of Health Sciences, Katsina", "Federal University of Health Sciences, Kwale", "Federal University of Health Sciences, Otukpo", "Federal University of Medicine and Medical Sciences, Abeokuta", "Federal University of Petroleum Resources, Effurun", "Federal University of Science and Technology, Epe", "Federal University of Science and Technology, Kabo", "Federal University of Technology and Environmental Studies, Iyin-Ekiti", "Federal University of Technology, Akure", "Federal University of Technology, Babura", "Federal University of Technology, Ikot Abasi", "Federal University of Technology, Minna", "Federal University of Technology, Owerri", "Federal University of Transportation, Daura", "Federal University, Birnin Kebbi", "Federal University, Dutse", "Federal University, Dutsin-Ma", "Federal University, Gusau", "Federal University, Kashere", "Federal University, Lafia", "Federal University, Lokoja", "Federal University, Otuoke", "Federal University, Oye-Ekiti", "Federal University, Wukari", "First Technical University, Ibadan", "Fortune University", "Fountain University", "Franco British International University", "Frontier Open University", "Gerar University of Medical Science", "Glorious Vision University", "Godday Erewa University", "Godfrey Okoye University", "Godswill Akpabio University", "Gombe State University", "Greenfield University", "Greenland University", "Gregory University", "Hallmark University", "Havilla University", "Heerey University", "Hensard University", "Hezekiah University", "High Flyers University", "Hillside University of Science and Technology", "Huda University", "Ibrahim Badamasi Babangida University, Lapai", "Iconic Open University", "Igbinedion University, Okada", "Ignatius Ajuru University of Education", "Imo State University, Owerri", "Isaac Balami University of Aeronautics and Management", "JEFAP University", "James Hope University", "Jewel University", "Jigawa State University of Medical and Allied Health Sciences", "Jimoh Babalola University", "Joseph Ayo Babalola University", "Joseph Sarwuan Tarka University, Makurdi", "Kaduna State University", "Karl-Kumm University", "Kashim Ibrahim University, Maiduguri", "Kebbi State University of Science and Technology, Aliero", "Kevin Eze University", "Khalifa Isiyaku Rabiu University", "Kings University", "Kingsley Ozumba Mbadiwe University, Ogboko", "Kogi State University, Kabba", "Kola Daisi University", "Kwara State University", "Kwara State University of Education", "Kwararafa University", "Ladoke Akintola University of Technology, Ogbomoso", "Lagos State University of Education", "Lagos State University of Science and Technology", "Lagos State University, Ojo", "Landmark University", "Lead City University", "Leadership University", "Legacy University", "Legend Metropolitan University", "Lens University", "Lighthouse University", "Lux Mundi University", "Madonna University, Okija", "Maduka University", "Maranatha University", "Margaret Lawrence University", "Maria Assumpta University", "Maryam Abacha American University of Nigeria", "McPherson University", "Mercy Medical University", "Mewar International University", "Michael Okpara University of Agriculture, Umudike", "Michael and Cecilia Ibru University", "Millennium Crest University", "Minaret University", "Miva Open University", "Modibbo Adama University of Technology, Yola", "Monarch University", "Moshood Abiola University of Science and Technology, Abeokuta", "Mountain Top University", "Mu'azu University", "Mudiame University", "Muhammad Kamalud University", "Nancy Ann Spring University", "National Open University of Nigeria", "National University of Science and Technology, Abuja", "New City University", "Newgate University", "Niger Delta University, Yenagoa", "Nigeria Police Academy, Wudil", "Nigerian Army University, Biu", "Nigerian British University", "Nigerian Defence Academy, Kaduna", "Nigerian Maritime University, Okerenkoko", "Nigerian University of Technology and Management", "Nile University of Nigeria", "Nnamdi Azikiwe University, Awka", "North Eastern University", "NorthWest University Sokoto", "Northwest University, Kano", "Novena University", "Obafemi Awolowo University, Ile-Ife", "Obokun University", "Obong University", "Oduduwa University", "Ojaja University", "Okunland University", "Olabisi Onabanjo University, Ago Iwoye", "Olusegun Agagu University of Science and Technology, Okitipupa", "Omega University", "Osun State University, Osogbo", "Owolabi University", "Oyo Empire University", "PAMO University of Medical Sciences", "Pan-Atlantic University", "Paul University", "PeaceLand University", "Pearl University", "Peter University", "Philomath University", "Phoenix University", "Plateau State University, Bokkos", "Precious Cornerstone University", "Prime University", "Prince Abubakar Audu University, Anyigba", "Rayhaan University", "Redeemer's University", "Regnum Medical University", "Renaissance University", "Rev. Fr. Moses Orshio Adasu University, Makurdi", "Rhema University", "Ritman University", "Rivers State University", "SKAUP Open University", "Saisa University of Medical Sciences and Technology", "Salem University", "Sam Maris University", "Sani Bello University", "Shanahan University", "Shehu Shagari University of Education, Sokoto", "Skyline University", "Sokoto State University", "Southern Atlantic University", "Southwestern University", "Spiritan University", "Sports University", "State University of Medical and Applied Sciences, Igbo-Eno", "Stella Maris University", "Sule Lamido University, Kafin Hausa", "Summit University", "Tai Solarin Federal University of Education, Ijagun", "Tansian University", "Taraba State University of Tropical Agriculture, Gembu", "Taraba State University, Jalingo", "Tazkiyah University", "The Duke Medical University", "The Rock University", "Thomas Adewumi University", "Tonie Iredia University of Communication", "Topfaith University", "Transatlantic University of Medicine and Health Sciences", "Trinity University", "Umaru Musa Yar'Adua University, Katsina", "Ummah University of Nigeria", "Unique Open University", "University of Abuja", "University of Aeronautics and Aerospace Engineering, Ezza", "University of Africa, Toru-Orua", "University of Agriculture and Environmental Sciences, Umuagwo", "University of Benin", "University of Calabar", "University of Cross River State, Calabar", "University of Delta, Agbor", "University of Fortune", "University of Ibadan", "University of Ilesa", "University of Ilorin", "University of Innovation, Science and Technology, Omuma", "University of Jos", "University of Lagos", "University of Maiduguri", "University of Maritime Studies, Oron", "University of Medical Sciences, Ondo City", "University of Mkar", "University of Nigeria, Nsukka", "University of Offa", "University of Port Harcourt", "University of Uyo", "University on the Niger", "Usmanu Danfodiyo University", "Venite University", "Veritas University", "Vision University", "Wellspring University", "Wesley University", "West Midlands Open University", "Western Delta University", "Westland University", "Wigwe University", "Yobe State University, Damaturu", "Yusuf Maitama Sule Federal University of Education, Kano", "Zamfara State University"]) $('uni').add(new Option(u));
 let approved = false;
 function tab(name){ for (const b of $('tabs').children) b.dataset.tab === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }
-function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
+function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
   document.body.classList.toggle('inthread', id === 'thread');
@@ -208,7 +219,7 @@ function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','
   if (id !== 'thread') current = null; }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
-  if (!session) { approved = false; stopListening(); chatRows = []; $('badge').hidden = true; $('tabs').querySelector('[data-tab=you] .ic').innerHTML = youIcon; }
+  if (!session) { approved = false; stopListening(); chatRows = []; groupRows = []; $('badge').hidden = true; $('tabs').querySelector('[data-tab=you] .ic').innerHTML = youIcon; }
   if (!session) return show(location.hash === '#signup' ? 'signup' : 'auth');
   db.rpc('is_admin').then(r => $('adminBtn').hidden = r.data !== true);
   const { data, error } = await db.from('profiles').select('status').eq('id', session.user.id).maybeSingle();
@@ -362,7 +373,7 @@ async function extras(item, box){
   }, true));
 }
 async function openProfile(person){
-  const fromChat = current;
+  const fromChat = current, ret = backTo; backTo = null;
   say('Loading...');
   const card_ = await db.rpc('student_card', { person });
   if (card_.error) return say(card_.error.message);
@@ -403,7 +414,8 @@ async function openProfile(person){
   page(box, el('h3', 'Listings'), ...(theirs.data && theirs.data.length ? theirs.data.map(card) : [el('p', 'No listings yet.')]));
   if (person === me) { $('aCourse').value = about.course; $('aBio').value = about.bio; }
   else safety(person, box);
-  if (fromChat) { const back = $('detail').firstChild; back.textContent = 'Back to chat'; back.onclick = () => openThread(fromChat); }
+  if (ret) { const back = $('detail').firstChild; back.textContent = ret.label; back.onclick = ret.go; }
+  else if (fromChat) { const back = $('detail').firstChild; back.textContent = 'Back to chat'; back.onclick = () => openThread(fromChat); }
 }
 const youIcon = $('tabs').querySelector('[data-tab=you] .ic').innerHTML;
 async function loadAvatar(){
@@ -418,6 +430,7 @@ $('tabs').onclick = e => {
   if (name === 'market') { show('market'); scrollTo(0, 0); return loadListings(); }
   tab(name);
   if (name === 'chats') return openChats();
+  if (name === 'communities') return openGroups();
   if (name === 'you') return openProfile(me);
   $('soonTitle').textContent = name[0].toUpperCase() + name.slice(1); $('soonText').textContent = soonText[name]; show('soon'); scrollTo(0, 0);
 };
@@ -510,7 +523,7 @@ async function loadReports(){
     return c;
   }) : [el('p', 'No reports.')]));
 }
-$('adminBtn').onclick = () => { say(''); show('admin'); $('adminBtn').hidden = true; loadPeople(); loadReports(); loadChatReports(); };
+$('adminBtn').onclick = () => { say(''); show('admin'); $('adminBtn').hidden = true; loadPeople(); loadReports(); loadChatReports(); loadPostReports(); };
 $('which').onchange = loadPeople;
 $('closeAdmin').onclick = route;
 $('privacyBtn').onclick = () => { show('privacy'); scrollTo(0, 0); };
@@ -532,7 +545,7 @@ $('deleteBtn').onclick = async () => {
   await db.auth.signOut({ scope: 'local' }); history.replaceState(null, '', '#login'); say('Your account was deleted.'); route();
 };
 
-let drawn = null, current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
+let backTo = null, groupRows = [], drawn = null, current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
 const when = t => new Date(t).toLocaleString('en-NG', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
 async function refreshChats(){
   if (!approved) return;
@@ -827,6 +840,134 @@ async function loadChatReports(){
       }, true));
     return c;
   }) : [el('p', 'No reports.')]));
+}
+
+async function loadGroups(){
+  const { data, error } = await db.rpc('community_list');
+  if (error) { say(error.message); return false; }
+  groupRows = data || []; return true;
+}
+function drawGroups(){
+  const words = $('groupSearch').value.trim().toLowerCase();
+  const rows = groupRows.filter(g => (g.name + ' ' + g.about).toLowerCase().includes(words));
+  $('groupList').replaceChildren(...(rows.length ? rows.map(g => {
+    const row = button('', () => openGroup(g.id)); row.className = 'row';
+    const text = el('span');
+    text.append(el('strong', g.name), el('span', g.about || 'No description'), el('span', g.members + (Number(g.members) === 1 ? ' member' : ' members') + (g.joined ? ' · Joined' : '')));
+    row.append(text); return row;
+  }) : [el('p', words ? 'No communities match.' : 'No communities at your university yet. Start the first one below.')]));
+}
+async function openGroups(){ tab('communities'); show('groups'); scrollTo(0, 0); if (await loadGroups()) drawGroups(); }
+$('groupSearch').oninput = drawGroups;
+$('groupForm').onsubmit = async e => {
+  e.preventDefault(); const btn = e.submitter; if (btn.disabled) return; btn.disabled = true; say('Creating...');
+  const { data, error } = await db.rpc('create_community', { group_name: $('gName').value, group_about: $('gAbout').value });
+  btn.disabled = false;
+  if (error) return say(error.code === '23505' ? 'A community with that name already exists at your university.' : error.message);
+  $('groupForm').reset(); say(''); await loadGroups(); openGroup(data);
+};
+function actions(...buttons){ const d = el('div'); d.className = 'acts'; d.append(...buttons); return d; }
+async function openGroup(id){
+  if (!groupRows.some(g => g.id === id) && !(await loadGroups())) return;
+  const g = groupRows.find(x => x.id === id);
+  if (!g) return say('This community is not available.');
+  const box = $('group'), feed = el('div');
+  const back = button('Back to communities', () => { say(''); openGroups(); }, true);
+  const join = button(g.joined ? 'Leave community' : 'Join community', async () => {
+    join.disabled = true;
+    const r = g.joined ? await db.from('community_members').delete().eq('community_id', id).eq('member', me) : await db.from('community_members').insert({ community_id: id });
+    if (r.error) { join.disabled = false; return say(r.error.message); }
+    say(''); await loadGroups(); openGroup(id);
+  }, g.joined);
+  box.replaceChildren(back, el('h2', g.name), el('p', g.about), el('small', g.members + (Number(g.members) === 1 ? ' member' : ' members')), join);
+  if (g.joined) {
+    const form = el('form'); form.innerHTML = '<label for="postText">Write a post</label><textarea id="postText" rows="3" maxlength="500" required></textarea><button>Post</button>';
+    form.onsubmit = async e => {
+      e.preventDefault(); const btn = e.submitter, area = form.querySelector('textarea'); if (btn.disabled || !area.value.trim()) return; btn.disabled = true;
+      const { error } = await db.from('posts').insert({ community_id: id, body: area.value.trim() });
+      btn.disabled = false; if (error) return say(error.message);
+      area.value = ''; say(''); feed.replaceChildren(); loadFeed(g, feed, null);
+    };
+    box.append(form);
+  } else box.append(el('p', 'Join this community to post and comment.'));
+  box.append(el('h3', 'Posts'), feed);
+  show('group'); scrollTo(0, 0); loadFeed(g, feed, null);
+}
+async function loadFeed(g, feed, before){
+  const { data, error } = await db.rpc('community_feed', { c: g.id, before });
+  if (error) return say(error.message);
+  feed.querySelector('.more')?.remove();
+  if (!data.length && before === null) return feed.append(el('p', g.joined ? 'No posts yet. Write the first one.' : 'No posts yet.'));
+  for (const p of data) feed.append(postCard(g, p));
+  if (data.length === 20) { const more = button('Load more', () => loadFeed(g, feed, data[19].id), true); more.className += ' more'; feed.append(more); }
+}
+function postCard(g, p){
+  const c = el('article'); c.className = 'post';
+  const who = button(p.author_name, () => { backTo = { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); }, true); who.className = 'who';
+  c.append(who, el('p', p.body), el('small', when(p.created_at)));
+  let likes = Number(p.likes), liked = p.liked, count = Number(p.comments);
+  const like = button('', async () => {
+    like.disabled = true;
+    const r = liked ? await db.from('post_likes').delete().eq('post_id', p.id).eq('liker', me) : await db.from('post_likes').insert({ post_id: p.id });
+    like.disabled = false; if (r.error) return say(r.error.message);
+    liked = !liked; likes += liked ? 1 : -1; draw();
+  }, true);
+  const talk = el('div'); talk.hidden = true; let loaded = false;
+  const comments = button('', async () => {
+    talk.hidden = !talk.hidden;
+    if (!talk.hidden && !loaded) { loaded = true; await thread(); }
+  }, true);
+  const draw = () => { like.textContent = (liked ? 'Liked' : 'Like') + ' · ' + likes; comments.textContent = 'Comments · ' + count; like.setAttribute('aria-pressed', String(liked)); };
+  async function thread(){
+    const { data, error } = await db.rpc('post_thread', { p: p.id });
+    if (error) return say(error.message);
+    count = data.length; draw();
+    const list = data.map(k => {
+      const d = el('div'); d.className = 'cmt'; d.append(el('strong', k.author_name), el('p', k.body), el('small', when(k.created_at)));
+      if (k.author === me) d.append(button('Delete', async () => { const r = await db.from('post_comments').delete().eq('id', k.id); if (r.error) return say(r.error.message); thread(); }, true));
+      return d;
+    });
+    const parts = list.length ? list : [el('p', 'No comments yet.')];
+    if (g.joined) {
+      const f = el('form'); f.innerHTML = '<label>Add a comment</label><input maxlength="300" required><button>Send</button>';
+      f.onsubmit = async e => {
+        e.preventDefault(); const btn = e.submitter, inp = f.querySelector('input'); if (btn.disabled || !inp.value.trim()) return; btn.disabled = true;
+        const r = await db.from('post_comments').insert({ post_id: p.id, body: inp.value.trim() });
+        btn.disabled = false; if (r.error) return say(r.error.message); say(''); thread();
+      };
+      parts.push(f);
+    }
+    talk.replaceChildren(...parts);
+  }
+  const acts = [like, comments];
+  if (p.author === me) acts.push(button('Delete', async () => {
+    if (!confirm('Delete this post?')) return;
+    const r = await db.from('posts').delete().eq('id', p.id).select();
+    if (r.error) return say(r.error.message); c.remove();
+  }, true));
+  else acts.push(button('Report', async () => {
+    const reason = (prompt('What is wrong with this post?') || '').trim();
+    if (!reason) return; if (reason.length < 3) return say('Please give a little more detail.');
+    const r = await db.from('post_reports').insert({ post_id: p.id, reason: reason.slice(0, 300) });
+    alert(!r.error ? 'Thank you. An admin will review it.' : r.error.code === '23505' ? 'You already reported this post.' : r.error.message);
+  }, true));
+  draw(); c.append(actions(...acts), talk);
+  return c;
+}
+async function loadPostReports(){
+  const { data, error } = await db.from('post_reports').select('id, reason, posts(id, body, author)').order('created_at').limit(20);
+  if (error) return say(error.message);
+  const cards = await Promise.all(data.filter(r => r.posts).map(async r => {
+    const post = r.posts, card = await db.rpc('student_card', { person: post.author });
+    const name = (card.data && card.data[0] && card.data[0].full_name) || 'this student';
+    const c = el('article'); c.append(el('h3', 'Post by ' + name), el('p', post.body), el('p', 'Reason: ' + r.reason));
+    c.append(actions(
+      button('Delete post', async () => { const d = await db.from('posts').delete().eq('id', post.id); if (d.error) return say(d.error.message); loadPostReports(); }),
+      button('Suspend ' + name, async () => { if (!confirm('Suspend ' + name + '?')) return; const s = await db.rpc('set_status', { person: post.author, new_status: 'suspended' }); say(s.error ? s.error.message : name + ' is suspended.'); }),
+      button('Dismiss report', async () => { const d = await db.from('post_reports').delete().eq('id', r.id); if (d.error) return say(d.error.message); loadPostReports(); }, true)));
+    return c;
+  }));
+  $('postReports').replaceChildren(...(cards.length ? cards : [el('p', 'No reports.')]));
 }
 $('logout').onclick = async () => { await db.auth.signOut(); history.replaceState(null, '', '#login'); say(''); route(); };
 setTimeout(route, 1500); // show the logo first
