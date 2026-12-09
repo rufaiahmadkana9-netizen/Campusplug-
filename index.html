@@ -697,7 +697,11 @@ function joinRoom(id){
     if (room !== r) return;
     const them = Object.entries(r.presenceState()).filter(([k]) => k !== me).flatMap(([, v]) => v);
     status(them.some(x => x.typing && Date.now() - x.at < 7000) ? 'typing...' : them.length ? 'Online' : 'View profile');
-  }).subscribe(st => { if (st === 'SUBSCRIBED' && room === r) r.track({ typing: false, at: Date.now() }); });
+  }).subscribe((st, err) => {
+    if (room !== r) return;
+    if (st === 'SUBSCRIBED') r.track({ typing: false, at: Date.now() });
+    else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') status('Live status off (' + st.toLowerCase().replace('_', ' ') + (err && err.message ? ': ' + String(err.message).slice(0, 60) : '') + ')');
+  });
 }
 function tell(typing){ if (room) { lastTrack = Date.now(); room.track({ typing, at: lastTrack }); } }
 function typed(){
