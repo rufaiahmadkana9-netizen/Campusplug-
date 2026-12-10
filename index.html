@@ -252,7 +252,7 @@ button.pill.on,select.pill.on{border-color:rgba(11,138,85,.55);background:rgba(1
 .story{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--ink);font-size:12px;font-weight:600}
 .story small{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--soft)}
 .story .ring{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--line,rgba(128,128,128,.25))}
-.story.unseen .ring{background:linear-gradient(135deg,#1D9BF0,#0B6B45)}.story.empty .ring{background:none;border:1.5px dashed var(--soft)}
+.story.unseen .ring{background:linear-gradient(135deg,#1D9BF0,#0B6B45)}.story.nostory .ring{background:none;border:1.5px dashed var(--soft)}
 .story .ring .face{width:56px;height:56px;border:2px solid var(--bg);box-sizing:content-box;margin:0;font-size:22px}
 .story .plus{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#0B6B45;color:#fff;font:700 15px/20px system-ui;text-align:center;font-style:normal;border:2px solid var(--bg)}
 .storywrap{position:relative;flex:none}.storyplus{position:absolute;right:2px;top:40px;width:22px;height:22px;min-height:22px;margin:0;padding:0;border-radius:50%;border:2px solid var(--bg);background:#0B6B45;color:#fff;font:700 15px/18px system-ui;box-shadow:none;display:block}
@@ -1573,7 +1573,7 @@ async function loadStories(){
   sweepOldStories();
 }
 function storyBubble(r, own){
-  const b = el('button'); b.type = 'button'; b.className = 'story' + (r.unseen > 0 ? ' unseen' : '') + (own && !r.total ? ' empty' : '');
+  const b = el('button'); b.type = 'button'; b.className = 'story' + (r.unseen > 0 ? ' unseen' : '') + (own && !r.total ? ' nostory' : '');
   const ring = el('span'); ring.className = 'ring'; ring.append(face(own ? meName || 'Y' : r.author_name, r.author));
   if (own && !r.total) { const plus = el('i', '+'); plus.className = 'plus'; plus.setAttribute('aria-hidden', 'true'); ring.append(plus); }
   const nm = el('small', own ? 'Your story' : r.author_name.split(' ')[0]);
