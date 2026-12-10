@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#F8F9FA"><meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<script>(function(){var P={};try{P=JSON.parse(localStorage.getItem('cp-prefs')||'{}')}catch(e){}if(!P||typeof P!=='object')P={};window.cpPrefs=P;window.cpApply=function(){var h=document.documentElement,p=window.cpPrefs;h.dataset.theme=p.theme==='dark'?'dark':'light';h.dataset.glass=p.glass||'balanced';if(p.calm)h.dataset.calm='1';else delete h.dataset.calm;if(p.contrast)h.dataset.contrast='1';else delete h.dataset.contrast};window.cpSave=function(){try{localStorage.setItem('cp-prefs',JSON.stringify(window.cpPrefs))}catch(e){}window.cpApply()};window.cpApply()})()</script>
+<script>(function(){var P={};try{P=JSON.parse(localStorage.getItem('cp-prefs')||'{}')}catch(e){}if(!P||typeof P!=='object')P={};window.cpPrefs=P;window.cpApply=function(){var h=document.documentElement,p=window.cpPrefs;var dk=p.theme==='dark'||p.theme==='light'?p.theme==='dark':(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);h.dataset.theme=dk?'dark':'light';var m=document.querySelector('meta[name=theme-color]');if(m)m.content=dk?'#000000':'#F8F9FA';h.dataset.glass=p.glass||'balanced';if(p.calm)h.dataset.calm='1';else delete h.dataset.calm;if(p.contrast)h.dataset.contrast='1';else delete h.dataset.contrast};window.cpSave=function(){try{localStorage.setItem('cp-prefs',JSON.stringify(window.cpPrefs))}catch(e){}window.cpApply()};window.cpApply();try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(!(window.cpPrefs.theme==='dark'||window.cpPrefs.theme==='light'))window.cpApply()})}catch(e){}})()</script>
 <style>
 :root{--shift:0;--blur:blur(14px) saturate(175%);--drop:0 8px 24px rgba(10,40,30,.14);--ink:#14201A;--soft:#52605A;--bg:#EEF4F2;--glass:rgba(255,255,255,calc(.72 + var(--shift)));--field:rgba(255,255,255,.85);--edge:rgba(255,255,255,.9);--link:#0B6B45;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EDF5F1;--soft:#A9BBB2;--bg:#0C1511;--glass:rgba(30,46,39,calc(.78 + var(--shift)));--field:rgba(15,28,22,.9);--edge:rgba(255,255,255,.14);--link:#6FD6A8;color-scheme:dark}}
@@ -74,7 +74,7 @@ input[type=range]{padding:0;min-height:36px;border:0;background:none;accent-colo
 #demo{margin:8px 0;padding:18px;border-radius:18px;background:linear-gradient(120deg,#1ebe7d,#5a82ff,#f2a93b)}
 #demo div{padding:12px;border-radius:14px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--drop);font-weight:600}
 body.hasnav main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
-body.hasnav #adminBtn,body.hasnav #privacyBtn,body.hasnav #deleteBtn,body.hasnav #logout,#myProfile{display:none!important}
+body.hasnav #adminBtn,body.hasnav #privacyBtn,body.hasnav #deleteBtn,body.hasnav #logout{display:none!important}
 .ic b{position:absolute;top:-5px;left:17px;min-width:18px;padding:0 5px;border-radius:9px;background:#0B8A55;color:#fff;font-size:11px;line-height:18px}
 .row{display:flex;gap:12px;align-items:center;text-align:left;border-radius:20px;padding:10px;background:var(--glass);color:var(--ink);box-shadow:none;border:1px solid var(--edge)}
 .row img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}
@@ -182,9 +182,9 @@ button.tx{width:auto;min-height:36px;margin:0;padding:0;border:0;border-radius:0
 .cform button{flex:none;width:40px;min-height:40px;margin:0;padding:0;border-radius:50%}
 
 /* ===== dark only ===== */
-html[data-theme=dark]{background:#09090B;color-scheme:dark}html[data-theme=light]{background:#F8F9FA;color-scheme:light}
-:root[data-theme="dark"]{--fill:rgba(255,255,255,.07);--press:rgba(255,255,255,.07);--bg:#09090B;--ink:#fff;--soft:rgba(255,255,255,.55);--glass:rgba(24,24,27,calc(.72 + var(--shift)));--field:rgba(255,255,255,.08);--edge:rgba(255,255,255,.1);--link:#6FD6A8;--chrome-tint:rgba(9,9,11,calc(.45 + var(--shift)*2))}
-html[data-theme=dark] body{background:radial-gradient(circle at 8% 0,rgba(30,190,125,.11) 0,transparent 40%),radial-gradient(circle at 100% 38%,rgba(90,130,255,.06) 0,transparent 45%),#09090B}
+html[data-theme=dark]{background:#000000;color-scheme:dark}html[data-theme=light]{background:#F8F9FA;color-scheme:light}
+:root[data-theme="dark"]{--fill:rgba(255,255,255,.07);--press:rgba(255,255,255,.07);--bg:#000000;--ink:#fff;--soft:rgba(255,255,255,.55);--glass:rgba(24,24,27,calc(.72 + var(--shift)));--field:rgba(255,255,255,.08);--edge:rgba(255,255,255,.1);--link:#6FD6A8;--chrome-tint:rgba(0,0,0,calc(.45 + var(--shift)*2))}
+html[data-theme=dark] body{background:radial-gradient(circle at 8% 0,rgba(30,190,125,.11) 0,transparent 40%),radial-gradient(circle at 100% 38%,rgba(90,130,255,.06) 0,transparent 45%),#000000}
 html[data-theme=dark] #tabs{bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px))}
 body.hasnav main{padding-bottom:calc(124px + env(safe-area-inset-bottom))}
 html[data-theme=dark] #tabs button{color:rgba(255,255,255,.62)}#tabs button[aria-current]{color:var(--link)}
@@ -231,7 +231,7 @@ header>svg{filter:drop-shadow(0 3px 6px rgba(11,107,69,.35))}
 /* ===== marketplace grid, chat room, sheet ===== */
 :root{--hh:60px}
 html[data-theme=light]{--in-bg:#ECEFF1;--in-ink:#111418;--bar-bg:rgba(255,255,255,calc(.7 + var(--shift)));--bar-edge:rgba(0,0,0,.06);--vbtn:rgba(0,0,0,.07);--vbar:rgba(0,0,0,.16);--send-bg:rgba(255,255,255,calc(.78 + var(--shift)));--send-edge:rgba(255,255,255,.95);--send-shadow:0 8px 32px rgba(0,0,0,.08),inset 0 1px 0 #fff}
-html[data-theme=dark]{--in-bg:rgba(255,255,255,.1);--in-ink:#fff;--bar-bg:rgba(9,9,11,calc(.62 + var(--shift)*1.6));--bar-edge:rgba(255,255,255,.08);--vbtn:rgba(255,255,255,.14);--vbar:rgba(255,255,255,.22);--send-bg:rgba(24,24,27,calc(.72 + var(--shift)));--send-edge:rgba(255,255,255,.1);--send-shadow:0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
+html[data-theme=dark]{--in-bg:rgba(255,255,255,.1);--in-ink:#fff;--bar-bg:rgba(0,0,0,calc(.62 + var(--shift)*1.6));--bar-edge:rgba(255,255,255,.08);--vbtn:rgba(255,255,255,.14);--vbar:rgba(255,255,255,.22);--send-bg:rgba(24,24,27,calc(.72 + var(--shift)));--send-edge:rgba(255,255,255,.1);--send-shadow:0 8px 32px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
 #market{margin:0 -16px}
 .mbar{position:sticky;top:var(--hh);z-index:5;padding-top:6px;background:var(--bar-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);border-bottom:1px solid var(--bar-edge)}
 .pills{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.pills::-webkit-scrollbar{display:none}
@@ -287,6 +287,75 @@ body.inthread main{padding:0 12px}
 #sheet .panel button{margin:0;min-height:52px;border-radius:16px;font-size:17px}#sheet .panel button+button{margin-top:6px}
 #sheet .danger{background:transparent;color:#ff4d4f;box-shadow:none;border:0}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}}
+
+/* ===== maturity overhaul: tokens, lens, profile, communities sheet ===== */
+:root{--bg-base:#F8F9FA;--bg-surface:rgba(0,0,0,.05);--bg-elevated:#fff;--text-primary:#000;--text-secondary:#6B7280;--border-subtle:rgba(0,0,0,.08);--glass-bg:rgba(255,255,255,.6);--accent:#0B6B45;--sheet-bg:rgba(255,255,255,.9)}
+html[data-theme=dark]{--bg-base:#000;--bg-surface:rgba(255,255,255,.08);--bg-elevated:#111113;--text-primary:#fff;--text-secondary:rgba(255,255,255,.6);--border-subtle:rgba(255,255,255,.1);--glass-bg:rgba(0,0,0,.5);--accent:#6FD6A8;--sheet-bg:rgba(20,20,22,.88)}
+.sk{background:linear-gradient(90deg,var(--bg-surface),rgba(128,128,128,.2),var(--bg-surface));background-size:200% 100%;animation:skm 1.3s linear infinite}
+@keyframes skm{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.sk-item i{display:block;height:12px;border-radius:6px;margin-top:8px}.sk-item i+i{width:60%}
+html[data-theme] #tabs{bottom:calc(16px + env(safe-area-inset-bottom));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+html[data-glass=performance][data-theme] #tabs{-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=dark] #tabs{background:rgba(0,0,0,calc(.5 + var(--shift)));border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+html[data-theme=light] #tabs{background:rgba(255,255,255,calc(.6 + var(--shift)));box-shadow:0 10px 30px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,1)}
+#tabs{isolation:isolate}
+#tabs button{position:relative;z-index:1}
+#tabs button[aria-current]{background:transparent!important;box-shadow:none!important}
+#lens{position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:32px;pointer-events:none;z-index:0;opacity:0;background:rgba(11,107,69,.13);box-shadow:inset 0 1px 1px rgba(255,255,255,.85);will-change:transform;transition:transform .55s cubic-bezier(0.25,1,0.5,1),width .55s cubic-bezier(0.25,1,0.5,1),opacity .2s}
+html[data-theme=dark] #lens{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.18)}
+@media (prefers-reduced-motion:reduce){#lens{transition:none}}
+html[data-calm] #lens{transition:none!important}
+.fab{bottom:calc(100px + env(safe-area-inset-bottom))!important}.fab[hidden]{display:none!important}
+.safe{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding:8px 12px;border:1px solid var(--border-subtle);border-radius:14px;background:var(--glass-bg);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);font-size:12.5px;line-height:1.35;color:var(--text-secondary)}
+.search.glass{border-radius:12px;background:var(--glass-bg);border:1px solid var(--border-subtle);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.search.glass input{background:transparent!important}
+#groupList .row .chev{flex:none;width:18px;color:var(--text-secondary);display:grid;place-items:center;overflow:visible}.chev svg{width:18px;height:18px}
+#groupList .row span.face{flex:0 0 48px;width:48px;height:48px}
+/* profile */
+#detail .prof{margin:0 -16px}
+.cover{position:relative;height:128px;overflow:hidden;background:linear-gradient(135deg,#0B6B45,#17935c 55%,#3b6fd8)}.cover.sk{background:var(--bg-surface)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.ptop{display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px;margin-top:-44px;position:relative}
+.pav{width:88px;height:88px;border-radius:50%;border:4px solid var(--bg-base);background:var(--bg-base);overflow:hidden;flex:none}
+.pav img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pav .face{width:100%;height:100%;font-size:34px}
+.pav.sk{background:var(--bg-surface)}
+button.outline{width:auto;min-height:36px;margin:0 0 6px;padding:0 16px;border:1px solid var(--border-subtle);border-radius:999px;background:transparent;color:var(--text-primary);box-shadow:none;font-size:14px;font-weight:700}
+button.outline:active{background:var(--bg-surface)}
+.pinfo{padding:10px 16px 4px}.pinfo .sk{display:block;height:14px;border-radius:7px;margin:10px 0;width:60%}.pinfo .sk+.sk{width:40%}
+.pname{display:flex;align-items:center;gap:6px;margin:0;padding:0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--text-primary)}
+.vtick{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0B8A55;color:#fff;flex:none}.vtick svg{width:13px;height:13px;stroke-width:3}
+.muted{margin:2px 0;color:var(--text-secondary);font-size:15px}.muted.sm{font-size:13px}
+.bio{margin:10px 0 4px;color:var(--text-primary);font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.pacts{margin-top:12px;border-top:1px solid var(--border-subtle)}
+button.prow{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:52px;margin:0;padding:0 16px;border:0;border-bottom:1px solid var(--border-subtle);border-radius:0;background:transparent;box-shadow:none;color:var(--text-primary);font-size:16px;font-weight:500;text-align:left}
+button.prow:active{background:var(--bg-surface)}button.prow.danger{color:#ff4d4f}
+button.prow .chev{display:grid;place-items:center;width:18px;color:var(--text-secondary)}
+#detail .prof .sh{padding-top:22px}
+/* sheets and floating labels */
+#eSheet,#cSheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+#eSheet[hidden],#cSheet[hidden]{display:none}
+#eSheet .scrim,#cSheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.epanel,.cpanel{position:relative;width:min(460px,100%);max-height:92vh;max-height:92dvh;overflow:auto;margin:0;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border:1px solid var(--border-subtle);border-bottom:0;border-radius:24px 24px 0 0;background:var(--sheet-bg);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:rise .26s cubic-bezier(.2,.8,.2,1)}
+.grab{width:40px;height:5px;margin:2px auto 10px;border-radius:3px;background:var(--border-subtle);touch-action:none}
+.cpanel h3{margin:4px 0 6px;font-size:20px}
+.ehead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ehead strong{font-size:17px}
+button.gbtn{width:auto;min-height:40px;margin:0;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700}
+.sact{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.fl{position:relative;margin-top:16px}
+.fl input,.fl textarea{display:block;width:100%;min-height:0;margin:0;padding:22px 0 6px;border:0;border-bottom:1px solid var(--border-subtle);border-radius:0;background:transparent;color:var(--text-primary);font-size:16px;resize:none;box-shadow:none;outline:none;transition:border-color .15s,box-shadow .15s}
+.fl label{position:absolute;left:0;top:22px;margin:0;color:var(--text-secondary);font-size:16px;pointer-events:none;transform-origin:left top;transition:transform .15s ease,color .15s}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label{transform:translateY(-18px) scale(.8)}
+.fl input:focus,.fl textarea:focus{border-bottom-color:#0B8A55;box-shadow:0 1px 0 #0B8A55}.fl input:focus+label,.fl textarea:focus+label{color:#0B8A55}
+.cnt{position:absolute;right:0;bottom:-18px;font-size:11px;color:var(--text-secondary)}
+.err{min-height:18px;margin:22px 0 0;color:#ff4d4f;font-size:14px}
+.ecover,.eav{position:relative;display:block;margin:0;padding:0;border:0;overflow:hidden;background:linear-gradient(135deg,#0B6B45,#17935c 55%,#3b6fd8);box-shadow:none}
+.ecover{width:100%;height:110px;border-radius:14px}
+.eav{width:84px;height:84px;margin-top:-42px;margin-left:14px;border-radius:50%;border:4px solid var(--sheet-bg);background:#0B6B45;color:#fff;font-size:32px;font-weight:800}
+.eimg{display:grid;place-items:center;width:100%;height:100%}.eimg img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.ecam{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3);color:#fff}.ecam svg{width:24px;height:24px}
+#groupList>p{padding:16px;margin:0;color:var(--text-secondary)}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
@@ -332,7 +401,6 @@ body.inthread main{padding:0 12px}
 <select id="filter" class="pill" aria-label="Category"><option value="All">All categories</option><option>Items</option><option>Food</option><option>Housing</option><option>Services</option></select>
 <button type="button" id="priceBtn" class="pill" aria-expanded="false" aria-controls="pricePop">Price</button>
 <button type="button" id="savedBtn" class="pill">Saved</button>
-<button type="button" id="myProfile" class="pill">My profile</button>
 </div>
 <div id="pricePop" class="pad" hidden><div class="two"><div><label for="min">Lowest ₦</label><input id="min" type="number" min="0" inputmode="numeric"></div><div><label for="max">Highest ₦</label><input id="max" type="number" min="0" inputmode="numeric"></div></div>
 <div class="pactions"><button type="button" id="priceClear" class="tx">Clear</button><button type="button" id="priceDone" class="pill on">Done</button></div></div>
@@ -372,10 +440,15 @@ body.inthread main{padding:0 12px}
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
 <section id="groups" hidden><h2>Communities</h2>
-<div class="pad"><label for="groupSearch" class="vh">Search communities</label><input id="groupSearch" type="search" placeholder="Search communities"></div>
-<div id="groupList"></div>
-<h3 class="sh">Start a community</h3>
-<form id="groupForm" class="pad"><label for="gName">Name</label><input id="gName" minlength="3" maxlength="40" required><label for="gAbout">What is it about? (optional)</label><input id="gAbout" maxlength="200"><button>Create community</button></form></section>
+<div class="pad"><label for="groupSearch" class="vh">Search communities</label><div class="search glass"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="groupSearch" type="search" placeholder="Search communities" autocomplete="off"></div></div>
+<div id="groupList"></div></section>
+<button id="newGroup" type="button" class="fab" aria-label="Start a community" aria-haspopup="dialog" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden><div class="scrim"></div>
+<form id="groupForm" class="cpanel" novalidate><div class="grab" aria-hidden="true"></div><h3 id="cTitle">Start a community</h3>
+<div class="fl"><input id="gName" minlength="3" maxlength="40" required placeholder=" " autocomplete="off"><label for="gName">Community name</label><span class="cnt" id="gNameCnt">0/40</span></div>
+<div class="fl"><textarea id="gAbout" rows="2" maxlength="200" placeholder=" "></textarea><label for="gAbout">What is it about? (optional)</label><span class="cnt" id="gAboutCnt">0/200</span></div>
+<p id="gErr" class="err" role="alert"></p>
+<div class="sact"><button type="button" class="tx" id="gCancel">Cancel</button><button type="submit" class="gbtn" id="gCreate">Create community</button></div></form></div>
 <section id="group" hidden></section>
 <section id="settings" hidden></section>
 <div id="notes" hidden role="dialog" aria-label="Notifications"></div>
@@ -408,7 +481,7 @@ body.inthread main{padding:0 12px}
 <button id="deleteBtn" class="alt" hidden>Delete my account</button>
 <button id="logout" class="alt" hidden>Log out</button>
 </main>
-<nav id="tabs" aria-label="Main" hidden><button type="button" data-tab="stories" aria-label="Stories"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2a10 10 0 0 1 9 5.6M22 12a10 10 0 0 1-5.6 9M12 22a10 10 0 0 1-9-5.6M2 12a10 10 0 0 1 5.6-9"/></svg></span><span>Stories</span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span><span>Marketplace</span></button><button type="button" data-tab="communities" aria-label="Communities"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 13a2.5 2.5 0 1 1 1-4.8M19.5 13a2.5 2.5 0 1 0-1-4.8M2 18c0-2 1-3.4 2.8-3.8M22 18c0-2-1-3.4-2.8-3.8"/></svg></span><span>Communities</span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span><span>Chats</span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>You</span></button></nav>
+<nav id="tabs" aria-label="Main" hidden><span id="lens" aria-hidden="true"></span><button type="button" data-tab="stories" aria-label="Stories"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2a10 10 0 0 1 9 5.6M22 12a10 10 0 0 1-5.6 9M12 22a10 10 0 0 1-9-5.6M2 12a10 10 0 0 1 5.6-9"/></svg></span><span>Stories</span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span><span>Marketplace</span></button><button type="button" data-tab="communities" aria-label="Communities"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 13a2.5 2.5 0 1 1 1-4.8M19.5 13a2.5 2.5 0 1 0-1-4.8M2 18c0-2 1-3.4 2.8-3.8M22 18c0-2-1-3.4-2.8-3.8"/></svg></span><span>Communities</span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span><span>Chats</span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>You</span></button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -417,24 +490,43 @@ const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
 for (const u of ["Nasarawa State University, Keffi", "ACE Open University", "AbdulKadir Kure University, Minna", "Abdulfattah Durojaiye University", "Abdulrasaq Abubakar Toyin University", "Abdulsalam Abubakar University of Agriculture and Climate Action, Mokwa", "Abia State University, Uturu", "Abubakar Tafawa Balewa University, Bauchi", "Achievers University", "Adamawa State University, Mubi", "Adeche Momoh University", "Adekunle Ajasin University, Akungba", "Adeleke University", "Adeyemi Federal University of Education, Ondo", "Adin Open University", "Admiralty University, Ibusa", "Adorable University of Nigeria", "Afe Babalola University", "African Aviation and Aerospace University", "African University of Economics", "African University of Science and Technology", "Agga University", "Ahmadu Bello University, Zaria", "Ahman Pategi University", "Air Force Institute of Technology, Kaduna", "Ajayi Crowther University", "Akwa Ibom State University", "Al-Ansar University", "Al-Bayan University", "Al-Hikmah University", "Al-Istiqama University", "Al-Muhibbah Open University", "Al-Qalam University", "Aletheia University", "Alex Ekwueme University, Ndufu-Alike", "Aliko Dangote University of Science and Technology, Wudil", "Alolade Oyinlola University", "Alvan Ikoku Federal University of Education, Owerri", "Amadeus University", "Amaj University", "Ambrose Alli University, Ekpoma", "American Imperial University of Nigeria", "American Open University", "American University of Nigeria", "Aminu Dabo University of Health Sciences", "Anan University", "Anchor University", "Arthur Jarvis University", "Atiba University", "Augustine University", "Ave Maria University", "Azione Verde University", "Azman University", "Baba Ahmed University", "Babcock University", "Bamidele Olumilua University of Science and Technology, Ikere", "Bauchi State University, Gadau", "Bayelsa Medical University", "Bayero University, Kano", "Baze University", "Bells University of Technology", "Benson Idahosa University", "Benue State University of Agriculture, Science and Technology, Ihugh", "Bingham University", "Bloomwoods Open University", "Bowen University, Iwo", "Bridget University", "British Canadian University", "Caleb University", "Canaanland University", "Canadian University of Nigeria", "Capital City University", "Caritas University", "Chrisland University", "Christopher University", "Chukwuemeka Odumegwu Ojukwu University, Uli", "City University Abuja", "Claretian University of Nigeria", "Clifford University", "Coal City University", "College of Petroleum and Energy Studies", "Confluence University of Science and Technology, Osara", "Cosmopolitan University", "Covenant University", "Crawford University", "Crescent University", "Crestfield University", "Cross River University of Education and Entrepreneurship", "David Maduemezia University", "David Umahi Federal University of Medical Sciences, Uburu", "Delta State University, Abraka", "Delta University of Science and Technology, Ozoro", "Dennis Osadebe University, Asaba", "Dolphin Maria University", "Dominican University", "Dominion University", "Ebonyi State University of ICT, Science and Technology", "Ebonyi State University, Abakaliki", "Edo State University, Iyamho", "Edusoko University", "Edwin Clark University", "Ekiti State University", "Ekiti-North University", "Eko University of Medical and Health Sciences", "El-Amin University", "Elizade University", "Elrazi Medical University", "Emanuel Alayande University of Education, Oyo", "Emmanuel Ekot University", "Enugu State University of Science and Technology", "Eranova University", "European University of Nigeria", "Euston University", "Evangel University", "Federal University Gashua", "Federal University of Agriculture and Developmental Studies, Iragbuji", "Federal University of Agriculture and Technology, Obio-Akpa", "Federal University of Agriculture and Technology, Okeho", "Federal University of Agriculture, Abeokuta", "Federal University of Agriculture, Bassam-Biri", "Federal University of Agriculture, Mubi", "Federal University of Agriculture, Zuru", "Federal University of Allied Health Sciences, Enugu", "Federal University of Applied Sciences, Kachia", "Federal University of Education, Kontagora", "Federal University of Education, Pankshin", "Federal University of Education, Zaria", "Federal University of Environment and Technology, Tai", "Federal University of Health Science and Technology, Tsafe", "Federal University of Health Sciences, Azare", "Federal University of Health Sciences, Ila Orangun", "Federal University of Health Sciences, Katsina", "Federal University of Health Sciences, Kwale", "Federal University of Health Sciences, Otukpo", "Federal University of Medicine and Medical Sciences, Abeokuta", "Federal University of Petroleum Resources, Effurun", "Federal University of Science and Technology, Epe", "Federal University of Science and Technology, Kabo", "Federal University of Technology and Environmental Studies, Iyin-Ekiti", "Federal University of Technology, Akure", "Federal University of Technology, Babura", "Federal University of Technology, Ikot Abasi", "Federal University of Technology, Minna", "Federal University of Technology, Owerri", "Federal University of Transportation, Daura", "Federal University, Birnin Kebbi", "Federal University, Dutse", "Federal University, Dutsin-Ma", "Federal University, Gusau", "Federal University, Kashere", "Federal University, Lafia", "Federal University, Lokoja", "Federal University, Otuoke", "Federal University, Oye-Ekiti", "Federal University, Wukari", "First Technical University, Ibadan", "Fortune University", "Fountain University", "Franco British International University", "Frontier Open University", "Gerar University of Medical Science", "Glorious Vision University", "Godday Erewa University", "Godfrey Okoye University", "Godswill Akpabio University", "Gombe State University", "Greenfield University", "Greenland University", "Gregory University", "Hallmark University", "Havilla University", "Heerey University", "Hensard University", "Hezekiah University", "High Flyers University", "Hillside University of Science and Technology", "Huda University", "Ibrahim Badamasi Babangida University, Lapai", "Iconic Open University", "Igbinedion University, Okada", "Ignatius Ajuru University of Education", "Imo State University, Owerri", "Isaac Balami University of Aeronautics and Management", "JEFAP University", "James Hope University", "Jewel University", "Jigawa State University of Medical and Allied Health Sciences", "Jimoh Babalola University", "Joseph Ayo Babalola University", "Joseph Sarwuan Tarka University, Makurdi", "Kaduna State University", "Karl-Kumm University", "Kashim Ibrahim University, Maiduguri", "Kebbi State University of Science and Technology, Aliero", "Kevin Eze University", "Khalifa Isiyaku Rabiu University", "Kings University", "Kingsley Ozumba Mbadiwe University, Ogboko", "Kogi State University, Kabba", "Kola Daisi University", "Kwara State University", "Kwara State University of Education", "Kwararafa University", "Ladoke Akintola University of Technology, Ogbomoso", "Lagos State University of Education", "Lagos State University of Science and Technology", "Lagos State University, Ojo", "Landmark University", "Lead City University", "Leadership University", "Legacy University", "Legend Metropolitan University", "Lens University", "Lighthouse University", "Lux Mundi University", "Madonna University, Okija", "Maduka University", "Maranatha University", "Margaret Lawrence University", "Maria Assumpta University", "Maryam Abacha American University of Nigeria", "McPherson University", "Mercy Medical University", "Mewar International University", "Michael Okpara University of Agriculture, Umudike", "Michael and Cecilia Ibru University", "Millennium Crest University", "Minaret University", "Miva Open University", "Modibbo Adama University of Technology, Yola", "Monarch University", "Moshood Abiola University of Science and Technology, Abeokuta", "Mountain Top University", "Mu'azu University", "Mudiame University", "Muhammad Kamalud University", "Nancy Ann Spring University", "National Open University of Nigeria", "National University of Science and Technology, Abuja", "New City University", "Newgate University", "Niger Delta University, Yenagoa", "Nigeria Police Academy, Wudil", "Nigerian Army University, Biu", "Nigerian British University", "Nigerian Defence Academy, Kaduna", "Nigerian Maritime University, Okerenkoko", "Nigerian University of Technology and Management", "Nile University of Nigeria", "Nnamdi Azikiwe University, Awka", "North Eastern University", "NorthWest University Sokoto", "Northwest University, Kano", "Novena University", "Obafemi Awolowo University, Ile-Ife", "Obokun University", "Obong University", "Oduduwa University", "Ojaja University", "Okunland University", "Olabisi Onabanjo University, Ago Iwoye", "Olusegun Agagu University of Science and Technology, Okitipupa", "Omega University", "Osun State University, Osogbo", "Owolabi University", "Oyo Empire University", "PAMO University of Medical Sciences", "Pan-Atlantic University", "Paul University", "PeaceLand University", "Pearl University", "Peter University", "Philomath University", "Phoenix University", "Plateau State University, Bokkos", "Precious Cornerstone University", "Prime University", "Prince Abubakar Audu University, Anyigba", "Rayhaan University", "Redeemer's University", "Regnum Medical University", "Renaissance University", "Rev. Fr. Moses Orshio Adasu University, Makurdi", "Rhema University", "Ritman University", "Rivers State University", "SKAUP Open University", "Saisa University of Medical Sciences and Technology", "Salem University", "Sam Maris University", "Sani Bello University", "Shanahan University", "Shehu Shagari University of Education, Sokoto", "Skyline University", "Sokoto State University", "Southern Atlantic University", "Southwestern University", "Spiritan University", "Sports University", "State University of Medical and Applied Sciences, Igbo-Eno", "Stella Maris University", "Sule Lamido University, Kafin Hausa", "Summit University", "Tai Solarin Federal University of Education, Ijagun", "Tansian University", "Taraba State University of Tropical Agriculture, Gembu", "Taraba State University, Jalingo", "Tazkiyah University", "The Duke Medical University", "The Rock University", "Thomas Adewumi University", "Tonie Iredia University of Communication", "Topfaith University", "Transatlantic University of Medicine and Health Sciences", "Trinity University", "Umaru Musa Yar'Adua University, Katsina", "Ummah University of Nigeria", "Unique Open University", "University of Abuja", "University of Aeronautics and Aerospace Engineering, Ezza", "University of Africa, Toru-Orua", "University of Agriculture and Environmental Sciences, Umuagwo", "University of Benin", "University of Calabar", "University of Cross River State, Calabar", "University of Delta, Agbor", "University of Fortune", "University of Ibadan", "University of Ilesa", "University of Ilorin", "University of Innovation, Science and Technology, Omuma", "University of Jos", "University of Lagos", "University of Maiduguri", "University of Maritime Studies, Oron", "University of Medical Sciences, Ondo City", "University of Mkar", "University of Nigeria, Nsukka", "University of Offa", "University of Port Harcourt", "University of Uyo", "University on the Niger", "Usmanu Danfodiyo University", "Venite University", "Veritas University", "Vision University", "Wellspring University", "Wesley University", "West Midlands Open University", "Western Delta University", "Westland University", "Wigwe University", "Yobe State University, Damaturu", "Yusuf Maitama Sule Federal University of Education, Kano", "Zamfara State University"]) $('uni').add(new Option(u));
 let approved = false;
-function tab(name){ for (const b of $('tabs').children) b.dataset.tab === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }
+function tab(name){ for (const b of $('tabs').children) b.dataset.tab === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); moveLens(); }
+const calm = () => document.documentElement.dataset.calm || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function moveLens(){
+  const t = $('tabs'), lens = $('lens'), b = t.querySelector('[aria-current]');
+  if (t.hidden || !b || !b.offsetWidth) { lens.style.opacity = '0'; return; }
+  const x = b.offsetLeft, w = b.offsetWidth, fresh = lens.style.opacity !== '1', moved = lens.dataset.x !== String(x);
+  if (fresh) lens.style.transition = 'none';
+  lens.style.width = w + 'px'; lens.style.transform = 'translateX(' + x + 'px)'; lens.style.opacity = '1';
+  if (fresh) { void lens.offsetWidth; lens.style.transition = ''; }
+  else if (moved && lens.animate && !calm()) lens.animate([{ scale:'1 1' }, { scale:'1.14 .92', offset:.4 }, { scale:'1 1' }], { duration:560, easing:'cubic-bezier(0.25, 1, 0.5, 1)' });
+  lens.dataset.x = String(x);
+}
+addEventListener('resize', () => requestAnimationFrame(moveLens));
+addEventListener('orientationchange', () => setTimeout(moveLens, 250));
+if (window.ResizeObserver) new ResizeObserver(() => moveLens()).observe($('tabs'));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
 function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
-  document.body.classList.toggle('inthread', id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats');
+  document.body.classList.toggle('inthread', id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav;
   if (id === 'market') { document.querySelector('header').classList.remove('tuck'); syncHeader(); }
   if (id === 'market') tab('market');
-  if (id !== 'thread') current = null; }
+  if (id !== 'thread') current = null; requestAnimationFrame(moveLens); }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
   if (!session) { approved = false; stopListening(); chatRows = []; groupRows = []; $('badge').hidden = true; $('tabs').querySelector('[data-tab=you] .ic').innerHTML = youIcon; }
   if (!session) return show(location.hash === '#signup' ? 'signup' : 'auth');
-  db.rpc('is_admin').then(r => $('adminBtn').hidden = r.data !== true);
+  if (!session) profileCache.clear();
+  db.rpc('is_admin').then(r => { isAdmin = r.data === true; $('adminBtn').hidden = !isAdmin; });
   const { data, error } = await db.from('profiles').select('status').eq('id', session.user.id).maybeSingle();
   if (error) return say(error.message);
   if (!data) return show('verify');
   approved = data.status === 'approved';
-  if (approved) { me = session.user.id; show('market'); loadAvatar(); listen(); refreshChats(); refreshNotes(); return loadListings(); }
+  if (approved) { me = session.user.id; loadAvatar(); listen(); refreshChats(); refreshNotes(); warmProfile();
+    if (location.hash === '#market') { show('market'); return loadListings(); }
+    if (location.hash === '#chats') { lastTab = 'chats'; return openChats(); }
+    lastTab = 'communities'; return openGroups(); }
   $('statusTitle').textContent = { pending:'Your ID is being reviewed.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
   show('done');
 }
@@ -476,9 +568,9 @@ $('verifyForm').onsubmit = async e => {
   } catch (err) { say(err.message); }
   btn.disabled = false;
 };
-async function shrink(file, force){
+async function shrink(file, force, max = 1200){
   try {
-    const bmp = await createImageBitmap(file), k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+    const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
     const out = await new Promise(r => c.toBlob(r, 'image/jpeg', .75));
@@ -492,6 +584,7 @@ let shown = 0, loadRun = 0, me, isAdmin = false;
 const url = path => photos().getPublicUrl(path).data.publicUrl;
 const naira = n => '₦' + n.toLocaleString('en-NG');
 function picture(path, alt){ const img = el('img'); img.src = url(path); img.alt = alt; img.loading = 'lazy'; img.decoding = 'async'; return img; }
+function skelItem(){ const c = el('div'); c.className = 'item sk-item'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<div class="pic sk"></div><i class="sk"></i><i class="sk"></i>'; return c; }
 function card(item){
   const c = el('article'); c.className = 'item' + (item.sold ? ' isSold' : ''); c.tabIndex = 0; c.setAttribute('role', 'button');
   c.setAttribute('aria-label', item.title + ', ' + naira(item.price) + (item.sold ? ', sold' : ''));
@@ -506,8 +599,8 @@ function card(item){
 }
 async function loadListings(more){
   const run = ++loadRun, start = more === true ? shown : 0;
-  me = (await db.auth.getUser()).data.user.id;
-  isAdmin = (await db.rpc('is_admin')).data === true;
+  if (!me) me = (await db.auth.getSession()).data.session.user.id;
+  if (!start && !$('list').children.length) $('list').replaceChildren(...Array.from({ length:6 }, skelItem));
   let q = db.from('listings').select('*').order('created_at', { ascending:false }).range(start, start + PAGE - 1);
   if ($('filter').value !== 'All') q = q.eq('category', $('filter').value);
   const words = $('search').value.trim().replace(/[%_\\]/g, '');
@@ -516,7 +609,7 @@ async function loadListings(more){
   if ($('max').value) q = q.lte('price', Math.floor(Number($('max').value)));
   const { data, error } = await q;
   if (run !== loadRun) return;
-  if (error) return say(error.message);
+  if (error) { if (!start) $('list').replaceChildren(); return say(error.message); }
   if (!start) $('list').replaceChildren();
   $('list').append(...data.map(card));
   shown = start + data.length;
@@ -585,51 +678,148 @@ async function extras(item, box){
     alert(!error ? 'Thank you. An admin will review it.' : error.code === '23505' ? 'You already reported this listing.' : error.message);
   }, true));
 }
-async function openProfile(person){
-  const fromChat = current, ret = backTo; backTo = null;
-  say('Loading...');
-  const card_ = await db.rpc('student_card', { person });
-  if (card_.error) return say(card_.error.message);
-  const who = card_.data[0];
-  if (!who) return say('This profile is not available.');
-  const about = (await db.from('about').select('*').eq('id', person).maybeSingle()).data || { course:'', bio:'', avatar_path:null };
-  const box = el('article');
-  if (about.avatar_path) { const img = picture(about.avatar_path, who.full_name); img.style.cssText = 'width:110px;height:110px;border-radius:50%'; box.append(img); }
-  box.append(el('h2', who.full_name), el('p', who.university), el('small', who.verified ? 'Verified student' : 'Not verified'));
-  if (about.course) box.append(el('p', 'Course: ' + about.course));
-  if (about.bio) box.append(el('p', about.bio));
-  if (person === me) {
-    const form = el('form');
-    form.innerHTML = '<label for="aCourse">Course (optional)</label><input id="aCourse" maxlength="60"><label for="aBio">Short bio (optional)</label><textarea id="aBio" rows="3" maxlength="200"></textarea><label for="aPhoto">Profile photo (optional)</label><input id="aPhoto" type="file" accept="image/jpeg,image/png,image/webp"><button>Save profile</button>';
-    form.onsubmit = async e => {
-      e.preventDefault(); const btn = e.submitter; btn.disabled = true; say('Saving...');
-      let avatar_path = about.avatar_path;
-      const file = $('aPhoto').files[0];
-      if (file) {
-        avatar_path = `${me}/avatar-${Date.now()}`;
-        const up = await photos().upload(avatar_path, await shrink(file));
-        if (up.error) { btn.disabled = false; return say(up.error.message); }
-      }
-      const { error } = await db.from('about').upsert({ id: me, course: $('aCourse').value.trim(), bio: $('aBio').value.trim(), avatar_path });
-      if (error) { btn.disabled = false; return say(error.message); }
-      if (file && about.avatar_path) await photos().remove([about.avatar_path]);
-      await openProfile(me); loadAvatar(); say('Profile saved.');
-    };
-    box.append(form);
+const profileCache = new Map(); let profileRun = 0, editBusy = false;
+const svgi = d => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+async function fetchProfile(person){
+  const [c, a, l] = await Promise.all([
+    db.rpc('student_card', { person }),
+    db.from('about').select('*').eq('id', person).maybeSingle(),
+    db.from('listings').select('*').eq('seller', person).order('created_at', { ascending:false }).range(0, 19)]);
+  if (c.error) throw c.error;
+  return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [] };
+}
+function warmProfile(){ if (me) fetchProfile(me).then(d => { if (d.who) profileCache.set(me, d); }).catch(() => {}); }
+function profileActions(){
+  const box = el('div'); box.className = 'pacts';
+  const row = (t, fn, danger) => { const b = el('button', t); b.type = 'button'; b.className = 'prow' + (danger ? ' danger' : ''); b.onclick = fn; b.append(Object.assign(document.createElement('span'), { className:'chev', innerHTML:svgi('<path d="m9 18 6-6-6-6"/>') })); return b; };
+  box.append(row('Saved items', () => $('savedBtn').click()));
+  if (isAdmin) box.append(row('Admin: review students and reports', () => $('adminBtn').click()));
+  box.append(row('Privacy notice', () => $('privacyBtn').click()), row('Log out', () => $('logout').click()), row('Delete my account', () => $('deleteBtn').click(), true));
+  return box;
+}
+function drawProfile(person, d, nav, first){
+  const self = person === me, y = scrollY, root = el('div'); root.className = 'prof';
+  const cover = el('div'); cover.className = 'cover' + (d ? '' : ' sk');
+  if (d && d.about.cover_path) cover.append(picture(d.about.cover_path, ''));
+  const top = el('div'); top.className = 'ptop';
+  const av = el('div'); av.className = 'pav' + (d ? '' : ' sk');
+  if (d) { if (d.about.avatar_path) av.append(picture(d.about.avatar_path, d.who.full_name)); else { const f = el('span', (d.who.full_name || '?').trim().slice(0, 1).toUpperCase() || '?'); f.className = 'face'; av.append(f); } }
+  top.append(av);
+  if (self && d) { const e = button('Edit profile', () => openEdit()); e.className = 'outline'; top.append(e); }
+  const info = el('div'); info.className = 'pinfo';
+  if (!d) info.innerHTML = '<i class="sk"></i><i class="sk"></i><i class="sk"></i>';
+  else {
+    const h = el('h2'); h.className = 'pname'; h.append(el('span', d.who.full_name));
+    if (d.who.verified) { const v = el('span'); v.className = 'vtick'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = svgi('<path d="M20 6 9 17l-5-5"/>'); h.append(v); }
+    const uni = el('p', d.who.university); uni.className = 'muted';
+    const vs = el('p', d.who.verified ? 'Verified student' : 'Not verified'); vs.className = 'muted sm';
+    info.append(h, uni, vs);
+    if (d.about.course) { const c = el('p', 'Course: ' + d.about.course); c.className = 'muted'; info.append(c); }
+    if (d.about.bio) { const b = el('p', d.about.bio); b.className = 'bio'; info.append(b); }
+    else if (self) { const b = el('p', 'No bio yet. Tap Edit profile to add one.'); b.className = 'muted'; info.append(b); }
   }
-  const theirs = await db.from('listings').select('*').eq('seller', person).order('created_at', { ascending:false }).range(0, 19);
-  if (person === me) { tab('you'); box.append(
-    button('Saved items', () => $('savedBtn').click(), true),
-    ...(isAdmin ? [button('Admin: review students and reports', () => $('adminBtn').click())] : []),
-    button('Privacy notice', () => $('privacyBtn').click(), true),
-    button('Log out', () => $('logout').click(), true),
-    button('Delete my account', () => $('deleteBtn').click(), true)); }
-  const grid = el('div'); grid.className = 'grid'; if (theirs.data && theirs.data.length) grid.append(...theirs.data.map(card)); else grid.append(Object.assign(el('p', 'No listings yet.'), { className: 'none' }));
-  page(box, el('h3', 'Listings'), grid);
-  if (person === me) { $('aCourse').value = about.course; $('aBio').value = about.bio; }
-  else safety(person, box);
-  if (ret) { const back = $('detail').firstChild; back.textContent = ret.label; back.onclick = ret.go; }
-  else if (fromChat) { const back = $('detail').firstChild; back.textContent = 'Back to chat'; back.onclick = () => openThread(fromChat); }
+  root.append(cover, top, info);
+  if (d && self) root.append(profileActions());
+  if (d && !self) { const sb = el('div'); sb.className = 'pad'; safety(person, sb); root.append(sb); }
+  const h3 = el('h3', 'Listings'); h3.className = 'sh';
+  const grid = el('div'); grid.className = 'grid';
+  if (!d) grid.append(skelItem(), skelItem());
+  else if (d.listings.length) grid.append(...d.listings.map(card));
+  else grid.append(Object.assign(el('p', self ? 'You have not posted anything yet.' : 'No listings yet.'), { className:'none' }));
+  root.append(h3, grid);
+  const back = self ? [] : [button(nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings', nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); }, true)];
+  $('detail').replaceChildren(...back, root); show('detail'); if (first) { say(''); scrollTo(0, 0); } else scrollTo(0, y);
+}
+async function openProfile(person){
+  const nav = { fromChat: current, ret: backTo }; backTo = null;
+  const run = ++profileRun, cached = profileCache.get(person);
+  if (person === me) tab('you');
+  drawProfile(person, cached || null, nav, true);
+  try {
+    const fresh = await fetchProfile(person);
+    if (run !== profileRun) return;
+    if (!fresh.who) { if (!cached) say('This profile is not available.'); return; }
+    profileCache.set(person, fresh);
+    if (!cached || JSON.stringify(cached) !== JSON.stringify(fresh)) drawProfile(person, fresh, nav, false);
+  } catch (e) {
+    if (run !== profileRun || cached) return;
+    const box = el('div'); box.className = 'pad'; box.append(Object.assign(el('p', 'We could not load this profile. Check your connection and try again.'), { className:'muted' }), button('Try again', () => openProfile(person)));
+    $('detail').replaceChildren(...(person === me ? [] : [button('Back to listings', () => { say(''); show('market'); loadListings(); }, true)]), box);
+  }
+}
+function sheetKeys(sh, close){
+  sh.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Tab') {
+      const f = [...sh.querySelectorAll('button:not([disabled]),input:not([disabled]):not(.vh),textarea')].filter(n => n.offsetParent !== null);
+      if (!f.length) return; const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+}
+function swipeClose(grab, close){
+  let y0 = null;
+  grab.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive:true });
+  grab.addEventListener('touchend', e => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 70) close(); y0 = null; }, { passive:true });
+}
+function openEdit(){
+  const d = profileCache.get(me); if (!d) return say('Your profile is still loading. Try again in a moment.');
+  const opener = document.activeElement;
+  let sh = $('eSheet'); if (!sh) { sh = el('div'); sh.id = 'eSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'Edit profile'); document.body.append(sh); }
+  const cam = svgi('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>');
+  sh.innerHTML = '<div class="scrim"></div><form class="epanel" novalidate><div class="grab" aria-hidden="true"></div>'
+    + '<div class="ehead"><button type="button" class="tx" id="eCancel">Cancel</button><strong>Edit profile</strong><button type="submit" class="gbtn" id="eSave">Save</button></div>'
+    + '<button type="button" class="ecover" id="eCoverBtn" aria-label="Change cover photo"><span class="eimg"></span><span class="ecam">' + cam + '</span></button>'
+    + '<button type="button" class="eav" id="eAvBtn" aria-label="Change profile photo"><span class="eimg"></span><span class="ecam">' + cam + '</span></button>'
+    + '<input id="eCoverFile" class="vh" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1"><input id="eAvFile" class="vh" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1">'
+    + '<div class="fl"><input id="eCourse" maxlength="60" placeholder=" " autocomplete="off"><label for="eCourse">Course</label></div>'
+    + '<div class="fl"><textarea id="eBio" rows="3" maxlength="200" placeholder=" "></textarea><label for="eBio">Bio</label><span class="cnt" id="eCnt"></span></div>'
+    + '<p id="eErr" class="err" role="alert"></p></form>';
+  const q = i => sh.querySelector('#' + i), form = sh.querySelector('form'), previews = [];
+  q('eCourse').value = d.about.course || ''; q('eBio').value = d.about.bio || '';
+  const count = () => { q('eCnt').textContent = q('eBio').value.length + '/200'; }; count(); q('eBio').oninput = count;
+  const put = (btn, path) => { const box = btn.querySelector('.eimg'); box.replaceChildren(); if (path) box.append(picture(path, '')); };
+  put(q('eCoverBtn'), d.about.cover_path); put(q('eAvBtn'), d.about.avatar_path);
+  if (!d.about.avatar_path) q('eAvBtn').querySelector('.eimg').textContent = (d.who.full_name || '?').trim().slice(0, 1).toUpperCase();
+  const files = { cover:null, av:null };
+  const pick = (which, btn, input) => {
+    btn.onclick = () => input.click();
+    input.onchange = () => {
+      const f = input.files[0]; input.value = ''; if (!f) return;
+      if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return void (q('eErr').textContent = 'Choose a JPG, PNG or WebP photo.');
+      if (f.size > 15 * 1024 * 1024) return void (q('eErr').textContent = 'That photo is too large. Choose one under 15 MB.');
+      q('eErr').textContent = ''; files[which] = f;
+      const u = URL.createObjectURL(f); previews.push(u);
+      const box = btn.querySelector('.eimg'); box.replaceChildren(); const im = el('img'); im.src = u; im.alt = ''; box.append(im);
+    };
+  };
+  pick('cover', q('eCoverBtn'), q('eCoverFile')); pick('av', q('eAvBtn'), q('eAvFile'));
+  const close = () => { if (editBusy) return; sh.hidden = true; for (const u of previews) URL.revokeObjectURL(u); if (opener && opener.isConnected) opener.focus({ preventScroll:true }); };
+  q('eCancel').onclick = close; sh.querySelector('.scrim').onclick = close;
+  sh.onkeydown = null; if (!sh.dataset.keys) { sheetKeys(sh, () => sh.querySelector('#eCancel') && sh.querySelector('#eCancel').click()); sh.dataset.keys = '1'; }
+  swipeClose(sh.querySelector('.grab'), close);
+  form.onsubmit = async e => {
+    e.preventDefault(); if (editBusy) return; editBusy = true;
+    const save = q('eSave'), err = q('eErr'), uploaded = []; save.disabled = true; err.textContent = '';
+    try {
+      let avatar_path = d.about.avatar_path || null, cover_path = d.about.cover_path || null;
+      if (files.av) { save.textContent = 'Uploading photo…'; const pth = `${me}/avatar-${Date.now()}`; const up = await photos().upload(pth, await shrink(files.av, true, 512)); if (up.error) throw up.error; uploaded.push(pth); avatar_path = pth; }
+      if (files.cover) { save.textContent = 'Uploading cover…'; const pth = `${me}/cover-${Date.now()}`; const up = await photos().upload(pth, await shrink(files.cover, true, 1280)); if (up.error) throw up.error; uploaded.push(pth); cover_path = pth; }
+      save.textContent = 'Saving…';
+      const row = { id: me, course: q('eCourse').value.trim(), bio: q('eBio').value.trim(), avatar_path };
+      if (files.cover || d.about.cover_path) row.cover_path = cover_path;
+      const { error } = await db.from('about').upsert(row);
+      if (error) throw error;
+      const old = []; if (files.av && d.about.avatar_path) old.push(d.about.avatar_path); if (files.cover && d.about.cover_path) old.push(d.about.cover_path);
+      if (old.length) photos().remove(old);
+      const next = { ...d, about: { ...d.about, ...row } }; profileCache.set(me, next); avatarCache.set(me, avatar_path);
+      editBusy = false; close(); loadAvatar(); drawProfile(me, next, {}, false); say('Profile saved.');
+    } catch (ex) {
+      if (uploaded.length) photos().remove(uploaded);
+      err.textContent = /cover_path/.test((ex && ex.message) || '') ? 'Cover photos are not switched on yet. Run the cover.sql step first.' : ((ex && ex.message) || 'Could not save. Try again.');
+    } finally { editBusy = false; save.disabled = false; save.textContent = 'Save'; }
+  };
+  sh.hidden = false; q('eCourse').focus({ preventScroll:true });
 }
 const youIcon = $('tabs').querySelector('[data-tab=you] .ic').innerHTML;
 async function loadAvatar(){
@@ -648,7 +838,6 @@ $('tabs').onclick = e => {
   if (name === 'you') return openProfile(me);
   $('soonTitle').textContent = name[0].toUpperCase() + name.slice(1); $('soonText').textContent = soonText[name]; show('soon'); scrollTo(0, 0);
 };
-$('myProfile').onclick = () => openProfile(me);
 $('savedBtn').onclick = async () => {
   const f = await db.from('favourites').select('listing_id');
   if (f.error) return say(f.error.message);
@@ -771,7 +960,7 @@ $('deleteBtn').onclick = async () => {
   await db.auth.signOut({ scope: 'local' }); history.replaceState(null, '', '#login'); say('Your account was deleted.'); route();
 };
 
-let lastTab = 'market', backTo = null, groupRows = [], drawn = null, current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
+let lastTab = 'communities', backTo = null, groupRows = [], drawn = null, current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
 const when = t => new Date(t).toLocaleString('en-NG', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
 async function refreshChats(){
   if (!approved) return;
@@ -1158,7 +1347,7 @@ async function loadChatReports(){
 async function loadGroups(){
   const { data, error } = await db.rpc('community_list');
   if (error) { say(error.message); return false; }
-  groupRows = data || []; return true;
+  groupRows = Array.isArray(data) ? data : []; return true;
 }
 function drawGroups(){
   const words = $('groupSearch').value.trim().toLowerCase();
@@ -1166,18 +1355,31 @@ function drawGroups(){
   $('groupList').replaceChildren(...(rows.length ? rows.map(g => {
     const r = el('button'); r.type = 'button'; r.className = 'row'; r.onclick = () => openGroup(g.id);
     const t = el('span'); t.className = 't'; t.append(el('strong', g.name), el('small', g.about || 'No description'), el('small', g.members + (Number(g.members) === 1 ? ' member' : ' members') + (g.joined ? ' · Joined' : '')));
-    r.append(face(g.name, g.id), t); return r;
-  }) : [el('p', words ? 'No communities match.' : 'No communities at your university yet. Start the first one below.')]));
+    r.append(face(g.name, g.id), t, Object.assign(document.createElement('span'), { className:'chev', innerHTML:svgi('<path d="m9 18 6-6-6-6"/>') })); return r;
+  }) : [el('p', words ? 'No communities match.' : 'No communities at your university yet. Tap + to start the first one.')]));
   for (const f of $('groupList').querySelectorAll('span.face')) delete f.dataset.who;
 }
 async function openGroups(){ tab('communities'); show('groups'); scrollTo(0, 0); if (await loadGroups()) drawGroups(); }
-$('groupSearch').oninput = drawGroups;
+let gTimer; $('groupSearch').oninput = () => { clearTimeout(gTimer); gTimer = setTimeout(drawGroups, 120); };
+let gOpener = null;
+function openCreate(){
+  gOpener = document.activeElement; $('groupForm').reset(); $('gErr').textContent = ''; $('gNameCnt').textContent = '0/40'; $('gAboutCnt').textContent = '0/200';
+  $('cSheet').hidden = false; $('gName').focus({ preventScroll:true });
+}
+function closeCreate(){ if ($('gCreate').disabled) return; $('cSheet').hidden = true; if (gOpener && gOpener.isConnected) gOpener.focus({ preventScroll:true }); }
+$('newGroup').onclick = openCreate; $('gCancel').onclick = closeCreate; $('cSheet').querySelector('.scrim').onclick = closeCreate;
+sheetKeys($('cSheet'), closeCreate); swipeClose($('cSheet').querySelector('.grab'), closeCreate);
+$('gName').oninput = () => { $('gNameCnt').textContent = $('gName').value.length + '/40'; };
+$('gAbout').oninput = () => { $('gAboutCnt').textContent = $('gAbout').value.length + '/200'; };
 $('groupForm').onsubmit = async e => {
-  e.preventDefault(); const btn = e.submitter; if (btn.disabled) return; btn.disabled = true; say('Creating...');
-  const { data, error } = await db.rpc('create_community', { group_name: $('gName').value, group_about: $('gAbout').value });
-  btn.disabled = false;
-  if (error) return say(error.code === '23505' ? 'A community with that name already exists at your university.' : error.message);
-  $('groupForm').reset(); say(''); await loadGroups(); openGroup(data);
+  e.preventDefault(); const btn = $('gCreate'); if (btn.disabled) return;
+  const name = $('gName').value.trim();
+  if (name.length < 3) { $('gErr').textContent = 'The name needs at least 3 characters.'; $('gName').focus(); return; }
+  btn.disabled = true; btn.textContent = 'Creating…'; $('gErr').textContent = '';
+  const { data, error } = await db.rpc('create_community', { group_name: name, group_about: $('gAbout').value.trim() });
+  btn.disabled = false; btn.textContent = 'Create community';
+  if (error) { $('gErr').textContent = error.code === '23505' ? 'A community with that name already exists at your university.' : error.message; return; }
+  closeCreate(); await loadGroups(); openGroup(data); say('Community created.');
 };
 function actions(...buttons){ const d = el('div'); d.className = 'acts'; d.append(...buttons); return d; }
 async function openGroup(id, focusPost){
@@ -1384,11 +1586,11 @@ async function openSettings(){
   const speedValue = [1, 1.5, 2].includes(cpPrefs.speed) ? cpPrefs.speed : 1;
   $('settings').replaceChildren(head,
     section('Account', row(who ? who.full_name : 'Your account', who ? who.university : ''),
-      navRow('Edit profile', 'Photo, course and bio', () => openProfile(me)), navRow('Saved items', '', () => $('savedBtn').click()),
+      navRow('Edit profile', 'Cover, photo, course and bio', async () => { await openProfile(me); openEdit(); }), navRow('Saved items', '', () => $('savedBtn').click()),
       ...(isAdmin ? [navRow('Admin', 'Review students and reports', () => $('adminBtn').click())] : []),
       navRow('Log out', '', () => $('logout').click(), true), navRow('Delete my account', '', () => $('deleteBtn').click(), true)),
     section('Appearance',
-      row('Theme', '', pillSelect('Theme', [['light', 'Light'], ['dark', 'Dark']], cpPrefs.theme === 'dark' ? 'dark' : 'light', v => { if (v === 'dark') cpPrefs.theme = 'dark'; else delete cpPrefs.theme; cpSave(); })),
+      row('Theme', 'System follows your phone', pillSelect('Theme', [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], cpPrefs.theme === 'dark' || cpPrefs.theme === 'light' ? cpPrefs.theme : 'system', v => { if (v === 'system') delete cpPrefs.theme; else cpPrefs.theme = v; cpSave(); })),
       slide),
     section('Chats',
       row('Voice note speed', 'Starting speed for playback', pillSelect('Voice note speed', [[1, '1x'], [1.5, '1.5x'], [2, '2x']], speedValue, v => { cpPrefs.speed = Number(v); cpSave(); })),
