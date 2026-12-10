@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CampusPlug</title>
 <meta name="description" content="Your Campus. Your Community. Your Marketplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap">
 <meta name="theme-color" content="#F8F9FA"><meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
@@ -356,13 +357,85 @@ button.gbtn{width:auto;min-height:40px;margin:0;padding:0 18px;border-radius:999
 .eimg{display:grid;place-items:center;width:100%;height:100%}.eimg img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
 .ecam{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3);color:#fff}.ecam svg{width:24px;height:24px}
 #groupList>p{padding:16px;margin:0;color:var(--text-secondary)}
+#groups h2{padding-top:24px}
+
+/* ===== round 3: badge, glass, cover, composer, chat slide ===== */
+.vtick{width:18px;height:18px;border-radius:0;background:none;color:inherit;flex:none}.vtick svg{display:block;width:18px;height:18px;stroke-width:initial}
+html[data-theme] #tabs,html[data-theme] body.hasnav header{-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px) saturate(200%)}
+html[data-glass=performance][data-theme] #tabs,html[data-glass=performance][data-theme] body.hasnav header{-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=light] #tabs{background:rgba(255,255,255,calc(.46 + var(--shift)));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(0,0,0,.04),0 8px 32px rgba(0,0,0,.15)}
+html[data-theme=dark] #tabs{background:rgba(0,0,0,calc(.4 + var(--shift)));border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.04),0 8px 32px rgba(0,0,0,.15)}
+html[data-theme=light] body.hasnav header{background:rgba(255,255,255,calc(.55 + var(--shift)));border-bottom:1px solid rgba(255,255,255,.8);box-shadow:inset 0 -1px 1px rgba(0,0,0,.03),0 8px 32px rgba(0,0,0,.08)}
+html[data-theme=dark] body.hasnav header{background:rgba(0,0,0,calc(.45 + var(--shift)));border-bottom:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 1px rgba(255,255,255,.12),0 8px 32px rgba(0,0,0,.25)}
+#tabs::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 48%)}
+html[data-theme=dark] #tabs::before{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 48%)}
+#lens{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(11,107,69,.14));box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 2px 10px rgba(11,107,69,.18)}
+html[data-theme=dark] #lens{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 2px 10px rgba(0,0,0,.35)}
+.cover{height:150px;background:linear-gradient(135deg,#0B6B45,#17935c 55%,#3b6fd8)}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 55%)}
+.ptop{margin-top:-48px}.pav{width:96px;height:96px;border-width:5px}
+.composebar{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:8px 0 4px;padding:8px 16px 8px 10px;border:1px solid var(--border-subtle);border-radius:999px;background:var(--bg-surface);box-shadow:none;color:var(--text-secondary);font-size:16px;font-weight:500;text-align:left}
+.composebar:active{background:var(--border-subtle)}
+#cbSlot{display:grid;flex:none}#cbSlot .face{width:38px;height:38px;font-size:16px}
+.cbtxt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pSheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}#pSheet[hidden]{display:none}
+#pSheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+#pWhere{width:100%;min-height:44px;margin:6px 0 0;padding:0 12px;border:0;border-radius:12px;background:var(--bg-surface);color:var(--text-primary);font-size:16px}
+#thread.enter{animation:tin .24s cubic-bezier(0.25,1,0.5,1)}
+@keyframes tin{from{transform:translateX(36px);opacity:0}}
+
+/* ===== home, nav icons, wordmark, typography ===== */
+body{font-size:15px;line-height:1.4}
+h2{margin:8px 0 6px;font-size:20px;font-weight:800;letter-spacing:-.02em}h3{font-size:17px}
+small,.ago,.muted.sm{font-size:13px}
+.post .body{font-size:15px;line-height:1.4}
+body.hasnav header{justify-content:center}
+header>svg{display:none}
+header #bell,header #gear{display:none!important}
+h1.wordmark{flex:none;margin:0;padding:0 0 2px;font-family:"Grand Hotel","Snell Roundhand","Apple Chancery","Brush Script MT",cursive;font-size:32px;font-weight:400;line-height:1.1;letter-spacing:.01em;text-align:center;color:var(--ink)}
+body.hasnav header h1.wordmark{flex:none}
+#tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#tabs button{min-height:58px;justify-content:center}
+#tabs .ic{display:grid;place-items:center}#tabs .ic svg{width:27px;height:27px}
+#tabs .ic img{width:30px;height:30px}
+#bellBadge{position:absolute;top:-5px;left:17px;min-width:18px;padding:0 5px;border-radius:9px;background:#0B8A55;color:#fff;font-size:11px;line-height:18px}
+#lens{-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);cursor:grab}
+html[data-glass=performance] #lens{-webkit-backdrop-filter:none;backdrop-filter:none}
+#lens.dragging{transition:none!important;cursor:grabbing}
+/* home */
+#home{margin:0 -16px}#home>.pad{padding-bottom:0}
+#homeFeed{transition:opacity .18s}#homeFeed.fading{opacity:.35}
+.sentinel{height:1px}
+.sk-post{align-items:flex-start}.sk-post i{display:block;height:12px;border-radius:6px;margin:8px 0}.sk-post>i{width:44px;height:44px;border-radius:50%;margin:0;flex:none}.sk-post>div{flex:1}.sk-post>div i+i{width:70%}
+.rpline{display:flex;align-items:center;gap:6px;margin:0 0 2px;font-size:13px;color:var(--soft);font-weight:600}.rpline svg{width:15px;height:15px}
+button.ctag{width:auto;min-height:0;margin:0 0 2px;padding:0;border:0;background:none;box-shadow:none;color:var(--link);font-size:13px;font-weight:600;text-align:left}
+button.ab.repost[aria-pressed=true]{color:#0B8A55}
+.vtick.sm{width:16px;height:16px;flex:none;border-radius:0;background:none;display:inline-grid;vertical-align:-3px}.vtick.sm svg{display:block;width:16px;height:16px}
+/* communities under You */
+#groups{margin:0}.gtop{display:flex;align-items:center;gap:4px;margin:4px 0 0}.gtop h2{margin:0}
+.seg{display:flex;gap:8px;padding-top:8px;padding-bottom:4px}
+.gcover{position:relative;height:120px;margin:0 -16px;background:linear-gradient(135deg,#0B6B45,#17935c 55%,#3b6fd8);overflow:hidden}
+.gcover img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+button.gcamera{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:40px;min-height:40px;margin:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;box-shadow:none}.gcamera svg{width:20px;height:20px}
+button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:40px;min-height:40px;margin:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;box-shadow:none}.pgear svg{width:20px;height:20px}
+#notesPage h2,#notesPage .acts{padding:0 16px}#notesPage{margin:0 -16px}
+/* chat header glass pill */
+#thread .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;margin:0 -12px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;border:0!important;border-radius:0;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+#thread .bar #threadBack{position:absolute;left:12px;top:calc(8px + env(safe-area-inset-top));width:40px;min-height:40px;height:40px;display:grid;place-items:center;margin:0;padding:0;border:1px solid var(--bar-edge);border-radius:50%;background:var(--bar-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:none;color:var(--ink)}
+#thread .bar #threadWho{flex:none;display:flex;align-items:center;gap:10px;width:auto;max-width:calc(100% - 112px);min-height:44px;margin:0;padding:4px 18px 4px 4px;border:1px solid var(--bar-edge);border-radius:999px;background:var(--bar-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 20px rgba(0,0,0,.08);color:var(--ink)}
+#home,#notesPage{margin:0 -16px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#home article,#notesPage article{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#home article.post{padding:12px 16px;border-bottom:1px solid var(--line)}
+#groups h2,#chats h2,#settings h2,#notesPage h2{font-size:20px;font-weight:800}
+#notesPage h2{margin:0;padding:14px 16px 4px}
+#group .gcover{margin:0}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
 <linearGradient id="lgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
 <linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs></svg><main>
-<header><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="url(#lgBody)"/><path d="M10 36C10 19 22 8 38 8h24c16 0 28 11 28 28-18 12-62 12-80 0z" fill="url(#lgShine)"/><rect x=".75" y=".75" width="98.5" height="98.5" rx="25.25" fill="none" stroke="url(#lgRim)" stroke-width="1.5"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11" d="M62 28a28 28 0 1 0 0 44"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" d="M60 41h20M60 59h20"/></svg><h1>Campus<span>Plug</span></h1><button id="bell" type="button" aria-label="Notifications" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellBadge" hidden></b></button><button id="gear" type="button" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
+<header><h1 class="wordmark">CampusPlug</h1><button id="bell" type="button" aria-label="Notifications" hidden></button><button id="gear" type="button" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
 <div id="splash"><svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="url(#lgBody)"/><path d="M10 36C10 19 22 8 38 8h24c16 0 28 11 28 28-18 12-62 12-80 0z" fill="url(#lgShine)"/><rect x=".75" y=".75" width="98.5" height="98.5" rx="25.25" fill="none" stroke="url(#lgRim)" stroke-width="1.5"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="11" d="M62 28a28 28 0 1 0 0 44"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9" d="M60 41h20M60 59h20"/></svg><p>Your Campus. Your Community. Your Marketplace.</p></div>
 <p id="msg" role="status"></p>
 <section id="auth" hidden>
@@ -439,10 +512,20 @@ button.gbtn{width:auto;min-height:40px;margin:0;padding:0 18px;border-radius:999
 <p><strong>Where it is kept:</strong> with our database provider, Supabase.</p>
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
-<section id="groups" hidden><h2>Communities</h2>
+<section id="home" hidden><div class="pad"><button id="composeBtn" type="button" class="composebar" aria-haspopup="dialog"><span id="cbSlot"></span><span class="cbtxt">What’s on your mind?</span></button></div>
+<div id="homeFeed" aria-live="polite"></div></section>
+<section id="notesPage" hidden></section>
+<section id="groups" hidden><div class="gtop"><button type="button" id="groupsBack" class="round0" aria-label="Back to You"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>Communities</h2></div>
+<div class="pad seg" role="tablist" aria-label="Communities"><button type="button" id="gMine" role="tab" class="pill on">My communities</button><button type="button" id="gAll" role="tab" class="pill">Discover</button></div>
 <div class="pad"><label for="groupSearch" class="vh">Search communities</label><div class="search glass"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="groupSearch" type="search" placeholder="Search communities" autocomplete="off"></div></div>
 <div id="groupList"></div></section>
 <button id="newGroup" type="button" class="fab" aria-label="Start a community" aria-haspopup="dialog" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<div id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden><div class="scrim"></div>
+<form id="postForm" class="cpanel" novalidate><div class="grab" aria-hidden="true"></div><h3 id="pTitle">New post</h3>
+<label for="pWhere" class="vh">Post to</label><select id="pWhere"></select>
+<div class="fl"><textarea id="pBody" rows="4" maxlength="500" placeholder=" "></textarea><label for="pBody">What’s on your mind?</label><span class="cnt" id="pCnt">0/500</span></div>
+<p id="pErr" class="err" role="alert"></p>
+<div class="sact"><button type="button" class="tx" id="pCancel">Cancel</button><button type="submit" class="gbtn" id="pPost">Post</button></div></form></div>
 <div id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden><div class="scrim"></div>
 <form id="groupForm" class="cpanel" novalidate><div class="grab" aria-hidden="true"></div><h3 id="cTitle">Start a community</h3>
 <div class="fl"><input id="gName" minlength="3" maxlength="40" required placeholder=" " autocomplete="off"><label for="gName">Community name</label><span class="cnt" id="gNameCnt">0/40</span></div>
@@ -481,7 +564,7 @@ button.gbtn{width:auto;min-height:40px;margin:0;padding:0 18px;border-radius:999
 <button id="deleteBtn" class="alt" hidden>Delete my account</button>
 <button id="logout" class="alt" hidden>Log out</button>
 </main>
-<nav id="tabs" aria-label="Main" hidden><span id="lens" aria-hidden="true"></span><button type="button" data-tab="stories" aria-label="Stories"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2a10 10 0 0 1 9 5.6M22 12a10 10 0 0 1-5.6 9M12 22a10 10 0 0 1-9-5.6M2 12a10 10 0 0 1 5.6-9"/></svg></span><span>Stories</span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span><span>Marketplace</span></button><button type="button" data-tab="communities" aria-label="Communities"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0M4.5 13a2.5 2.5 0 1 1 1-4.8M19.5 13a2.5 2.5 0 1 0-1-4.8M2 18c0-2 1-3.4 2.8-3.8M22 18c0-2-1-3.4-2.8-3.8"/></svg></span><span>Communities</span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span><span>Chats</span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>You</span></button></nav>
+<nav id="tabs" aria-label="Main" hidden><span id="lens" aria-hidden="true"></span><button type="button" data-tab="home" aria-label="Home"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span></button><button type="button" data-tab="notes" aria-label="Notifications"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellBadge" hidden></b></span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script>
@@ -499,14 +582,43 @@ function moveLens(){
   if (fresh) lens.style.transition = 'none';
   lens.style.width = w + 'px'; lens.style.transform = 'translateX(' + x + 'px)'; lens.style.opacity = '1';
   if (fresh) { void lens.offsetWidth; lens.style.transition = ''; }
-  else if (moved && lens.animate && !calm()) lens.animate([{ scale:'1 1' }, { scale:'1.14 .92', offset:.4 }, { scale:'1 1' }], { duration:560, easing:'cubic-bezier(0.25, 1, 0.5, 1)' });
+  else if (moved && lens.animate && !calm()) lens.animate([{ scale:'1 1' }, { scale:'1.22 .88', offset:.35 }, { scale:'.97 1.04', offset:.7 }, { scale:'1 1' }], { duration:640, easing:'cubic-bezier(0.25, 1, 0.5, 1)' });
   lens.dataset.x = String(x);
 }
+(() => {
+  const tabs = $('tabs'), lens = $('lens'); let d = null, ghost = false;
+  const btns = () => [...tabs.querySelectorAll('button[data-tab]')];
+  const nearest = cx => btns().reduce((a, b) => Math.abs(b.offsetLeft + b.offsetWidth / 2 - cx) < Math.abs(a.offsetLeft + a.offsetWidth / 2 - cx) ? b : a);
+  tabs.addEventListener('pointerdown', e => {
+    if (e.button > 0 || lens.style.opacity !== '1') return;
+    const r = lens.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right) return;
+    const bs = btns(), last = bs[bs.length - 1];
+    d = { id:e.pointerId, x0:e.clientX, left:parseFloat(lens.dataset.x) || 0, w:lens.offsetWidth, min:bs[0].offsetLeft, max:last.offsetLeft + last.offsetWidth - lens.offsetWidth, moved:false, lx:e.clientX, x:0 };
+  });
+  tabs.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x0;
+    if (!d.moved) { if (Math.abs(dx) < 6) return; d.moved = true; try { tabs.setPointerCapture(e.pointerId); } catch {} lens.classList.add('dragging'); }
+    d.x = Math.min(d.max, Math.max(d.min, d.left + dx));
+    lens.style.transform = 'translateX(' + d.x + 'px)';
+    const v = Math.abs(e.clientX - d.lx); d.lx = e.clientX;
+    if (!calm()) lens.style.scale = (1 + Math.min(.12, v / 90)) + ' ' + (1 - Math.min(.06, v / 200));
+  });
+  const end = (e, cancel) => {
+    if (!d || e.pointerId !== d.id) return; const s = d; d = null; if (!s.moved) return;
+    lens.classList.remove('dragging'); lens.style.scale = '';
+    const b = nearest(s.x + s.w / 2), cur = tabs.querySelector('[aria-current]');
+    if (cancel || b === cur) moveLens(); else b.click();
+    ghost = true; setTimeout(() => { ghost = false; }, 60);
+  };
+  tabs.addEventListener('pointerup', e => end(e, false)); tabs.addEventListener('pointercancel', e => end(e, true));
+  tabs.addEventListener('click', e => { if (ghost) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
 addEventListener('resize', () => requestAnimationFrame(moveLens));
 addEventListener('orientationchange', () => setTimeout(moveLens, 250));
 if (window.ResizeObserver) new ResizeObserver(() => moveLens()).observe($('tabs'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
-function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
+function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
   document.body.classList.toggle('inthread', id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav;
@@ -517,7 +629,7 @@ async function route(){
   const { data:{ session } } = await db.auth.getSession();
   if (!session) { approved = false; stopListening(); chatRows = []; groupRows = []; $('badge').hidden = true; $('tabs').querySelector('[data-tab=you] .ic').innerHTML = youIcon; }
   if (!session) return show(location.hash === '#signup' ? 'signup' : 'auth');
-  if (!session) profileCache.clear();
+  if (!session) { profileCache.clear(); msgCache.clear(); msgPending.clear(); }
   db.rpc('is_admin').then(r => { isAdmin = r.data === true; $('adminBtn').hidden = !isAdmin; });
   const { data, error } = await db.from('profiles').select('status').eq('id', session.user.id).maybeSingle();
   if (error) return say(error.message);
@@ -526,7 +638,7 @@ async function route(){
   if (approved) { me = session.user.id; loadAvatar(); listen(); refreshChats(); refreshNotes(); warmProfile();
     if (location.hash === '#market') { show('market'); return loadListings(); }
     if (location.hash === '#chats') { lastTab = 'chats'; return openChats(); }
-    lastTab = 'communities'; return openGroups(); }
+    lastTab = 'home'; return openHome(); }
   $('statusTitle').textContent = { pending:'Your ID is being reviewed.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
   show('done');
 }
@@ -692,7 +804,7 @@ function warmProfile(){ if (me) fetchProfile(me).then(d => { if (d.who) profileC
 function profileActions(){
   const box = el('div'); box.className = 'pacts';
   const row = (t, fn, danger) => { const b = el('button', t); b.type = 'button'; b.className = 'prow' + (danger ? ' danger' : ''); b.onclick = fn; b.append(Object.assign(document.createElement('span'), { className:'chev', innerHTML:svgi('<path d="m9 18 6-6-6-6"/>') })); return b; };
-  box.append(row('Saved items', () => $('savedBtn').click()));
+  box.append(row('My communities', () => openGroups('mine')), row('Create a community', () => { openGroups('mine'); openCreate(); }), row('Saved items', () => $('savedBtn').click()));
   if (isAdmin) box.append(row('Admin: review students and reports', () => $('adminBtn').click()));
   box.append(row('Privacy notice', () => $('privacyBtn').click()), row('Log out', () => $('logout').click()), row('Delete my account', () => $('deleteBtn').click(), true));
   return box;
@@ -705,12 +817,12 @@ function drawProfile(person, d, nav, first){
   const av = el('div'); av.className = 'pav' + (d ? '' : ' sk');
   if (d) { if (d.about.avatar_path) av.append(picture(d.about.avatar_path, d.who.full_name)); else { const f = el('span', (d.who.full_name || '?').trim().slice(0, 1).toUpperCase() || '?'); f.className = 'face'; av.append(f); } }
   top.append(av);
-  if (self && d) { const e = button('Edit profile', () => openEdit()); e.className = 'outline'; top.append(e); }
+  if (self && d) { const e = button('Edit profile', () => openEdit()); e.className = 'outline'; top.append(e); const g = el('button'); g.type = 'button'; g.className = 'pgear'; g.setAttribute('aria-label', 'Settings'); g.innerHTML = $('gear').innerHTML; g.onclick = () => $('gear').click(); cover.append(g); }
   const info = el('div'); info.className = 'pinfo';
   if (!d) info.innerHTML = '<i class="sk"></i><i class="sk"></i><i class="sk"></i>';
   else {
     const h = el('h2'); h.className = 'pname'; h.append(el('span', d.who.full_name));
-    if (d.who.verified) { const v = el('span'); v.className = 'vtick'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = svgi('<path d="M20 6 9 17l-5-5"/>'); h.append(v); }
+    if (d.who.verified) { const v = el('span'); v.className = 'vtick'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" style="fill:#1D9BF0;stroke:#1D9BF0;stroke-width:1.5;stroke-linejoin:round"/><path d="m9 12 2 2 4-4" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg>'; h.append(v); }
     const uni = el('p', d.who.university); uni.className = 'muted';
     const vs = el('p', d.who.verified ? 'Verified student' : 'Not verified'); vs.className = 'muted sm';
     info.append(h, uni, vs);
@@ -834,7 +946,8 @@ $('tabs').onclick = e => {
   if (name === 'market') { show('market'); scrollTo(0, 0); return loadListings(); }
   tab(name);
   if (name === 'chats') return openChats();
-  if (name === 'communities') return openGroups();
+  if (name === 'home') return $('home').hidden ? openHome() : refreshHome();
+  if (name === 'notes') return openNotes();
   if (name === 'you') return openProfile(me);
   $('soonTitle').textContent = name[0].toUpperCase() + name.slice(1); $('soonText').textContent = soonText[name]; show('soon'); scrollTo(0, 0);
 };
@@ -960,7 +1073,7 @@ $('deleteBtn').onclick = async () => {
   await db.auth.signOut({ scope: 'local' }); history.replaceState(null, '', '#login'); say('Your account was deleted.'); route();
 };
 
-let lastTab = 'communities', backTo = null, groupRows = [], drawn = null, current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
+let lastTab = 'home', backTo = null, groupRows = [], drawn = null, current = null, other = null, chatRows = [], channel = null, listening = null, iBlocked = false;
 const when = t => new Date(t).toLocaleString('en-NG', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
 async function refreshChats(){
   if (!approved) return;
@@ -990,6 +1103,7 @@ function drawChats(){
     if (c.last_body) { const tm = el('time', listTime(c.last_at)); tm.dateTime = c.last_at; side.append(tm); }
     if (Number(c.unread)) { const b = el('i', Number(c.unread) > 99 ? '99+' : String(c.unread)); b.setAttribute('aria-label', c.unread + ' unread'); side.append(b); }
     if (Number(c.unread)) row.classList.add('unread');
+    row.addEventListener('pointerdown', () => prefetchChat(c.id), { passive:true }); row.addEventListener('mouseenter', () => prefetchChat(c.id));
     row.append(face(c.other_name, c.other), main, side);
     return row;
   }) : (() => { const m = el('p', words ? 'No chats match.' : 'No chats yet. Open a listing and tap Contact seller.'); m.className = 'pad'; m.style.color = 'var(--soft)'; return [m]; })()));
@@ -1002,9 +1116,9 @@ async function refreshNotes(){
   const r = await db.from('notifications').select('id', { count:'exact', head:true }).is('read_at', null);
   const n = r.error ? 0 : (r.count || 0);
   $('bellBadge').textContent = n > 99 ? '99+' : n; $('bellBadge').hidden = !n;
-  $('bell').setAttribute('aria-label', n ? 'Notifications, ' + n + ' unread' : 'Notifications');
+  $('tabs').querySelector('[data-tab=notes]').setAttribute('aria-label', n ? 'Notifications, ' + n + ' unread' : 'Notifications');
 }
-function closeNotes(){ notesOpen = false; $('notes').hidden = true; $('bell').setAttribute('aria-expanded', 'false'); }
+function closeNotes(){}
 async function loadNotes(){
   const body = $('notesBody');
   const { data, error } = await db.rpc('my_notifications');
@@ -1014,30 +1128,24 @@ async function loadNotes(){
     const open = el('button'); open.type = 'button';
     open.append(el('span', n.actor_name + (n.kind === 'like' ? ' liked your post' : ' commented on your post')), el('small', '“' + n.snippet + '” · ' + n.community_name + ' · ' + when(n.created_at)));
     open.onclick = async () => {
-      closeNotes();
       if (!n.read_at) { await db.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id); refreshNotes(); }
-      tab('communities'); lastTab = 'communities'; await loadGroups(); openGroup(n.community_id, n.post_id);
+      await loadGroups(); openGroup(n.community_id, n.post_id, openNotes);
     };
     const x = button('×', async () => { const d = await db.from('notifications').delete().eq('id', n.id); if (d.error) return say(d.error.message); loadNotes(); refreshNotes(); }); x.className = 'x'; x.setAttribute('aria-label', 'Dismiss notification');
     row.append(open, x); return row;
   }) : [el('p', 'No notifications yet. You will see likes and comments on your posts here.')]));
 }
 async function openNotes(){
-  if (notesOpen) return closeNotes();
-  notesOpen = true; $('notes').hidden = false; $('bell').setAttribute('aria-expanded', 'true');
+  tab('notes'); lastTab = 'notes'; say(''); show('notesPage'); scrollTo(0, 0);
   const all = button('Mark all read', async () => {
     const r = await db.from('notifications').update({ read_at: new Date().toISOString() }).is('read_at', null);
     if (r.error) return say(r.error.message); loadNotes(); refreshNotes();
   }, true);
-  const close = button('Close', closeNotes, true);
-  const top = el('div'); top.className = 'acts'; top.append(all, close);
+  const top = el('div'); top.className = 'acts'; top.append(all);
   const body = el('div'); body.id = 'notesBody'; body.append(el('p', 'Loading...'));
-  $('notes').replaceChildren(el('h3', 'Notifications'), top, body);
+  $('notesPage').replaceChildren(el('h2', 'Notifications'), top, body);
   loadNotes();
 }
-$('bell').onclick = e => { e.stopPropagation(); say(''); openNotes(); };
-document.addEventListener('click', e => { if (notesOpen && !$('notes').contains(e.target)) closeNotes(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && notesOpen) { closeNotes(); $('bell').focus(); } });
 function listen(){
   if (listening === me || !db.channel) return;
   stopListening(); listening = me;
@@ -1048,16 +1156,19 @@ function listen(){
   channel = db.channel('messages-' + me)
     .on('postgres_changes', { event:'INSERT', schema:'public', table:'messages' }, heard)
     .on('postgres_changes', { event:'UPDATE', schema:'public', table:'messages' }, heard)
-    .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:'recipient=eq.' + me }, () => { refreshNotes(); if (notesOpen) loadNotes(); })
+    .on('postgres_changes', { event:'INSERT', schema:'public', table:'notifications', filter:'recipient=eq.' + me }, () => { refreshNotes(); if (!$('notesPage').hidden) loadNotes(); })
     .subscribe();
 }
 function stopListening(){ if (channel) db.removeChannel(channel); channel = listening = null; closeNotes(); $('bellBadge').hidden = true; }
+const msgCache = new Map(), msgPending = new Map();
+async function fetchMessages(id){ const r = await db.from('messages').select('*').eq('chat_id', id).order('id', { ascending:false }).limit(100); if (!r.error) msgCache.set(id, r.data); return r; }
+function prefetchChat(id){ if (id === current || msgPending.has(id)) return; msgPending.set(id, fetchMessages(id)); setTimeout(() => msgPending.delete(id), 8000); }
 async function openThread(id, draft){
-  const error = await refreshChats();
-  if (error) return say(error.message);
-  const chat = chatRows.find(c => c.id === id);
+  let chat = chatRows.find(c => c.id === id);
+  if (!chat) { const error = await refreshChats(); if (error) return say(error.message); chat = chatRows.find(c => c.id === id); }
   if (!chat) return say('This chat is not available.');
   dropRec(); show('thread'); current = id; other = chat.other; say(''); drawn = null;
+  { const t = $('thread'); t.classList.remove('enter'); void t.offsetWidth; t.classList.add('enter'); t.addEventListener('animationend', () => t.classList.remove('enter'), { once:true }); }
   const face = el('span', chat.other_name.slice(0, 1).toUpperCase()); face.className = 'face';
   const who = el('span'); who.append(el('strong', chat.other_name), el('small', 'View profile'));
   $('threadWho').replaceChildren(face, who);
@@ -1067,9 +1178,11 @@ async function openThread(id, draft){
   const img = picture(chat.photo_path, ''); img.onerror = () => img.remove();
   $('threadHead').replaceChildren(img, el('span', chat.title));
   $('text').value = chat.last_body ? '' : (draft || ''); typed();
-  $('bubbles').replaceChildren(el('p', 'Loading...'));
+  const cached = msgCache.get(id);
+  if (cached) await loadMessages({ data: cached }, true); else $('bubbles').replaceChildren();
   joinRoom(id);
-  await loadMessages();
+  const pre = msgPending.get(id); msgPending.delete(id);
+  await loadMessages(pre ? await pre : undefined);
 }
 const media = () => db.storage.from('chat-media');
 const signed = async path => { const { data } = await media().createSignedUrl(path, 3600); return data && data.signedUrl; };
@@ -1159,9 +1272,9 @@ function makeBubble(m, fresh){
   }
   wrap.append(bubble); return wrap;
 }
-async function loadMessages(){
+async function loadMessages(preset, stale){
   const id = current;
-  const { data, error } = await db.from('messages').select('*').eq('chat_id', id).order('id', { ascending:false }).limit(100);
+  const { data, error } = preset || await fetchMessages(id);
   if (id !== current) return;
   if (error) return say(error.message);
   const list = data.slice().reverse();
@@ -1181,7 +1294,7 @@ async function loadMessages(){
   drawn = new Set(list.map(m => m.id));
   $('bubbles').replaceChildren(...(nodes.length ? nodes : [hint]));
   if (added) scrollTo(0, document.body.scrollHeight);
-  if (list.some(m => m.sender !== me && !m.read_at)) { await db.rpc('mark_read', { c: id }); refreshChats(); }
+  if (!stale && list.some(m => m.sender !== me && !m.read_at)) { await db.rpc('mark_read', { c: id }); refreshChats(); }
 }
 const sendFail = error => say(error.code === '42501' ? 'Not sent. You cannot message this student.' : error.message);
 async function sendMedia(blob, ext, type, kind, seconds){
@@ -1349,17 +1462,84 @@ async function loadGroups(){
   if (error) { say(error.message); return false; }
   groupRows = Array.isArray(data) ? data : []; return true;
 }
+let gMode = 'mine';
 function drawGroups(){
   const words = $('groupSearch').value.trim().toLowerCase();
-  const rows = groupRows.filter(g => (g.name + ' ' + g.about).toLowerCase().includes(words));
+  $('gMine').classList.toggle('on', gMode === 'mine'); $('gAll').classList.toggle('on', gMode === 'all');
+  $('gMine').setAttribute('aria-selected', String(gMode === 'mine')); $('gAll').setAttribute('aria-selected', String(gMode === 'all'));
+  const rows = groupRows.filter(g => (gMode === 'all' || g.joined || g.mine) && (g.name + ' ' + (g.about || '')).toLowerCase().includes(words));
   $('groupList').replaceChildren(...(rows.length ? rows.map(g => {
     const r = el('button'); r.type = 'button'; r.className = 'row'; r.onclick = () => openGroup(g.id);
     const t = el('span'); t.className = 't'; t.append(el('strong', g.name), el('small', g.about || 'No description'), el('small', g.members + (Number(g.members) === 1 ? ' member' : ' members') + (g.joined ? ' · Joined' : '')));
     r.append(face(g.name, g.id), t, Object.assign(document.createElement('span'), { className:'chev', innerHTML:svgi('<path d="m9 18 6-6-6-6"/>') })); return r;
-  }) : [el('p', words ? 'No communities match.' : 'No communities at your university yet. Tap + to start the first one.')]));
+  }) : [el('p', words ? 'No communities match.' : gMode === 'mine' ? 'You have not joined a community yet. Tap Discover to find one, or + to start your own.' : 'No communities at your university yet. Tap + to start the first one.')]));
   for (const f of $('groupList').querySelectorAll('span.face')) delete f.dataset.who;
 }
-async function openGroups(){ tab('communities'); show('groups'); scrollTo(0, 0); if (await loadGroups()) drawGroups(); }
+async function openGroups(mode){
+  if (mode) gMode = mode;
+  tab('you'); show('groups'); scrollTo(0, 0);
+  if (await loadGroups()) drawGroups();
+}
+$('groupsBack').onclick = () => { say(''); openProfile(me); };
+$('gMine').onclick = () => { gMode = 'mine'; drawGroups(); };
+$('gAll').onclick = () => { gMode = 'all'; drawGroups(); };
+let homeBefore = null, homeBusy = false, homeDone = false, homeReady = false;
+const homeObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !homeBusy && !homeDone) loadHome(false); }, { rootMargin:'600px' }) : null;
+async function openHome(){
+  tab('home'); lastTab = 'home'; show('home'); scrollTo(0, 0);
+  myName().then(n => { $('cbSlot').replaceChildren(face(n, me)); dressFaces($('cbSlot')); });
+  if (!groupRows.length) loadGroups();
+  if (!homeReady || !$('homeFeed').children.length) loadHome(true);
+}
+async function refreshHome(){
+  const f = $('homeFeed'); scrollTo({ top:0, behavior: calm() ? 'auto' : 'smooth' });
+  f.classList.add('fading'); await loadHome(true); f.classList.remove('fading');
+}
+async function loadHome(reset){
+  if (homeBusy) return; homeBusy = true;
+  const feed = $('homeFeed');
+  if (reset && !feed.children.length) feed.replaceChildren(...Array.from({ length:3 }, () => { const k = el('div'); k.className = 'post sk-post'; k.innerHTML = '<i class="sk"></i><div><i class="sk"></i><i class="sk"></i></div>'; return k; }));
+  const { data, error } = await db.rpc('home_feed', { before: reset ? null : homeBefore });
+  homeBusy = false;
+  if (error) {
+    const box = el('div'); box.className = 'pad';
+    box.append(el('p', /home_feed/.test(error.message) ? 'The Home feed is not switched on yet. Run the home.sql step in Supabase, then try again.' : 'We could not load the feed. ' + error.message), button('Try again', () => loadHome(true)));
+    if (reset) feed.replaceChildren(box); else feed.append(box); return;
+  }
+  const rows = Array.isArray(data) ? data : [];
+  if (reset) { feed.replaceChildren(); homeDone = false; }
+  feed.querySelector('.sentinel')?.remove(); feed.querySelector('.more')?.remove();
+  for (const r of rows) feed.append(postCard({ id:r.community_id, name:r.community_name }, { ...r, id:r.post_id }, 'home'));
+  homeReady = true; homeDone = rows.length < 20;
+  if (rows.length) homeBefore = rows[rows.length - 1].event_at;
+  if (!feed.children.length) { const n = el('p', 'Nothing here yet. Share the first post with your campus.'); n.className = 'pad'; n.style.color = 'var(--soft)'; feed.append(n); }
+  else if (!homeDone) {
+    if (homeObs) { const sn = el('div'); sn.className = 'sentinel'; feed.append(sn); homeObs.observe(sn); }
+    else { const more = el('button', 'Load more'); more.type = 'button'; more.className = 'li more'; more.style.justifyContent = 'center'; more.onclick = () => loadHome(false); feed.append(more); }
+  }
+  dressFaces(feed);
+}
+let pOpener = null;
+async function openPost(){
+  pOpener = document.activeElement; if (!groupRows.length) await loadGroups(); $('pErr').textContent = ''; $('pBody').value = ''; $('pCnt').textContent = '0/500';
+  const sel = $('pWhere'); sel.replaceChildren(Object.assign(el('option', 'Whole campus'), { value:'campus' }), ...groupRows.filter(g => g.name.toLowerCase() !== 'campus feed').map(g => Object.assign(el('option', g.name), { value:String(g.id) })));
+  $('pSheet').hidden = false; $('pBody').focus({ preventScroll:true });
+}
+function closePost(){ if ($('pPost').disabled) return; $('pSheet').hidden = true; if (pOpener && pOpener.isConnected) pOpener.focus({ preventScroll:true }); }
+$('composeBtn').onclick = openPost; $('pCancel').onclick = closePost; $('pSheet').querySelector('.scrim').onclick = closePost;
+sheetKeys($('pSheet'), closePost); swipeClose($('pSheet').querySelector('.grab'), closePost);
+$('pBody').oninput = () => { $('pCnt').textContent = $('pBody').value.length + '/500'; };
+$('postForm').onsubmit = async e => {
+  e.preventDefault(); const btn = $('pPost'); if (btn.disabled) return;
+  const body = $('pBody').value.trim(); if (!body) { $('pErr').textContent = 'Write something first.'; return; }
+  btn.disabled = true; btn.textContent = 'Posting…'; $('pErr').textContent = '';
+  const where = $('pWhere').value;
+  const r = where === 'campus' ? await db.rpc('post_to_campus', { post_body: body }) : await db.from('posts').insert({ community_id: Number(where), body });
+  btn.disabled = false; btn.textContent = 'Post';
+  if (r.error) { $('pErr').textContent = r.error.message; return; }
+  const cid = where === 'campus' ? r.data : Number(where);
+  closePost(); say('Posted.'); await loadGroups(); refreshHome();
+};
 let gTimer; $('groupSearch').oninput = () => { clearTimeout(gTimer); gTimer = setTimeout(drawGroups, 120); };
 let gOpener = null;
 function openCreate(){
@@ -1382,7 +1562,7 @@ $('groupForm').onsubmit = async e => {
   closeCreate(); await loadGroups(); openGroup(data); say('Community created.');
 };
 function actions(...buttons){ const d = el('div'); d.className = 'acts'; d.append(...buttons); return d; }
-async function openGroup(id, focusPost){
+async function openGroup(id, focusPost, backFn){
   if (!groupRows.some(g => g.id === id) && !(await loadGroups())) return;
   const g = groupRows.find(x => x.id === id);
   if (!g) return say('This community is not available.');
@@ -1398,12 +1578,36 @@ async function openGroup(id, focusPost){
     if (r.error) { join.disabled = false; return say(r.error.message); }
     say(''); await loadGroups(); openGroup(id);
   };
-  bar.append(iconButton('round0', 'Back to communities', 'back', () => { say(''); openGroups(); }), meta, join);
+  bar.append(iconButton('round0', 'Back', 'back', () => { say(''); (backFn || openGroups)(); }), meta, join);
   box.replaceChildren(bar);
-  if (g.joined) {
+  {
+    const cv = el('div'); cv.className = 'gcover' + (g.cover_path ? '' : ' none');
+    if (g.cover_path) cv.append(picture(g.cover_path, ''));
+    if (g.mine) {
+      const pick = el('button'); pick.type = 'button'; pick.className = 'gcamera'; pick.setAttribute('aria-label', 'Change cover photo');
+      pick.innerHTML = svgi('<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>');
+      const inp = el('input'); inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp'; inp.className = 'vh'; inp.tabIndex = -1;
+      pick.onclick = () => inp.click();
+      inp.onchange = async () => {
+        const f = inp.files[0]; inp.value = ''; if (!f) return;
+        if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 15 * 1024 * 1024) return say('Choose a JPG, PNG or WebP photo under 15 MB.');
+        pick.disabled = true; say('Uploading cover…');
+        const path = `${me}/community-${Date.now()}`;
+        const up = await photos().upload(path, await shrink(f, true, 1280));
+        if (up.error) { pick.disabled = false; return say(up.error.message); }
+        const r = await db.from('communities').update({ cover_path: path }).eq('id', id).select();
+        if (r.error || !r.data.length) { photos().remove([path]); pick.disabled = false; return say(r.error ? r.error.message : 'Only the person who made this community can change its cover.'); }
+        if (g.cover_path) photos().remove([g.cover_path]);
+        say('Cover updated.'); await loadGroups(); openGroup(id, undefined, backFn);
+      };
+      cv.append(pick, inp);
+    }
+    box.append(cv);
+  }
+  {
     const form = el('form'); form.className = 'compose';
     const col = el('div'); col.className = 'col';
-    const area = el('textarea'); area.rows = 2; area.maxLength = 500; area.required = true; area.placeholder = 'What is happening on campus?'; area.setAttribute('aria-label', 'Write a post'); area.id = 'postText';
+    const area = el('textarea'); area.rows = 2; area.maxLength = 500; area.required = true; area.placeholder = 'What\u2019s on your mind?'; area.setAttribute('aria-label', 'Write a post'); area.id = 'postText';
     const go = el('button', 'Post'); go.className = 'postbtn';
     col.append(area, go); form.append(face(await myName(), me), col);
     form.onsubmit = async e => {
@@ -1413,7 +1617,7 @@ async function openGroup(id, focusPost){
       area.value = ''; say(''); feed.replaceChildren(); loadFeed(g, feed, null);
     };
     box.append(form);
-  } else { const n = el('p', 'Join this community to post and comment.'); n.className = 'pad'; n.style.color = 'var(--soft)'; box.append(n); }
+  }
   box.append(feed);
   show('group'); scrollTo(0, 0); dressFaces(box); await loadFeed(g, feed, null);
   if (focusPost) { const card = feed.querySelector('[data-post="' + focusPost + '"]'); if (card) { card.scrollIntoView({ block:'center' }); card.classList.add('flash'); card.openThread(); } }
@@ -1422,18 +1626,20 @@ async function loadFeed(g, feed, before){
   const { data, error } = await db.rpc('community_feed', { c: g.id, before });
   if (error) return say(error.message);
   feed.querySelector('.more')?.remove();
-  if (!data.length && before === null) { const n = el('p', g.joined ? 'No posts yet. Write the first one.' : 'No posts yet.'); n.className = 'pad'; n.style.color = 'var(--soft)'; return feed.append(n); }
+  if (!data.length && before === null) { const n = el('p', 'No posts yet. Write the first one.'); n.className = 'pad'; n.style.color = 'var(--soft)'; return feed.append(n); }
   for (const p of data) feed.append(postCard(g, p));
   if (data.length === 20) { const more = el('button', 'Load more'); more.type = 'button'; more.className = 'li more'; more.style.justifyContent = 'center'; more.onclick = () => loadFeed(g, feed, data[19].id); feed.append(more); }
   dressFaces(feed);
 }
-function postCard(g, p){
+const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" style="fill:#1D9BF0;stroke:#1D9BF0;stroke-width:1.5;stroke-linejoin:round"/><path d="m9 12 2 2 4-4" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg>';
+function tickEl(){ const v = el('span'); v.className = 'vtick sm'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = TICK; return v; }
+function postCard(g, p, ctx){
   const c = el('article'); c.className = 'post'; c.dataset.post = p.id;
   const main = el('div'); main.className = 'main';
   const nm = el('button', p.author_name); nm.type = 'button'; nm.className = 'nm';
-  nm.onclick = () => { backTo = { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
+  nm.onclick = () => { backTo = ctx === 'home' ? { label: 'Back to home', go: openHome } : { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
   const stamp = el('span', '· ' + ago(p.created_at)); stamp.className = 'ago'; stamp.title = when(p.created_at);
-  const head = el('div'); head.className = 'ph'; head.append(nm, stamp);
+  const head = el('div'); head.className = 'ph'; head.append(nm, ...(p.verified ? [tickEl()] : []), stamp);
   const body = el('p', p.body); body.className = 'body';
   let likes = Number(p.likes), liked = p.liked, count = Number(p.comments);
   const talk = el('div'); talk.className = 'thread'; talk.hidden = true; let loaded = false;
@@ -1443,6 +1649,13 @@ function postCard(g, p){
     like.disabled = false; if (r.error) return say(r.error.message);
     liked = !liked; likes += liked ? 1 : -1; draw();
   }, likes);
+  let reposts = Number(p.reposts || 0), reposted = !!p.reposted;
+  const repost = iconButton('ab repost', 'Repost', 'repeat', async () => {
+    repost.disabled = true;
+    const r = reposted ? await db.from('post_reposts').delete().eq('post_id', p.id).eq('reposter', me) : await db.from('post_reposts').insert({ post_id: p.id });
+    repost.disabled = false; if (r.error) return say(r.error.message);
+    reposted = !reposted; reposts += reposted ? 1 : -1; draw();
+  }, reposts);
   const reply = iconButton('ab reply', 'Replies', 'reply', async () => {
     talk.hidden = !talk.hidden; reply.setAttribute('aria-expanded', String(!talk.hidden));
     if (!talk.hidden && !loaded) { loaded = true; await thread(); }
@@ -1462,10 +1675,11 @@ function postCard(g, p){
     const r = await db.from('post_reports').insert({ post_id: p.id, reason: reason.slice(0, 300) });
     alert(!r.error ? 'Thank you. An admin will review it.' : r.error.code === '23505' ? 'You already reported this post.' : r.error.message); }; menu.append(r0); }
   const more = iconButton('ab more', 'More actions', 'more', () => { menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', String(!menu.hidden)); });
-  const acts = el('div'); acts.className = 'pa'; acts.append(reply, like, share, more);
+  const acts = el('div'); acts.className = 'pa'; acts.append(reply, repost, like, share, more);
   const draw = () => {
     like.setAttribute('aria-pressed', String(liked)); like.lastChild.textContent = likes > 0 ? String(likes) : ''; like.setAttribute('aria-label', liked ? 'Unlike' : 'Like');
     reply.lastChild.textContent = count > 0 ? String(count) : '';
+    repost.setAttribute('aria-pressed', String(reposted)); repost.lastChild.textContent = reposts > 0 ? String(reposts) : ''; repost.setAttribute('aria-label', reposted ? 'Undo repost' : 'Repost');
   };
   async function thread(){
     const { data, error } = await db.rpc('post_thread', { p: p.id });
@@ -1479,7 +1693,7 @@ function postCard(g, p){
       return d;
     });
     const parts = list.length ? list : [Object.assign(el('p', 'No replies yet.'), { style: 'color:var(--soft);margin:4px 0' })];
-    if (g.joined) {
+    {
       const f = el('form'); f.className = 'cform'; const inp = el('input'); inp.maxLength = 300; inp.required = true; inp.placeholder = 'Post your reply'; inp.setAttribute('aria-label', 'Reply');
       const send = iconButton('', 'Send reply', 'send', () => {}); send.type = 'submit'; send.onclick = null; f.append(inp, send);
       f.onsubmit = async e => {
@@ -1492,7 +1706,13 @@ function postCard(g, p){
     talk.replaceChildren(...parts);
   }
   c.openThread = () => { if (talk.hidden) reply.click(); };
-  draw(); main.append(head, body, acts, menu, talk);
+  draw();
+  if (ctx === 'home') {
+    if (p.reposted_by_name) { const rl = el('div'); rl.className = 'rpline'; rl.innerHTML = svgi(ICON.repeat); rl.append(el('span', (p.reposted_by === me ? 'You' : p.reposted_by_name) + ' reposted')); main.append(rl); }
+  }
+  main.append(head);
+  if (ctx === 'home' && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = () => openGroup(p.community_id, undefined, openHome); main.append(ct); }
+  main.append(body, acts, menu, talk);
   c.append(face(p.author_name, p.author), main);
   return c;
 }
@@ -1519,7 +1739,8 @@ const ICON = {
   heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
   share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
-  send:'<path d="M12 19V5M6 11l6-6 6 6"/>' };
+  send:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  repeat:'<path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/>' };
 function icon(name){ const t = document.createElement('template'); t.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + '</svg>'; return t.content.firstChild; }
 function iconButton(cls, label, name, onclick, count){
   const b = el('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.append(icon(name));
