@@ -502,6 +502,7 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 <h2>Admin</h2>
 <label for="which">Students</label><select id="which"><option value="pending">Waiting for review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option></select>
 <div id="people"></div>
+<button id="purgeIds" class="alt" type="button">Delete old ID photos (30+ days after approval)</button>
 <h3>Reported listings</h3><div id="reports"></div>
 <h3>Reported chats</h3><div id="chatReports"></div>
 <h3>Reported posts</h3><div id="postReports"></div>
@@ -1031,7 +1032,7 @@ async function loadPeople(){
       }
       view.remove();
     };
-    card.append(view);
+    if (person.ids_deleted_at) card.append(el('p', 'ID photos deleted on ' + new Date(person.ids_deleted_at).toLocaleDateString())); else card.append(view);
     const actions = { pending:[['Approve','approved'],['Reject','rejected']], approved:[['Suspend','suspended']], rejected:[['Approve','approved']], suspended:[['Restore','approved']] }[person.status];
     for (const [label, status] of actions) {
       const b = el('button', label);
@@ -1046,6 +1047,23 @@ async function loadPeople(){
     return card;
   }) : [el('p', 'Nobody here.')]));
 }
+$('purgeIds').onclick = async () => {
+  const b = $('purgeIds'); b.disabled = true;
+  try {
+    const due = await db.rpc('due_id_photos');
+    if (due.error) return say(due.error.code === 'PGRST202' ? 'Run retention.sql in Supabase first.' : due.error.message);
+    if (!due.data.length) return say('No ID photos are older than 30 days yet.');
+    if (!confirm('Permanently delete ID photos for ' + due.data.length + ' approved student(s)? This cannot be undone.')) return;
+    const done = [];
+    for (const p of due.data) {
+      const r = await db.storage.from('student-ids').remove([p.id_path, p.selfie_path]);
+      if (r.error) { console.error('ID photo delete failed', p.id, r.error); continue; }
+      done.push(p.id);
+    }
+    if (done.length) { const m = await db.rpc('mark_ids_deleted', { people: done }); if (m.error) return say(m.error.message); }
+    say('Deleted ID photos for ' + done.length + ' of ' + due.data.length + ' student(s).'); loadPeople();
+  } finally { b.disabled = false; }
+};
 async function loadReports(){
   const { data, error } = await db.from('reports').select('id, reason, listings(id, title, seller_name, photo_path, extra_photos)').order('created_at').limit(20);
   if (error) return say(error.message);
