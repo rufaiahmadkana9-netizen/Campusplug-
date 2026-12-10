@@ -247,6 +247,8 @@ button.pill.on,select.pill.on{border-color:rgba(11,138,85,.55);background:rgba(1
 .safe{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--soft)}.safe svg{width:16px;height:16px;flex:none;margin-top:1px}
 #sellForm{scroll-margin-top:calc(var(--hh) + 96px);margin-top:12px}
 #list,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 16px 0}
+/* empty states */
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 24px;text-align:center;color:var(--soft)}.empty .i{width:36px;height:36px;stroke-width:1.5;opacity:.7}.empty p{margin:0;font-size:15px;line-height:1.4}.empty .tx{margin-top:4px}
 #list .none,.grid .none{grid-column:1/-1;color:var(--soft);margin:12px 0}
 #more{margin:14px 16px 0;width:calc(100% - 32px)}
 article.item{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -732,7 +734,7 @@ async function loadListings(more){
   if (!start) $('list').replaceChildren();
   $('list').append(...data.map(card));
   if (data.length) cursor = data[data.length - 1].created_at;
-  if (!$('list').children.length) { const none = el('p', 'No listings found.'); none.className = 'none'; $('list').append(none); }
+  if (!$('list').children.length) { const filtered = $('filter').value !== 'All' || $('search').value.trim() || $('min').value || $('max').value; const none = emptyState('bag', filtered ? 'No listings match your filters.' : 'No listings at your university yet. Be the first to sell something.'); none.classList.add('none'); $('list').append(none); }
   $('more').hidden = data.length < PAGE;
 }
 function openItem(item){
@@ -1119,7 +1121,7 @@ function drawChats(){
     row.addEventListener('pointerdown', () => prefetchChat(c.id), { passive:true }); row.addEventListener('mouseenter', () => prefetchChat(c.id));
     row.append(face(c.other_name, c.other), main, side);
     return row;
-  }) : (() => { const m = el('p', words ? 'No chats match.' : 'No chats yet. Open a listing and tap Contact seller.'); m.className = 'pad'; m.style.color = 'var(--soft)'; return [m]; })()));
+  }) : [words ? emptyState('chat', 'No chats match.') : emptyState('chat', 'No chats yet. Open a listing and tap Contact seller.', 'Browse marketplace', goTab('market'))]));
   dressFaces($('chatList'));
 }
 async function openChats(){ tab('chats'); show('chats'); scrollTo(0, 0); const error = await refreshChats(); if (error) say(error.message); }
@@ -1146,7 +1148,7 @@ async function loadNotes(){
     };
     const x = button('×', async () => { const d = await db.from('notifications').delete().eq('id', n.id); if (d.error) return say(d.error.message); loadNotes(); refreshNotes(); }); x.className = 'x'; x.setAttribute('aria-label', 'Dismiss notification');
     row.append(open, x); return row;
-  }) : [el('p', 'No notifications yet. You will see likes and comments on your posts here.')]));
+  }) : [emptyState('bell', 'No notifications yet. Likes and comments on your posts will show here.', 'Go to Home', goTab('home'))]));
 }
 async function openNotes(){
   tab('notes'); lastTab = 'notes'; say(''); show('notesPage'); scrollTo(0, 0);
@@ -1658,7 +1660,7 @@ async function loadFeed(g, feed, before){
   const { data, error } = await db.rpc('community_feed', { c: g.id, before });
   if (error) return say(error.message);
   feed.querySelector('.more')?.remove();
-  if (!data.length && before === null) { const n = el('p', 'No posts yet. Write the first one.'); n.className = 'pad'; n.style.color = 'var(--soft)'; return feed.append(n); }
+  if (!data.length && before === null) { return feed.append(emptyState('note', 'No posts yet.', 'Write the first one', () => $('postText')?.focus())); }
   for (const p of data) feed.append(postCard(g, p));
   if (data.length === 20) { const more = el('button', 'Load more'); more.type = 'button'; more.className = 'li more'; more.style.justifyContent = 'center'; more.onclick = () => loadFeed(g, feed, data[19].id); feed.append(more); }
   dressFaces(feed);
@@ -1806,7 +1808,16 @@ const ICON = {
   share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   send:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  bag:'<path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>', bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>', note:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5"/>',
   repeat:'<path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/>' };
+// Consistent empty state: icon, short text, optional action.
+function emptyState(name, text, label, go){
+  const d = el('div'); d.className = 'empty'; const i = icon(name); d.append(i, el('p', text));
+  if (label && go) { const b = el('button', label); b.type = 'button'; b.className = 'tx'; b.onclick = go; d.append(b); }
+  return d;
+}
+const goTab = n => () => $('tabs').querySelector('[data-tab=' + n + ']').click();
 function icon(name){ const t = document.createElement('template'); t.innerHTML = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + ICON[name] + '</svg>'; return t.content.firstChild; }
 function iconButton(cls, label, name, onclick, count){
   const b = el('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.append(icon(name));
