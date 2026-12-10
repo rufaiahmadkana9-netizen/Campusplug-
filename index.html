@@ -83,14 +83,15 @@ body.hasnav #adminBtn,body.hasnav #privacyBtn,body.hasnav #deleteBtn,body.hasnav
 .row i{font-style:normal;min-width:22px;border-radius:11px;background:#0B8A55;color:#fff;text-align:center;font-size:12px;line-height:22px}
 body.inthread header,body.inthread #msg:empty{display:none}
 body.inthread main{padding:0 12px}
-#thread:not([hidden]){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;animation:slide .28s cubic-bezier(.2,.8,.2,1)}
+html:has(body.inthread),body.inthread{overflow:hidden;overscroll-behavior:none}
+#thread:not([hidden]){position:fixed;left:0;right:0;top:var(--vvtop,0px);height:100vh;height:var(--vvh,100dvh);z-index:30;display:flex;flex-direction:column;padding:0 12px;overflow:hidden;box-sizing:border-box}
 #thread .round{flex:none;width:46px;min-height:46px;margin:0;padding:0;border-radius:50%}
 #threadBack{background:transparent;color:var(--ink);box-shadow:none}
 #threadWho{justify-content:flex-start;min-width:0;margin:0;padding:0;background:none;box-shadow:none;color:var(--ink);text-align:left}
 #threadWho strong,#threadWho small{display:block;line-height:1.25}#threadWho small{font-weight:500;color:var(--soft);font-size:12px}
 .face{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;object-fit:cover;background:#0B6B45;color:#fff;font-weight:800}
 #threadHead img{width:36px;height:36px;border-radius:12px;object-fit:cover}
-#bubbles{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+#bubbles{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#bubbles>:first-child{margin-top:auto}
 .day{align-self:center;margin:10px 0 4px;font-size:12px;font-weight:600;color:var(--soft)}
 .msg.new{animation:pop .32s cubic-bezier(.2,1.4,.4,1)}.msg.new.mine{transform-origin:bottom right}.msg.new:not(.mine){transform-origin:bottom left}
 #send input{flex:1;min-width:0;min-height:46px}
@@ -264,7 +265,7 @@ article.item .pic img{position:absolute;inset:0;width:100%;height:100%;border-ra
 html[data-theme=dark] .fab{bottom:calc(104px + env(safe-area-inset-bottom))}
 /* chat room */
 body.inthread main{padding:0 12px}
-#thread .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin:0 -12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border:0;border-bottom:1px solid var(--bar-edge);border-radius:0;background:var(--bar-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:none}
+#thread .bar{flex:none;z-index:5;display:flex;align-items:center;gap:8px;margin:0 -12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;border:0;border-bottom:1px solid var(--bar-edge);border-radius:0;background:var(--bar-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:none}
 #threadWho{gap:10px}#threadWho strong{font-size:16px;font-weight:700}#threadWho .face{width:40px;height:40px}
 #threadHead{align-self:center;display:flex;align-items:center;gap:10px;max-width:100%;margin:12px 0 6px;padding:5px 14px 5px 5px;border:0;border-radius:14px;background:var(--fill);font-size:13px;font-weight:600;color:var(--soft)}
 #threadHead img{width:34px;height:34px;border-radius:10px;object-fit:cover}
@@ -277,7 +278,7 @@ body.inthread main{padding:0 12px}
 .msg img{display:block;width:min(260px,72vw);min-height:140px;border-radius:16px;border:1px solid var(--line);object-fit:cover;background:var(--fill);cursor:zoom-in}
 .meta{margin:3px 6px 10px;font-size:11px;line-height:1.2;color:var(--soft)}
 .msg:not(.mine) .voice button{background:var(--vbtn)}.msg:not(.mine) .vbar{background:var(--vbar)}
-#send{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px;border:1px solid var(--send-edge);border-radius:28px;background:var(--send-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:var(--send-shadow)}
+#send{flex:none;z-index:5;display:flex;align-items:center;gap:8px;margin:8px 0 calc(8px + env(safe-area-inset-bottom));padding:8px;border:1px solid var(--send-edge);border-radius:28px;background:var(--send-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:var(--send-shadow)}
 #send input#text{border:0;background:var(--fill);border-radius:22px}
 #thread .round{display:grid;place-items:center}
 #attach,#mic{background:transparent!important;box-shadow:none!important;color:var(--soft)!important;transition:color .15s}
@@ -382,7 +383,7 @@ html[data-theme=dark] #lens{background:linear-gradient(180deg,rgba(255,255,255,.
 #pSheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
 #pWhere{width:100%;min-height:44px;margin:6px 0 0;padding:0 12px;border:0;border-radius:12px;background:var(--bg-surface);color:var(--text-primary);font-size:16px}
 #thread.enter{animation:tin .24s cubic-bezier(0.25,1,0.5,1)}
-@keyframes tin{from{transform:translateX(36px);opacity:0}}
+@keyframes tin{from{opacity:0}}
 
 /* ===== home, nav icons, wordmark, typography ===== */
 body{font-size:15px;line-height:1.4}
@@ -420,7 +421,7 @@ button.gcamera{position:absolute;right:12px;bottom:12px;display:grid;place-items
 button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:center;width:40px;min-height:40px;margin:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;box-shadow:none}.pgear svg{width:20px;height:20px}
 #notesPage h2,#notesPage .acts{padding:0 16px}#notesPage{margin:0 -16px}
 /* chat header glass pill */
-#thread .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;margin:0 -12px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;border:0!important;border-radius:0;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+#thread .bar{flex:none;z-index:5;display:flex;align-items:center;justify-content:center;margin:0 -12px;padding:calc(8px + env(safe-area-inset-top)) 12px 6px;border:0!important;border-radius:0;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
 #thread .bar #threadBack{position:absolute;left:12px;top:calc(8px + env(safe-area-inset-top));width:40px;min-height:40px;height:40px;display:grid;place-items:center;margin:0;padding:0;border:1px solid var(--bar-edge);border-radius:50%;background:var(--bar-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:none;color:var(--ink)}
 #thread .bar #threadWho{flex:none;display:flex;align-items:center;gap:10px;width:auto;max-width:calc(100% - 112px);min-height:44px;margin:0;padding:4px 18px 4px 4px;border:1px solid var(--bar-edge);border-radius:999px;background:var(--bar-bg);-webkit-backdrop-filter:var(--chrome-blur);backdrop-filter:var(--chrome-blur);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 20px rgba(0,0,0,.08);color:var(--ink)}
 #home,#notesPage{margin:0 -16px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -621,15 +622,20 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
 function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
-  document.body.classList.toggle('inthread', id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav;
+  document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav;
   if (id === 'market') { document.querySelector('header').classList.remove('tuck'); syncHeader(); }
   if (id === 'market') tab('market');
   if (id !== 'thread') current = null; requestAnimationFrame(moveLens); }
+// Everything cached for one student is dropped on logout or when another account signs in.
+function resetSession(){
+  sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
+  leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
+}
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
-  if (!session) { approved = false; stopListening(); chatRows = []; groupRows = []; $('badge').hidden = true; $('tabs').querySelector('[data-tab=you] .ic').innerHTML = youIcon; }
+  if (!session) { resetSession(); approved = false; stopListening(); chatRows = []; groupRows = []; $('badge').hidden = true; $('tabs').querySelector('[data-tab=you] .ic').innerHTML = youIcon; }
   if (!session) return show(location.hash === '#signup' ? 'signup' : 'auth');
-  if (!session) { profileCache.clear(); msgCache.clear(); msgPending.clear(); }
+  if (me && me !== session.user.id) { resetSession(); stopListening(); }
   db.rpc('is_admin').then(r => { isAdmin = r.data === true; $('adminBtn').hidden = !isAdmin; });
   const { data, error } = await db.from('profiles').select('status').eq('id', session.user.id).maybeSingle();
   if (error) return say(error.message);
@@ -691,8 +697,8 @@ async function shrink(file, force, max = 1200){
 }
 const photos = () => db.storage.from('listing-photos');
 function el(tag, text){ const e = document.createElement(tag); if (text) e.textContent = text; return e; }
-const PAGE = 12;
-let shown = 0, loadRun = 0, me, isAdmin = false;
+const PAGE = 20;
+let cursor = null, loadRun = 0, me, isAdmin = false;
 const url = path => photos().getPublicUrl(path).data.publicUrl;
 const naira = n => '₦' + n.toLocaleString('en-NG');
 function picture(path, alt){ const img = el('img'); img.src = url(path); img.alt = alt; img.loading = 'lazy'; img.decoding = 'async'; return img; }
@@ -710,10 +716,11 @@ function card(item){
   return c;
 }
 async function loadListings(more){
-  const run = ++loadRun, start = more === true ? shown : 0;
+  const run = ++loadRun, start = more === true ? cursor : null;
   if (!me) me = (await db.auth.getSession()).data.session.user.id;
   if (!start && !$('list').children.length) $('list').replaceChildren(...Array.from({ length:6 }, skelItem));
-  let q = db.from('listings').select('*').order('created_at', { ascending:false }).range(start, start + PAGE - 1);
+  let q = db.from('listings').select('*').order('created_at', { ascending:false }).limit(PAGE);
+  if (start) q = q.lt('created_at', start);
   if ($('filter').value !== 'All') q = q.eq('category', $('filter').value);
   const words = $('search').value.trim().replace(/[%_\\]/g, '');
   if (words) q = q.ilike('title', '%' + words + '%');
@@ -724,8 +731,8 @@ async function loadListings(more){
   if (error) { if (!start) $('list').replaceChildren(); return say(error.message); }
   if (!start) $('list').replaceChildren();
   $('list').append(...data.map(card));
-  shown = start + data.length;
-  if (!shown) { const none = el('p', 'No listings found.'); none.className = 'none'; $('list').append(none); }
+  if (data.length) cursor = data[data.length - 1].created_at;
+  if (!$('list').children.length) { const none = el('p', 'No listings found.'); none.className = 'none'; $('list').append(none); }
   $('more').hidden = data.length < PAGE;
 }
 function openItem(item){
@@ -790,17 +797,23 @@ async function extras(item, box){
     alert(!error ? 'Thank you. An admin will review it.' : error.code === '23505' ? 'You already reported this listing.' : error.message);
   }, true));
 }
-const profileCache = new Map(); let profileRun = 0, editBusy = false;
+const profileCache = new Map(); let profileRun = 0, editBusy = false, sessionGen = 0;
 const svgi = d => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
-async function fetchProfile(person){
+const profileInflight = new Map(), PROFILE_TTL = 60000;
+function fetchProfile(person){
+  if (profileInflight.has(person)) return profileInflight.get(person);
+  const gen = sessionGen, job = loadProfile(person).then(d => { if (gen === sessionGen && d.who) profileCache.set(person, d); return d; }).finally(() => profileInflight.delete(person));
+  profileInflight.set(person, job); return job;
+}
+async function loadProfile(person){
   const [c, a, l] = await Promise.all([
     db.rpc('student_card', { person }),
-    db.from('about').select('*').eq('id', person).maybeSingle(),
+    db.from('about').select('id, course, bio, avatar_path, cover_path').eq('id', person).maybeSingle(),
     db.from('listings').select('*').eq('seller', person).order('created_at', { ascending:false }).range(0, 19)]);
   if (c.error) throw c.error;
-  return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [] };
+  return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [], at: Date.now() };
 }
-function warmProfile(){ if (me) fetchProfile(me).then(d => { if (d.who) profileCache.set(me, d); }).catch(() => {}); }
+function warmProfile(){ if (me && !profileCache.has(me)) fetchProfile(me).catch(() => {}); }
 function profileActions(){
   const box = el('div'); box.className = 'pacts';
   const row = (t, fn, danger) => { const b = el('button', t); b.type = 'button'; b.className = 'prow' + (danger ? ' danger' : ''); b.onclick = fn; b.append(Object.assign(document.createElement('span'), { className:'chev', innerHTML:svgi('<path d="m9 18 6-6-6-6"/>') })); return b; };
@@ -847,11 +860,11 @@ async function openProfile(person){
   const run = ++profileRun, cached = profileCache.get(person);
   if (person === me) tab('you');
   drawProfile(person, cached || null, nav, true);
+  if (cached && Date.now() - cached.at < PROFILE_TTL) return;
   try {
     const fresh = await fetchProfile(person);
     if (run !== profileRun) return;
     if (!fresh.who) { if (!cached) say('This profile is not available.'); return; }
-    profileCache.set(person, fresh);
     if (!cached || JSON.stringify(cached) !== JSON.stringify(fresh)) drawProfile(person, fresh, nav, false);
   } catch (e) {
     if (run !== profileRun || cached) return;
@@ -924,7 +937,7 @@ function openEdit(){
       if (error) throw error;
       const old = []; if (files.av && d.about.avatar_path) old.push(d.about.avatar_path); if (files.cover && d.about.cover_path) old.push(d.about.cover_path);
       if (old.length) photos().remove(old);
-      const next = { ...d, about: { ...d.about, ...row } }; profileCache.set(me, next); avatarCache.set(me, avatar_path);
+      const next = { ...d, about: { ...d.about, ...row }, at: 0 }; profileCache.set(me, next); avatarCache.set(me, avatar_path);
       editBusy = false; close(); loadAvatar(); drawProfile(me, next, {}, false); say('Profile saved.');
     } catch (ex) {
       if (uploaded.length) photos().remove(uploaded);
@@ -1256,7 +1269,7 @@ function makeBubble(m, fresh){
   bubble.className = 'msg' + (mine ? ' mine' : '') + (fresh ? ' new' : '') + (m.kind === 'image' ? ' photo' : '');
   if (m.kind === 'image') {
     const img = el('img'); img.alt = 'Photo'; img.decoding = 'async';
-    signed(m.media_path).then(u => { if (u) { img.src = u; img.onclick = e => { e.stopPropagation(); open(u, '_blank', 'noopener'); }; } else img.alt = 'Photo could not load'; });
+    signed(m.media_path).then(u => { if (u) { img.onload = () => { if (nearEnd()) stick(); }; img.src = u; img.onclick = e => { e.stopPropagation(); open(u, '_blank', 'noopener'); }; } else img.alt = 'Photo could not load'; });
     bubble.append(img);
   } else if (m.kind === 'voice') bubble.append(voicePlayer(() => signed(m.media_path), m.seconds));
   else bubble.append(el('span', m.body));
@@ -1272,12 +1285,30 @@ function makeBubble(m, fresh){
   }
   wrap.append(bubble); return wrap;
 }
+// One scroll-to-latest per frame, only on request; never while the reader is up in the history.
+let stickRaf = 0;
+function stick(){ if (stickRaf) return; stickRaf = requestAnimationFrame(() => { stickRaf = 0; const b = $('bubbles'); b.scrollTop = b.scrollHeight; }); }
+const nearEnd = () => { const b = $('bubbles'); return b.scrollHeight - b.scrollTop - b.clientHeight < 120; };
+// Follow the visible area (keyboard) while a chat is open; listeners are removed on leaving.
+let vvOn = false;
+function vvSync(){
+  const v = window.visualViewport; if (!v) return; const near = nearEnd(), r = document.documentElement.style;
+  r.setProperty('--vvh', v.height + 'px'); r.setProperty('--vvtop', v.offsetTop + 'px');
+  if (scrollY) scrollTo(0, 0); if (near) stick();
+}
+function vvBind(on){
+  const v = window.visualViewport, r = document.documentElement.style;
+  if (!v || on === vvOn) return; vvOn = on;
+  if (on) { v.addEventListener('resize', vvSync); v.addEventListener('scroll', vvSync); vvSync(); }
+  else { v.removeEventListener('resize', vvSync); v.removeEventListener('scroll', vvSync); r.removeProperty('--vvh'); r.removeProperty('--vvtop'); }
+}
 async function loadMessages(preset, stale){
   const id = current;
   const { data, error } = preset || await fetchMessages(id);
   if (id !== current) return;
   if (error) return say(error.message);
   const list = data.slice().reverse();
+  const box = $('bubbles'), wasNear = box.scrollHeight - box.scrollTop - box.clientHeight < 120, keepTop = box.scrollTop;
   const before = drawn, olds = new Map([...$('bubbles').querySelectorAll('.mrow')].map(n => [n.dataset.id, n]));
   const nodes = [];
   let day = '';
@@ -1293,7 +1324,8 @@ async function loadMessages(preset, stale){
   const added = !before || list.some(m => !before.has(m.id));
   drawn = new Set(list.map(m => m.id));
   $('bubbles').replaceChildren(...(nodes.length ? nodes : [hint]));
-  if (added) scrollTo(0, document.body.scrollHeight);
+  const newest = list[list.length - 1];
+  if (added && (!before || wasNear || (newest && newest.sender === me))) stick(); else box.scrollTop = keepTop;
   if (!stale && list.some(m => m.sender !== me && !m.read_at)) { await db.rpc('mark_read', { c: id }); refreshChats(); }
 }
 const sendFail = error => say(error.code === '42501' ? 'Not sent. You cannot message this student.' : error.message);
@@ -1633,6 +1665,49 @@ async function loadFeed(g, feed, before){
 }
 const TICK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" style="fill:#1D9BF0;stroke:#1D9BF0;stroke-width:1.5;stroke-linejoin:round"/><path d="m9 12 2 2 4-4" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg>';
 function tickEl(){ const v = el('span'); v.className = 'vtick sm'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = TICK; return v; }
+// One shared record per post, so every card of the same post (original + repost
+// event, Home + community) always shows the same state. Taps update the screen
+// at once; a single request per post is in flight, and the server functions are
+// idempotent, so a repeat or stale tap can never raise a duplicate-key error.
+const engStore = new Map();
+function engagement(p){
+  let e = engStore.get(p.id);
+  if (!e) {
+    e = { id: p.id, liked: !!p.liked, likes: Number(p.likes), reposted: !!p.reposted, reposts: Number(p.reposts || 0), subs: new Set(), busy: false, want: {}, last: {} };
+    e.watch = fn => { e.subs.add(fn); return () => e.subs.delete(fn); };
+    e.paint = () => e.subs.forEach(f => f());
+    e.toggle = kind => {
+      const k = kind === 'like' ? ['liked','likes','set_like'] : ['reposted','reposts','set_repost'];
+      const now = Date.now(); if (now - (e.last[kind] || 0) < 300) return; e.last[kind] = now;
+      e[k[0]] = !e[k[0]]; e[k[1]] += e[k[0]] ? 1 : -1; if (e[k[1]] < 0) e[k[1]] = 0;
+      e.want[kind] = e[k[0]]; e.paint(); e.sync(kind, k);
+    };
+    e.sync = async (kind, k) => {
+      if (e['busy_' + kind]) return; e['busy_' + kind] = true;
+      const before = { s: !e[k[0]], n: e[k[1]] + (e[k[0]] ? -1 : 1) };
+      try {
+        for (;;) {
+          const target = e.want[kind];
+          const arg = { p: e.id, want: target };
+          const { data, error } = await db.rpc(k[2], arg);
+          if (error) {
+            if (e.want[kind] === target) { e[k[0]] = before.s; e[k[1]] = before.n; e.want[kind] = before.s; e.paint(); }
+            const missing = error.code === 'PGRST202' || error.code === '42883';
+            if (missing) say('Likes need one database update. Run engage.sql in Supabase.'); else if (error.code !== '23505') { console.error('engagement failed', error); say('Could not update that. Please try again.'); }
+            break;
+          }
+          const row = Array.isArray(data) ? data[0] : data;
+          if (e.want[kind] !== target) continue;
+          e[k[0]] = row[k[0]]; e[k[1]] = Number(row[k[1]]); e.paint(); break;
+        }
+      } finally { e['busy_' + kind] = false; }
+    };
+    engStore.set(p.id, e);
+  } else if (!e.busy_like && !e.busy_repost) {
+    e.liked = !!p.liked; e.likes = Number(p.likes); e.reposted = !!p.reposted; e.reposts = Number(p.reposts || 0);
+  }
+  return e;
+}
 function postCard(g, p, ctx){
   const c = el('article'); c.className = 'post'; c.dataset.post = p.id;
   const main = el('div'); main.className = 'main';
@@ -1641,21 +1716,12 @@ function postCard(g, p, ctx){
   const stamp = el('span', '· ' + ago(p.created_at)); stamp.className = 'ago'; stamp.title = when(p.created_at);
   const head = el('div'); head.className = 'ph'; head.append(nm, ...(p.verified ? [tickEl()] : []), stamp);
   const body = el('p', p.body); body.className = 'body';
-  let likes = Number(p.likes), liked = p.liked, count = Number(p.comments);
+  let count = Number(p.comments);
   const talk = el('div'); talk.className = 'thread'; talk.hidden = true; let loaded = false;
-  const like = iconButton('ab like', 'Like', 'heart', async () => {
-    like.disabled = true;
-    const r = liked ? await db.from('post_likes').delete().eq('post_id', p.id).eq('liker', me) : await db.from('post_likes').insert({ post_id: p.id });
-    like.disabled = false; if (r.error) return say(r.error.message);
-    liked = !liked; likes += liked ? 1 : -1; draw();
-  }, likes);
-  let reposts = Number(p.reposts || 0), reposted = !!p.reposted;
-  const repost = iconButton('ab repost', 'Repost', 'repeat', async () => {
-    repost.disabled = true;
-    const r = reposted ? await db.from('post_reposts').delete().eq('post_id', p.id).eq('reposter', me) : await db.from('post_reposts').insert({ post_id: p.id });
-    repost.disabled = false; if (r.error) return say(r.error.message);
-    reposted = !reposted; reposts += reposted ? 1 : -1; draw();
-  }, reposts);
+  const eng = engagement(p);
+  const like = iconButton('ab like', 'Like', 'heart', () => eng.toggle('like'), eng.likes);
+  const repost = iconButton('ab repost', 'Repost', 'repeat', () => eng.toggle('repost'), eng.reposts);
+  const unsub = eng.watch(() => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) return unsub(); draw(); });
   const reply = iconButton('ab reply', 'Replies', 'reply', async () => {
     talk.hidden = !talk.hidden; reply.setAttribute('aria-expanded', String(!talk.hidden));
     if (!talk.hidden && !loaded) { loaded = true; await thread(); }
@@ -1677,9 +1743,9 @@ function postCard(g, p, ctx){
   const more = iconButton('ab more', 'More actions', 'more', () => { menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', String(!menu.hidden)); });
   const acts = el('div'); acts.className = 'pa'; acts.append(reply, repost, like, share, more);
   const draw = () => {
-    like.setAttribute('aria-pressed', String(liked)); like.lastChild.textContent = likes > 0 ? String(likes) : ''; like.setAttribute('aria-label', liked ? 'Unlike' : 'Like');
+    like.setAttribute('aria-pressed', String(eng.liked)); like.lastChild.textContent = eng.likes > 0 ? String(eng.likes) : ''; like.setAttribute('aria-label', eng.liked ? 'Unlike' : 'Like');
     reply.lastChild.textContent = count > 0 ? String(count) : '';
-    repost.setAttribute('aria-pressed', String(reposted)); repost.lastChild.textContent = reposts > 0 ? String(reposts) : ''; repost.setAttribute('aria-label', reposted ? 'Undo repost' : 'Repost');
+    repost.setAttribute('aria-pressed', String(eng.reposted)); repost.lastChild.textContent = eng.reposts > 0 ? String(eng.reposts) : ''; repost.setAttribute('aria-label', eng.reposted ? 'Undo repost' : 'Repost');
   };
   async function thread(){
     const { data, error } = await db.rpc('post_thread', { p: p.id });
