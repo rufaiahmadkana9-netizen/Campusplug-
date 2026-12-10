@@ -247,6 +247,28 @@ button.pill.on,select.pill.on{border-color:rgba(11,138,85,.55);background:rgba(1
 .safe{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:12.5px;line-height:1.4;color:var(--soft)}.safe svg{width:16px;height:16px;flex:none;margin-top:1px}
 #sellForm{scroll-margin-top:calc(var(--hh) + 96px);margin-top:12px}
 #list,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 16px 0}
+/* stories */
+.storyrow{display:flex;gap:14px;overflow-x:auto;padding:8px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.storyrow::-webkit-scrollbar{display:none}
+.story{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none;color:var(--ink);font-size:12px}
+.story small{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--soft)}
+.story .ring{position:relative;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--line,rgba(128,128,128,.25))}
+.story.unseen .ring{background:linear-gradient(135deg,#1D9BF0,#0B6B45)}.story.empty .ring{background:none;border:1.5px dashed var(--soft)}
+.story .ring .face{width:56px;height:56px;border:2px solid var(--bg);box-sizing:content-box;margin:0;font-size:22px}
+.story .plus{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#0B6B45;color:#fff;font:700 15px/20px system-ui;text-align:center;font-style:normal;border:2px solid var(--bg)}
+.storywrap{position:relative;flex:none}.storyplus{position:absolute;right:0;top:44px;width:24px;height:24px;min-height:24px;padding:0;border-radius:50%;border:2px solid var(--bg);background:#0B6B45;color:#fff;font:700 16px/20px system-ui}
+body.instory{overflow:hidden}
+#storyView{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#storyView>img{max-width:100%;max-height:100%;object-fit:contain;width:100%;height:100%}
+#storyView .sbars{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:4px;z-index:3}
+#storyView .sbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}#storyView .sbars b{display:block;height:100%;width:0;background:#fff}
+#storyView .shead{position:absolute;left:12px;right:12px;top:calc(20px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+#storyView .shead small{color:rgba(255,255,255,.8);font-size:13px}#storyView .sx{min-height:44px;width:44px;border:0;background:none;color:#fff;font-size:30px;line-height:1;padding:0}
+#storyView .scap{position:absolute;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));margin:0;text-align:center;font-size:16px;line-height:1.4;text-shadow:0 1px 4px #000;z-index:3}
+#storyView .szone{position:absolute;top:70px;bottom:90px;width:35%;border:0;background:none;opacity:0;z-index:2;min-height:0;padding:0}#storyView .szone.l{left:0}#storyView .szone.r{right:0;width:65%}
+#storyView .sfoot{position:absolute;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:12px;z-index:3}
+#storyView .sbtn{min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.4);border-radius:22px;background:rgba(0,0,0,.45);color:#fff;font-size:15px}
+#storyAdd{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:85;background:var(--bg);display:flex;flex-direction:column;gap:12px;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+#storyAdd img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;border-radius:12px;background:#000}#storyAdd input{font-size:16px;min-height:46px}#storyAdd .srow{display:flex;gap:10px}#storyAdd .srow button{flex:1;min-height:48px}
 /* empty states */
 .empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 24px;text-align:center;color:var(--soft)}.empty .i{width:36px;height:36px;stroke-width:1.5;opacity:.7}.empty p{margin:0;font-size:15px;line-height:1.4}.empty .tx{margin-top:4px}
 #list .none,.grid .none{grid-column:1/-1;color:var(--soft);margin:12px 0}
@@ -517,6 +539,7 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
 <section id="home" hidden><div class="pad"><button id="composeBtn" type="button" class="composebar" aria-haspopup="dialog"><span id="cbSlot"></span><span class="cbtxt">What’s on your mind?</span></button></div>
+<div id="storyRow" class="storyrow" aria-label="Stories" hidden></div>
 <div id="homeFeed" aria-live="polite"></div></section>
 <section id="notesPage" hidden></section>
 <section id="groups" hidden><div class="gtop"><button type="button" id="groupsBack" class="round0" aria-label="Back to You"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>Communities</h2></div>
@@ -632,7 +655,7 @@ function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
   sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
-  leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
+  closeStories(true); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
@@ -1535,12 +1558,142 @@ async function openGroups(mode){
 $('groupsBack').onclick = () => { say(''); openProfile(me); };
 $('gMine').onclick = () => { gMode = 'mine'; drawGroups(); };
 $('gAll').onclick = () => { gMode = 'all'; drawGroups(); };
+// ---- Stories: photo + caption, 24 hours, same university only ----
+let storyRows = [], storyRun = 0, storyBusy = false;
+const STORY_MS = 5000;
+async function loadStories(){
+  const run = ++storyRun, row = $('storyRow');
+  const { data, error } = await db.rpc('story_feed');
+  if (run !== storyRun) return;
+  if (error) { row.hidden = true; if (error.code !== 'PGRST202' && error.code !== '42883') console.error('stories', error); return; }
+  storyRows = data || []; row.hidden = false;
+  const mine = storyRows.find(r => r.author === me), others = storyRows.filter(r => r.author !== me);
+  const bubbles = [storyBubble(mine || { author: me, author_name: 'Your story', total: 0, unseen: 0 }, true), ...others.map(r => storyBubble(r, false))];
+  row.replaceChildren(...bubbles); dressFaces(row);
+  sweepOldStories();
+}
+function storyBubble(r, own){
+  const b = el('button'); b.type = 'button'; b.className = 'story' + (r.unseen > 0 ? ' unseen' : '') + (own && !r.total ? ' empty' : '');
+  const ring = el('span'); ring.className = 'ring'; ring.append(face(own ? meName || 'Y' : r.author_name, r.author));
+  if (own) { const plus = el('i', '+'); plus.className = 'plus'; plus.setAttribute('aria-hidden', 'true'); ring.append(plus); }
+  const nm = el('small', own ? 'Your story' : r.author_name.split(' ')[0]);
+  b.append(ring, nm);
+  b.setAttribute('aria-label', own ? (r.total ? 'Your story, ' + r.total + ' item(s)' : 'Add to your story') : r.author_name + (r.unseen ? ', new story' : ', story'));
+  b.onclick = () => (own && !r.total) ? addStory() : openStories(r.author);
+  if (own && r.total) { const add = el('button'); add.type = 'button'; add.className = 'storyplus'; add.setAttribute('aria-label', 'Add to your story'); add.textContent = '+'; add.onclick = e => { e.stopPropagation(); addStory(); }; const w = el('span'); w.className = 'storywrap'; w.append(b, add); return w; }
+  return b;
+}
+// Quietly remove my own expired photos so private files do not pile up.
+async function sweepOldStories(){
+  const { data } = await db.from('stories').select('id, path').eq('author', me).lt('expires_at', new Date().toISOString()).limit(20);
+  if (!data || !data.length) return;
+  const gone = await db.storage.from('story-media').remove(data.map(s => s.path));
+  if (!gone.error) await db.from('stories').delete().in('id', data.map(s => s.id));
+}
+function addStory(){
+  if (storyBusy) return;
+  const inp = el('input'); inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp'; inp.hidden = true;
+  inp.onchange = async () => {
+    const file = inp.files[0]; inp.remove(); if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return say('Please choose a JPG, PNG or WebP photo.');
+    const blob = await shrink(file, true, 1080), prev = URL.createObjectURL(blob);
+    const sh = el('div'); sh.id = 'storyAdd'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'New story');
+    const img = el('img'); img.src = prev; img.alt = 'Story preview';
+    const cap = el('input'); cap.maxLength = 120; cap.placeholder = 'Add a caption (optional)'; cap.setAttribute('aria-label', 'Caption');
+    const row = el('div'); row.className = 'srow';
+    const close = () => { URL.revokeObjectURL(prev); sh.remove(); document.removeEventListener('keydown', esc); };
+    const esc = e => { if (e.key === 'Escape') close(); };
+    const go = button('Share to story', async () => {
+      if (storyBusy) return; storyBusy = true; go.disabled = true;
+      const path = me + '/' + Date.now() + '.jpg';
+      try {
+        const up = await db.storage.from('story-media').upload(path, blob, { contentType: 'image/jpeg' });
+        if (up.error) throw up.error;
+        const ins = await db.from('stories').insert({ path, caption: cap.value.trim() });
+        if (ins.error) { await db.storage.from('story-media').remove([path]); throw ins.error; }
+        close(); say('Story shared. It disappears in 24 hours.'); loadStories();
+      } catch (err) { console.error('story upload', err); say(/bucket|not found/i.test(err.message) ? 'Stories need one database update. Run stories.sql in Supabase.' : err.message); go.disabled = false; }
+      storyBusy = false;
+    });
+    const no = button('Cancel', close); no.className = 'alt';
+    row.append(no, go); sh.append(img, cap, row); document.body.append(sh); document.addEventListener('keydown', esc); cap.focus();
+  };
+  document.body.append(inp); inp.click();
+}
+let sv = null;
+async function openStories(author){
+  closeStories(true);
+  const order = storyRows.map(r => r.author), idx0 = Math.max(0, order.indexOf(author));
+  const root = el('div'); root.id = 'storyView'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Stories');
+  const bars = el('div'); bars.className = 'sbars';
+  const head = el('div'); head.className = 'shead';
+  const who = el('strong'), ago_ = el('small'); const x = el('button'); x.type = 'button'; x.className = 'sx'; x.setAttribute('aria-label', 'Close stories'); x.textContent = '×';
+  const meta = el('div'); meta.append(who, ago_); head.append(meta, x);
+  const img = el('img'); img.alt = ''; const cap = el('p'); cap.className = 'scap';
+  const prevZone = el('button'); prevZone.type = 'button'; prevZone.className = 'szone l'; prevZone.setAttribute('aria-label', 'Previous');
+  const nextZone = el('button'); nextZone.type = 'button'; nextZone.className = 'szone r'; nextZone.setAttribute('aria-label', 'Next');
+  const foot = el('div'); foot.className = 'sfoot';
+  root.append(bars, head, img, cap, prevZone, nextZone, foot); document.body.append(root); document.body.classList.add('instory');
+  const st = { root, ai: idx0, items: [], i: 0, timer: 0, token: 0, order, start: 0, left: STORY_MS, paused: false };
+  sv = st;
+  const stop = () => { clearTimeout(st.timer); st.timer = 0; };
+  const run = ms => { stop(); st.start = Date.now(); st.left = ms; const fill = bars.children[st.i]?.firstChild; if (fill && !calm()) { fill.style.transition = 'none'; fill.style.width = (100 - (ms / STORY_MS) * 100) + '%'; void fill.offsetWidth; fill.style.transition = 'width ' + ms + 'ms linear'; fill.style.width = '100%'; } st.timer = setTimeout(next, ms); };
+  async function loadAuthor(){
+    const tok = ++st.token, a = st.order[st.ai];
+    const { data, error } = await db.rpc('author_stories', { a });
+    if (tok !== st.token || sv !== st) return;
+    if (error || !data.length) { if (st.ai + 1 < st.order.length) { st.ai++; return loadAuthor(); } return closeStories(); }
+    st.items = data; st.i = Math.max(0, data.findIndex(s => !s.seen)); const row = storyRows.find(r => r.author === a);
+    who.textContent = a === me ? 'Your story' : (row ? row.author_name : ''); st.mine = a === me;
+    bars.replaceChildren(...data.map(() => { const b = el('i'); b.append(el('b')); return b; }));
+    show_();
+  }
+  async function show_(){
+    const tok = ++st.token, s = st.items[st.i]; stop();
+    [...bars.children].forEach((b, n) => { b.firstChild.style.transition = 'none'; b.firstChild.style.width = n < st.i ? '100%' : '0'; });
+    ago_.textContent = ' · ' + ago(s.created_at); cap.textContent = s.caption || ''; cap.hidden = !s.caption; img.removeAttribute('src');
+    const { data, error } = await db.storage.from('story-media').createSignedUrl(s.path, 3600);
+    if (tok !== st.token || sv !== st) return;
+    if (error || !data) { say('Could not load that story.'); return next(); }
+    img.onload = () => { if (tok === st.token && sv === st) run(STORY_MS); }; img.onerror = () => { if (tok === st.token) next(); };
+    img.src = data.signedUrl;
+    if (!st.mine && !s.seen) { db.rpc('view_story', { s: s.id }).then(r => { if (r.error) console.error('view_story', r.error); else s.seen = true; }); }
+    foot.replaceChildren();
+    if (st.mine) {
+      const v = el('button', (s.views || 0) + ' view' + (s.views === 1 ? '' : 's')); v.type = 'button'; v.className = 'sbtn';
+      v.onclick = async () => { stop(); const r = await db.rpc('story_viewers', { s: s.id }); const names = (r.data || []).map(p => p.viewer_name); alert(names.length ? 'Seen by:\n' + names.join('\n') : 'No views yet.'); if (sv === st) run(Math.max(1500, st.left)); };
+      const d = el('button', 'Delete'); d.type = 'button'; d.className = 'sbtn';
+      d.onclick = async () => {
+        stop(); if (!confirm('Delete this story?')) return run(Math.max(1500, st.left));
+        const r = await db.from('stories').delete().eq('id', s.id); if (r.error) { say(r.error.message); return run(1500); }
+        db.storage.from('story-media').remove([s.path]);
+        st.items.splice(st.i, 1); if (!st.items.length) return closeStories(); if (st.i >= st.items.length) st.i = st.items.length - 1;
+        bars.replaceChildren(...st.items.map(() => { const b = el('i'); b.append(el('b')); return b; })); show_();
+      };
+      foot.append(v, d);
+    }
+  }
+  function next(){ if (sv !== st) return; if (st.i + 1 < st.items.length) { st.i++; show_(); } else if (st.ai + 1 < st.order.length) { st.ai++; loadAuthor(); } else closeStories(); }
+  function prev(){ if (st.i > 0) { st.i--; show_(); } else if (st.ai > 0) { st.ai--; loadAuthor(); } else show_(); }
+  nextZone.onclick = next; prevZone.onclick = prev; x.onclick = () => closeStories();
+  const hold = on => { if (on && !st.paused && st.timer) { st.paused = true; st.left = Math.max(300, st.left - (Date.now() - st.start)); clearTimeout(st.timer); st.timer = 0; const f = bars.children[st.i]?.firstChild; if (f) { f.style.width = getComputedStyle(f).width; f.style.transition = 'none'; } } else if (!on && st.paused) { st.paused = false; const f = bars.children[st.i]?.firstChild; if (f && !calm()) { f.style.transition = 'width ' + st.left + 'ms linear'; f.style.width = '100%'; } st.start = Date.now(); st.timer = setTimeout(next, st.left); } };
+  for (const z of [prevZone, nextZone]) { z.addEventListener('pointerdown', () => hold(true)); for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) z.addEventListener(ev, () => hold(false)); }
+  st.key = e => { if (e.key === 'Escape') closeStories(); else if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); };
+  document.addEventListener('keydown', st.key); swipeClose(root, () => closeStories()); x.focus();
+  st.stop = stop; loadAuthor();
+}
+function closeStories(silent){
+  const st = sv; if (!st) return; sv = null; st.token++; st.stop && st.stop(); document.removeEventListener('keydown', st.key); st.root.remove(); document.body.classList.remove('instory');
+  if (!silent) loadStories();
+}
+
 let homeBefore = null, homeBusy = false, homeDone = false, homeReady = false;
 const homeObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !homeBusy && !homeDone) loadHome(false); }, { rootMargin:'600px' }) : null;
 async function openHome(){
   tab('home'); lastTab = 'home'; show('home'); scrollTo(0, 0);
   myName().then(n => { $('cbSlot').replaceChildren(face(n, me)); dressFaces($('cbSlot')); });
   if (!groupRows.length) loadGroups();
+  loadStories();
   if (!homeReady || !$('homeFeed').children.length) loadHome(true);
 }
 async function refreshHome(){
