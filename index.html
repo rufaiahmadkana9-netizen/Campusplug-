@@ -727,7 +727,7 @@ function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
   sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
-  closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
+  homeSeen.clear(); closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
@@ -1824,6 +1824,7 @@ function closeStories(silent){
   if (!silent) loadStories();
 }
 let homeBefore = null, homeBusy = false, homeDone = false, homeReady = false;
+const homeSeen = new Set();   // like X: each post appears once, at its most recent event (original or repost)
 const homeObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !homeBusy && !homeDone) loadHome(false); }, { rootMargin:'600px' }) : null;
 async function openHome(){
   tab('home'); lastTab = 'home'; show('home'); scrollTo(0, 0);
@@ -1848,9 +1849,9 @@ async function loadHome(reset){
     if (reset) feed.replaceChildren(box); else feed.append(box); return;
   }
   const rows = Array.isArray(data) ? data : [];
-  if (reset) { feed.replaceChildren(); homeDone = false; }
+  if (reset) { feed.replaceChildren(); homeDone = false; homeSeen.clear(); }
   feed.querySelector('.sentinel')?.remove(); feed.querySelector('.more')?.remove();
-  for (const r of rows) feed.append(postCard({ id:r.community_id, name:r.community_name }, { ...r, id:r.post_id }, 'home'));
+  for (const r of rows) { if (homeSeen.has(r.post_id)) continue; homeSeen.add(r.post_id); feed.append(postCard({ id:r.community_id, name:r.community_name }, { ...r, id:r.post_id }, 'home')); }
   homeReady = true; homeDone = rows.length < 20;
   if (rows.length) homeBefore = rows[rows.length - 1].event_at;
   if (!feed.children.length) { const n = el('p', 'Nothing here yet. Share the first post with your campus.'); n.className = 'pad'; n.style.color = 'var(--soft)'; feed.append(n); }
