@@ -258,7 +258,12 @@ button.pill.on,select.pill.on{border-color:rgba(11,138,85,.55);background:rgba(1
 .storywrap{position:relative;flex:none}.storyplus{position:absolute;right:2px;top:40px;width:22px;height:22px;min-height:22px;margin:0;padding:0;border-radius:50%;border:2px solid var(--bg);background:#0B6B45;color:#fff;font:700 15px/18px system-ui;box-shadow:none;display:block}
 body.instory{overflow:hidden}
 #storyView{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#storyView>img{max-width:100%;max-height:100%;object-fit:contain;width:100%;height:100%}
+#storyView .sstage{position:relative;width:min(100%,calc(100vh * 9 / 16));width:min(100%,calc(100dvh * 9 / 16));aspect-ratio:9/16;max-height:100%;background:#111;overflow:hidden}
+#storyView .sstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .15s}
+#storyView .sstage.ready img{opacity:1}
+#storyView .sstage.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);background-size:200% 100%;animation:sshimmer 1.2s linear infinite}
+@keyframes sshimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){#storyView .sstage.skel::after{animation:none}#storyView .sstage img{transition:none}}
 #storyView .sbars{position:absolute;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:4px;z-index:3}
 #storyView .sbars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}#storyView .sbars b{display:block;height:100%;width:0;background:#fff}
 #storyView .shead{position:absolute;left:12px;right:12px;top:calc(20px + env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.7)}
@@ -454,6 +459,55 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 #groups h2,#chats h2,#settings h2,#notesPage h2{font-size:20px;font-weight:800}
 #notesPage h2{margin:0;padding:14px 16px 4px}
 #group .gcover{margin:0}
+/* ---- compact-on-scroll dock + liquid optical lens (last, so it wins) ---- */
+:root{--ly:5px}
+#tabs{--ly:5px;transition:padding .28s cubic-bezier(.25,1,.5,1)}
+#tabs button{transition:background .2s,transform .15s,min-height .28s cubic-bezier(.25,1,.5,1),padding .28s cubic-bezier(.25,1,.5,1)}
+#tabs .ic{transition:transform .28s cubic-bezier(.25,1,.5,1)}
+#tabs.compact{--ly:3px;padding:3px 5px}
+#tabs.compact button{min-height:46px;padding:2px 0}
+#tabs.compact .ic{transform:scale(.9)}
+/* the lens: thick glass, rainbow rim, specular glint, elastic slide */
+#lens{top:var(--ly);bottom:var(--ly);border:1px solid rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(20px) contrast(1.2) brightness(1.1) saturate(150%);backdrop-filter:blur(20px) contrast(1.2) brightness(1.1) saturate(150%);
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.22),0 4px 12px rgba(0,0,0,.14);
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1),width .45s cubic-bezier(.25,1,.5,1),top .28s cubic-bezier(.25,1,.5,1),bottom .28s cubic-bezier(.25,1,.5,1),opacity .2s}
+html[data-theme=light] #lens{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(11,107,69,.12))}
+html[data-theme=dark] #lens{border-color:rgba(255,255,255,.2);box-shadow:inset 0 2px 4px rgba(255,255,255,.3),inset 0 -2px 4px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.35)}
+#lens::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:.8;
+  background:conic-gradient(from 200deg,rgba(0,220,255,.6),rgba(255,60,200,.5),rgba(255,220,60,.55),rgba(80,255,170,.45),rgba(0,220,255,.6));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  filter:url(#liquid-distortion)}
+#lens::after{content:"";position:absolute;left:14%;right:14%;top:2px;height:38%;border-radius:50%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
+html[data-glass=performance] #lens{-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-glass=performance] #lens::before{filter:none}
+@media (max-width:360px){#lens::before{filter:none}}
+@media (prefers-reduced-motion:reduce){#tabs,#tabs button,#tabs .ic,#lens{transition:none!important}#lens::before{filter:none}}
+html[data-calm] #tabs,html[data-calm] #tabs button,html[data-calm] #tabs .ic,html[data-calm] #lens{transition:none!important}
+html[data-calm] #lens::before{filter:none}
+#lens.dragging{transition:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#lens{background:rgba(120,140,132,.25)}}
+/* ---- design tokens (X-style sizing) ---- */
+:root{--fs-base:15px;--fs-head:20px;--fs-small:13px;--lh:1.4}
+body{font-size:var(--fs-base);line-height:var(--lh)}
+h2,#settings h2,#groups h2,#chats h2{font-size:var(--fs-head)}
+small,.muted{font-size:var(--fs-small)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#recTime{font-variant-numeric:tabular-nums;font-size:15px}
+#pBody+label+.cnt,.cnt{font-size:12px;color:var(--soft)}
+/* admin: flat, edge-to-edge lists with hairlines */
+#admin{margin:0 -16px;padding:0 0 24px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#admin>h2,#admin>label,#admin>select,#admin>button{margin-left:16px;margin-right:16px;width:calc(100% - 32px)}
+#admin>h3{margin:22px 16px 2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+#admin article{margin:0;padding:14px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+#admin article h3{margin:0 0 2px;font-size:16px}#admin article p{margin:2px 0}
+#admin article button{margin-top:8px}
+#admin .empty{padding:20px 24px}
+#soon{padding:8px 0}#soon .empty{padding:60px 24px}
+/* glass: blur on the floating chat input, solid fallback where blur is unsupported */
+html[data-theme] #send{-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+html[data-glass=performance][data-theme] #send{-webkit-backdrop-filter:none;backdrop-filter:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.hasnav header,.gbar,#send{background:var(--field)!important}}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
@@ -550,7 +604,7 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 <div id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden><div class="scrim"></div>
 <form id="postForm" class="cpanel" novalidate><div class="grab" aria-hidden="true"></div><h3 id="pTitle">New post</h3>
 <label for="pWhere" class="vh">Post to</label><select id="pWhere"></select>
-<div class="fl"><textarea id="pBody" rows="4" maxlength="500" placeholder=" "></textarea><label for="pBody">What’s on your mind?</label><span class="cnt" id="pCnt">0/500</span></div>
+<div class="fl"><textarea id="pBody" rows="4" maxlength="500" placeholder=" "></textarea><label for="pBody">What’s on your mind?</label><span class="cnt" id="pCnt" hidden aria-live="polite"></span></div>
 <p id="pErr" class="err" role="alert"></p>
 <div class="sact"><button type="button" class="tx" id="pCancel">Cancel</button><button type="submit" class="gbtn" id="pPost">Post</button></div></form></div>
 <div id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden><div class="scrim"></div>
@@ -562,7 +616,7 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 <section id="group" hidden></section>
 <section id="settings" hidden></section>
 <div id="notes" hidden role="dialog" aria-label="Notifications"></div>
-<section id="soon" hidden><h2 id="soonTitle"></h2><p><strong>Coming soon.</strong></p><p id="soonText"></p></section>
+<section id="soon" hidden><h2 id="soonTitle"></h2><div id="soonBody"></div></section>
 <section id="chats" hidden><h2>Chats</h2>
 <div class="pad"><label for="chatSearch" class="vh">Search chats</label><div class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="chatSearch" type="search" placeholder="Search" autocomplete="off"></div></div>
 <div id="chatList"></div></section>
@@ -580,7 +634,7 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 <button id="go" class="round" aria-label="Send" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <button type="button" id="mic" class="round" aria-label="Record a voice message"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
 <button type="button" id="recCancel" class="round" aria-label="Cancel recording" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
-<div id="recLive" hidden><span class="dot"></span><b id="recTime">0:00</b><span>Recording</span></div>
+<div id="recLive" hidden role="status" aria-label="Recording"><span class="dot" aria-hidden="true"></span><b id="recTime">0:00</b><span class="sr">Recording voice message</span></div>
 <div id="recPreview" hidden></div>
 <button type="button" id="recStop" class="round" aria-label="Stop recording" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>
 <button type="button" id="recSend" class="round" aria-label="Send voice message" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -591,6 +645,7 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 <button id="deleteBtn" class="alt" hidden>Delete my account</button>
 <button id="logout" class="alt" hidden>Log out</button>
 </main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="liquid-distortion" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.02 0.03" numOctaves="1" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <nav id="tabs" aria-label="Main" hidden><span id="lens" aria-hidden="true"></span><button type="button" data-tab="home" aria-label="Home"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span></button><button type="button" data-tab="market" aria-label="Marketplace"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg></span></button><button type="button" data-tab="notes" aria-label="Notifications"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><b id="bellBadge" hidden></b></span></button><button type="button" data-tab="chats" aria-label="Chats"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7l-4 3zM18 9h1a2 2 0 0 1 2 2v9l-3.5-3H12a2 2 0 0 1-2-2"/></svg><b id="badge" hidden></b></span></button><button type="button" data-tab="you" aria-label="You"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></button></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
@@ -600,7 +655,7 @@ const $ = id => document.getElementById(id);
 const say = t => $('msg').textContent = t;
 for (const u of ["Nasarawa State University, Keffi", "ACE Open University", "AbdulKadir Kure University, Minna", "Abdulfattah Durojaiye University", "Abdulrasaq Abubakar Toyin University", "Abdulsalam Abubakar University of Agriculture and Climate Action, Mokwa", "Abia State University, Uturu", "Abubakar Tafawa Balewa University, Bauchi", "Achievers University", "Adamawa State University, Mubi", "Adeche Momoh University", "Adekunle Ajasin University, Akungba", "Adeleke University", "Adeyemi Federal University of Education, Ondo", "Adin Open University", "Admiralty University, Ibusa", "Adorable University of Nigeria", "Afe Babalola University", "African Aviation and Aerospace University", "African University of Economics", "African University of Science and Technology", "Agga University", "Ahmadu Bello University, Zaria", "Ahman Pategi University", "Air Force Institute of Technology, Kaduna", "Ajayi Crowther University", "Akwa Ibom State University", "Al-Ansar University", "Al-Bayan University", "Al-Hikmah University", "Al-Istiqama University", "Al-Muhibbah Open University", "Al-Qalam University", "Aletheia University", "Alex Ekwueme University, Ndufu-Alike", "Aliko Dangote University of Science and Technology, Wudil", "Alolade Oyinlola University", "Alvan Ikoku Federal University of Education, Owerri", "Amadeus University", "Amaj University", "Ambrose Alli University, Ekpoma", "American Imperial University of Nigeria", "American Open University", "American University of Nigeria", "Aminu Dabo University of Health Sciences", "Anan University", "Anchor University", "Arthur Jarvis University", "Atiba University", "Augustine University", "Ave Maria University", "Azione Verde University", "Azman University", "Baba Ahmed University", "Babcock University", "Bamidele Olumilua University of Science and Technology, Ikere", "Bauchi State University, Gadau", "Bayelsa Medical University", "Bayero University, Kano", "Baze University", "Bells University of Technology", "Benson Idahosa University", "Benue State University of Agriculture, Science and Technology, Ihugh", "Bingham University", "Bloomwoods Open University", "Bowen University, Iwo", "Bridget University", "British Canadian University", "Caleb University", "Canaanland University", "Canadian University of Nigeria", "Capital City University", "Caritas University", "Chrisland University", "Christopher University", "Chukwuemeka Odumegwu Ojukwu University, Uli", "City University Abuja", "Claretian University of Nigeria", "Clifford University", "Coal City University", "College of Petroleum and Energy Studies", "Confluence University of Science and Technology, Osara", "Cosmopolitan University", "Covenant University", "Crawford University", "Crescent University", "Crestfield University", "Cross River University of Education and Entrepreneurship", "David Maduemezia University", "David Umahi Federal University of Medical Sciences, Uburu", "Delta State University, Abraka", "Delta University of Science and Technology, Ozoro", "Dennis Osadebe University, Asaba", "Dolphin Maria University", "Dominican University", "Dominion University", "Ebonyi State University of ICT, Science and Technology", "Ebonyi State University, Abakaliki", "Edo State University, Iyamho", "Edusoko University", "Edwin Clark University", "Ekiti State University", "Ekiti-North University", "Eko University of Medical and Health Sciences", "El-Amin University", "Elizade University", "Elrazi Medical University", "Emanuel Alayande University of Education, Oyo", "Emmanuel Ekot University", "Enugu State University of Science and Technology", "Eranova University", "European University of Nigeria", "Euston University", "Evangel University", "Federal University Gashua", "Federal University of Agriculture and Developmental Studies, Iragbuji", "Federal University of Agriculture and Technology, Obio-Akpa", "Federal University of Agriculture and Technology, Okeho", "Federal University of Agriculture, Abeokuta", "Federal University of Agriculture, Bassam-Biri", "Federal University of Agriculture, Mubi", "Federal University of Agriculture, Zuru", "Federal University of Allied Health Sciences, Enugu", "Federal University of Applied Sciences, Kachia", "Federal University of Education, Kontagora", "Federal University of Education, Pankshin", "Federal University of Education, Zaria", "Federal University of Environment and Technology, Tai", "Federal University of Health Science and Technology, Tsafe", "Federal University of Health Sciences, Azare", "Federal University of Health Sciences, Ila Orangun", "Federal University of Health Sciences, Katsina", "Federal University of Health Sciences, Kwale", "Federal University of Health Sciences, Otukpo", "Federal University of Medicine and Medical Sciences, Abeokuta", "Federal University of Petroleum Resources, Effurun", "Federal University of Science and Technology, Epe", "Federal University of Science and Technology, Kabo", "Federal University of Technology and Environmental Studies, Iyin-Ekiti", "Federal University of Technology, Akure", "Federal University of Technology, Babura", "Federal University of Technology, Ikot Abasi", "Federal University of Technology, Minna", "Federal University of Technology, Owerri", "Federal University of Transportation, Daura", "Federal University, Birnin Kebbi", "Federal University, Dutse", "Federal University, Dutsin-Ma", "Federal University, Gusau", "Federal University, Kashere", "Federal University, Lafia", "Federal University, Lokoja", "Federal University, Otuoke", "Federal University, Oye-Ekiti", "Federal University, Wukari", "First Technical University, Ibadan", "Fortune University", "Fountain University", "Franco British International University", "Frontier Open University", "Gerar University of Medical Science", "Glorious Vision University", "Godday Erewa University", "Godfrey Okoye University", "Godswill Akpabio University", "Gombe State University", "Greenfield University", "Greenland University", "Gregory University", "Hallmark University", "Havilla University", "Heerey University", "Hensard University", "Hezekiah University", "High Flyers University", "Hillside University of Science and Technology", "Huda University", "Ibrahim Badamasi Babangida University, Lapai", "Iconic Open University", "Igbinedion University, Okada", "Ignatius Ajuru University of Education", "Imo State University, Owerri", "Isaac Balami University of Aeronautics and Management", "JEFAP University", "James Hope University", "Jewel University", "Jigawa State University of Medical and Allied Health Sciences", "Jimoh Babalola University", "Joseph Ayo Babalola University", "Joseph Sarwuan Tarka University, Makurdi", "Kaduna State University", "Karl-Kumm University", "Kashim Ibrahim University, Maiduguri", "Kebbi State University of Science and Technology, Aliero", "Kevin Eze University", "Khalifa Isiyaku Rabiu University", "Kings University", "Kingsley Ozumba Mbadiwe University, Ogboko", "Kogi State University, Kabba", "Kola Daisi University", "Kwara State University", "Kwara State University of Education", "Kwararafa University", "Ladoke Akintola University of Technology, Ogbomoso", "Lagos State University of Education", "Lagos State University of Science and Technology", "Lagos State University, Ojo", "Landmark University", "Lead City University", "Leadership University", "Legacy University", "Legend Metropolitan University", "Lens University", "Lighthouse University", "Lux Mundi University", "Madonna University, Okija", "Maduka University", "Maranatha University", "Margaret Lawrence University", "Maria Assumpta University", "Maryam Abacha American University of Nigeria", "McPherson University", "Mercy Medical University", "Mewar International University", "Michael Okpara University of Agriculture, Umudike", "Michael and Cecilia Ibru University", "Millennium Crest University", "Minaret University", "Miva Open University", "Modibbo Adama University of Technology, Yola", "Monarch University", "Moshood Abiola University of Science and Technology, Abeokuta", "Mountain Top University", "Mu'azu University", "Mudiame University", "Muhammad Kamalud University", "Nancy Ann Spring University", "National Open University of Nigeria", "National University of Science and Technology, Abuja", "New City University", "Newgate University", "Niger Delta University, Yenagoa", "Nigeria Police Academy, Wudil", "Nigerian Army University, Biu", "Nigerian British University", "Nigerian Defence Academy, Kaduna", "Nigerian Maritime University, Okerenkoko", "Nigerian University of Technology and Management", "Nile University of Nigeria", "Nnamdi Azikiwe University, Awka", "North Eastern University", "NorthWest University Sokoto", "Northwest University, Kano", "Novena University", "Obafemi Awolowo University, Ile-Ife", "Obokun University", "Obong University", "Oduduwa University", "Ojaja University", "Okunland University", "Olabisi Onabanjo University, Ago Iwoye", "Olusegun Agagu University of Science and Technology, Okitipupa", "Omega University", "Osun State University, Osogbo", "Owolabi University", "Oyo Empire University", "PAMO University of Medical Sciences", "Pan-Atlantic University", "Paul University", "PeaceLand University", "Pearl University", "Peter University", "Philomath University", "Phoenix University", "Plateau State University, Bokkos", "Precious Cornerstone University", "Prime University", "Prince Abubakar Audu University, Anyigba", "Rayhaan University", "Redeemer's University", "Regnum Medical University", "Renaissance University", "Rev. Fr. Moses Orshio Adasu University, Makurdi", "Rhema University", "Ritman University", "Rivers State University", "SKAUP Open University", "Saisa University of Medical Sciences and Technology", "Salem University", "Sam Maris University", "Sani Bello University", "Shanahan University", "Shehu Shagari University of Education, Sokoto", "Skyline University", "Sokoto State University", "Southern Atlantic University", "Southwestern University", "Spiritan University", "Sports University", "State University of Medical and Applied Sciences, Igbo-Eno", "Stella Maris University", "Sule Lamido University, Kafin Hausa", "Summit University", "Tai Solarin Federal University of Education, Ijagun", "Tansian University", "Taraba State University of Tropical Agriculture, Gembu", "Taraba State University, Jalingo", "Tazkiyah University", "The Duke Medical University", "The Rock University", "Thomas Adewumi University", "Tonie Iredia University of Communication", "Topfaith University", "Transatlantic University of Medicine and Health Sciences", "Trinity University", "Umaru Musa Yar'Adua University, Katsina", "Ummah University of Nigeria", "Unique Open University", "University of Abuja", "University of Aeronautics and Aerospace Engineering, Ezza", "University of Africa, Toru-Orua", "University of Agriculture and Environmental Sciences, Umuagwo", "University of Benin", "University of Calabar", "University of Cross River State, Calabar", "University of Delta, Agbor", "University of Fortune", "University of Ibadan", "University of Ilesa", "University of Ilorin", "University of Innovation, Science and Technology, Omuma", "University of Jos", "University of Lagos", "University of Maiduguri", "University of Maritime Studies, Oron", "University of Medical Sciences, Ondo City", "University of Mkar", "University of Nigeria, Nsukka", "University of Offa", "University of Port Harcourt", "University of Uyo", "University on the Niger", "Usmanu Danfodiyo University", "Venite University", "Veritas University", "Vision University", "Wellspring University", "Wesley University", "West Midlands Open University", "Western Delta University", "Westland University", "Wigwe University", "Yobe State University, Damaturu", "Yusuf Maitama Sule Federal University of Education, Kano", "Zamfara State University"]) $('uni').add(new Option(u));
 let approved = false;
-function tab(name){ for (const b of $('tabs').children) b.dataset.tab === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); moveLens(); }
+function tab(name){ if (window.dockExpand) dockExpand(); for (const b of $('tabs').children) b.dataset.tab === name ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); moveLens(); }
 const calm = () => document.documentElement.dataset.calm || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function moveLens(){
   const t = $('tabs'), lens = $('lens'), b = t.querySelector('[aria-current]');
@@ -628,8 +683,8 @@ function moveLens(){
     if (!d.moved) { if (Math.abs(dx) < 6) return; d.moved = true; try { tabs.setPointerCapture(e.pointerId); } catch {} lens.classList.add('dragging'); }
     d.x = Math.min(d.max, Math.max(d.min, d.left + dx));
     lens.style.transform = 'translateX(' + d.x + 'px)';
-    const v = Math.abs(e.clientX - d.lx); d.lx = e.clientX;
-    if (!calm()) lens.style.scale = (1 + Math.min(.12, v / 90)) + ' ' + (1 - Math.min(.06, v / 200));
+    const v = Math.abs(e.clientX - d.lx); d.lx = e.clientX; d.v = (d.v || 0) * .6 + v * .4;
+    if (!calm()) lens.style.scale = (1 + Math.min(.3, d.v / 40)) + ' ' + (1 - Math.min(.1, d.v / 120));
   });
   const end = (e, cancel) => {
     if (!d || e.pointerId !== d.id) return; const s = d; d = null; if (!s.moved) return;
@@ -640,6 +695,22 @@ function moveLens(){
   };
   tabs.addEventListener('pointerup', e => end(e, false)); tabs.addEventListener('pointercancel', e => end(e, true));
   tabs.addEventListener('click', e => { if (ghost) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+// Dock shrinks while scrolling down and returns on scroll up. One passive listener, work batched in rAF.
+(() => {
+  const tabs = $('tabs'); let lastY = window.scrollY, acc = 0, queued = false, compact = false;
+  const set = c => { if (c !== compact) { compact = c; tabs.classList.toggle('compact', c); } };
+  const frame = () => {
+    queued = false; const y = window.scrollY, dy = y - lastY; lastY = y;
+    if (y <= 24) { acc = 0; return set(false); }
+    if (dy === 0) return;
+    if ((dy > 0) !== (acc > 0)) acc = 0;
+    acc += dy;
+    if (acc > 16) set(true); else if (acc < -10) set(false);   // small movements are ignored
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+  tabs.addEventListener('transitionend', e => { if (e.target === tabs) moveLens(); });
+  window.dockExpand = () => { acc = 0; set(false); };
 })();
 addEventListener('resize', () => requestAnimationFrame(moveLens));
 addEventListener('orientationchange', () => setTimeout(moveLens, 250));
@@ -655,7 +726,7 @@ function show(id){ $('splash').hidden = true; for (const s of ['auth','signup','
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
   sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
-  closeStories(true); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
+  closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
@@ -712,16 +783,24 @@ $('verifyForm').onsubmit = async e => {
   } catch (err) { say(err.message); }
   btn.disabled = false;
 };
-async function shrink(file, force, max = 1200){
+async function shrink(file, force, max = 1200, webp = true){
   try {
     const bmp = await createImageBitmap(file), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
     const c = document.createElement('canvas'); c.width = bmp.width * k; c.height = bmp.height * k;
     const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close();
-    const out = await new Promise(r => c.toBlob(r, 'image/jpeg', .75));
+    // WebP is smaller at the same quality; browsers that cannot encode it (iPhone Safari) fall back to JPEG
+    let out = webp ? await new Promise(r => c.toBlob(r, 'image/webp', .8)) : null;
+    if (!out || out.type !== 'image/webp') out = await new Promise(r => c.toBlob(r, 'image/jpeg', .75));
     return out && (force || out.size < file.size) ? out : file;
   } catch { return file; }
 }
 const photos = () => db.storage.from('listing-photos');
+// Upload to the public photo bucket; if the bucket refuses WebP, retry once as JPEG.
+async function photoUpload(path, file, force, max){
+  let r = await photos().upload(path, await shrink(file, force, max));
+  if (r.error && /mime|type|not allowed|invalid/i.test(r.error.message || '')) r = await photos().upload(path, await shrink(file, force, max, false));
+  return r;
+}
 function el(tag, text){ const e = document.createElement(tag); if (text) e.textContent = text; return e; }
 const PAGE = 20;
 let cursor = null, loadRun = 0, me, isAdmin = false;
@@ -954,8 +1033,8 @@ function openEdit(){
     const save = q('eSave'), err = q('eErr'), uploaded = []; save.disabled = true; err.textContent = '';
     try {
       let avatar_path = d.about.avatar_path || null, cover_path = d.about.cover_path || null;
-      if (files.av) { save.textContent = 'Uploading photo…'; const pth = `${me}/avatar-${Date.now()}`; const up = await photos().upload(pth, await shrink(files.av, true, 512)); if (up.error) throw up.error; uploaded.push(pth); avatar_path = pth; }
-      if (files.cover) { save.textContent = 'Uploading cover…'; const pth = `${me}/cover-${Date.now()}`; const up = await photos().upload(pth, await shrink(files.cover, true, 1280)); if (up.error) throw up.error; uploaded.push(pth); cover_path = pth; }
+      if (files.av) { save.textContent = 'Uploading photo…'; const pth = `${me}/avatar-${Date.now()}`; const up = await photoUpload(pth, files.av, true, 512); if (up.error) throw up.error; uploaded.push(pth); avatar_path = pth; }
+      if (files.cover) { save.textContent = 'Uploading cover…'; const pth = `${me}/cover-${Date.now()}`; const up = await photoUpload(pth, files.cover, true, 1280); if (up.error) throw up.error; uploaded.push(pth); cover_path = pth; }
       save.textContent = 'Saving…';
       const row = { id: me, course: q('eCourse').value.trim(), bio: q('eBio').value.trim(), avatar_path };
       if (files.cover || d.about.cover_path) row.cover_path = cover_path;
@@ -988,7 +1067,7 @@ $('tabs').onclick = e => {
   if (name === 'home') return $('home').hidden ? openHome() : refreshHome();
   if (name === 'notes') return openNotes();
   if (name === 'you') return openProfile(me);
-  $('soonTitle').textContent = name[0].toUpperCase() + name.slice(1); $('soonText').textContent = soonText[name]; show('soon'); scrollTo(0, 0);
+  $('soonTitle').textContent = name[0].toUpperCase() + name.slice(1); $('soonBody').replaceChildren(emptyState(name === 'stories' ? 'note' : 'users', soonText[name] + ' It is not open yet.', 'Back to Home', goTab('home'))); show('soon'); scrollTo(0, 0);
 };
 $('savedBtn').onclick = async () => {
   const f = await db.from('favourites').select('listing_id');
@@ -1028,7 +1107,7 @@ $('sellForm').onsubmit = async e => {
     const { data:{ user } } = await db.auth.getUser();
     for (const [i, file] of files.entries()) {
       const path = `${user.id}/${Date.now()}-${i}`;
-      const up = await photos().upload(path, await shrink(file));
+      const up = await photoUpload(path, file);
       if (up.error) throw up.error;
       paths.push(path);
     }
@@ -1068,7 +1147,7 @@ async function loadPeople(){
       card.append(b);
     }
     return card;
-  }) : [el('p', 'Nobody here.')]));
+  }) : [emptyState('users', 'No students in this list.')]));
 }
 $('purgeIds').onclick = async () => {
   const b = $('purgeIds'); b.disabled = true;
@@ -1105,7 +1184,7 @@ async function loadReports(){
         loadReports();
       }, true));
     return c;
-  }) : [el('p', 'No reports.')]));
+  }) : [emptyState('bag', 'No reported listings.')]));
 }
 $('adminBtn').onclick = () => { say(''); show('admin'); $('adminBtn').hidden = true; loadPeople(); loadReports(); loadChatReports(); loadPostReports(); };
 $('which').onchange = loadPeople;
@@ -1418,7 +1497,7 @@ $('photoPick').onchange = async () => {
   const file = $('photoPick').files[0]; $('photoPick').value = '';
   if (!file) return;
   say('Sending photo...');
-  const out = await shrink(file, true);
+  const out = await shrink(file, true, 1200, false);   // chat photos stay JPEG (the chat bucket only accepts JPEG)
   if (out.type !== 'image/jpeg') return say('Please choose a JPG, PNG or phone camera photo.');
   if (out.size > 5e6) return say('That photo is too big.');
   await sendMedia(out, 'jpg', 'image/jpeg', 'image', null);
@@ -1529,7 +1608,7 @@ async function loadChatReports(){
         loadChatReports();
       }, true));
     return c;
-  }) : [el('p', 'No reports.')]));
+  }) : [emptyState('chat', 'No reported chats.')]));
 }
 
 async function loadGroups(){
@@ -1559,8 +1638,46 @@ $('groupsBack').onclick = () => { say(''); openProfile(me); };
 $('gMine').onclick = () => { gMode = 'mine'; drawGroups(); };
 $('gAll').onclick = () => { gMode = 'all'; drawGroups(); };
 // ---- Stories: photo + caption, 24 hours, same university only ----
-let storyRows = [], storyRun = 0, storyBusy = false;
-const STORY_MS = 5000;
+// Speed: story lists, signed photo links and decoded photos are cached per account.
+// Touching a bubble starts the fetch, the viewer opens at once with a skeleton, and the
+// next photo is loaded while you look at the current one.
+let storyRows = [], storyRun = 0, storyBusy = false, sweepTimer = 0, lastSweep = 0, lastStoryOpen = 0;
+const STORY_MS = 5000, SMETA_TTL = 60000, SURL_LIFE = 3600, SURL_REFRESH = 300000;
+const storyMeta = new Map(), storyUrls = new Map(), storyImgs = new Map();
+const skey = a => me + '|' + a;
+function clearStoryCaches(){ storyMeta.clear(); storyUrls.clear(); storyImgs.clear(); clearTimeout(sweepTimer); sweepTimer = 0; lastSweep = 0; }
+function getStoryMeta(a, force){
+  const k = skey(a), e = storyMeta.get(k);
+  if (e && !force && (e.p || Date.now() - e.at < SMETA_TTL)) return e.p || Promise.resolve(e.items);
+  const gen = sessionGen;
+  const p = db.rpc('author_stories', { a }).then(r => {
+    if (r.error) throw r.error;
+    if (gen === sessionGen) storyMeta.set(k, { at: Date.now(), items: r.data });
+    return r.data;
+  }).catch(err => { storyMeta.delete(k); throw err; });
+  storyMeta.set(k, { at: 0, items: null, p }); return p;
+}
+function getStoryUrl(path){
+  const e = storyUrls.get(path);
+  if (e && (e.p || e.exp - Date.now() > SURL_REFRESH)) return e.p || Promise.resolve(e.url);
+  const gen = sessionGen;
+  const p = db.storage.from('story-media').createSignedUrl(path, SURL_LIFE).then(r => {
+    if (r.error || !r.data) throw r.error || new Error('no link');
+    if (gen === sessionGen) storyUrls.set(path, { url: r.data.signedUrl, exp: Date.now() + SURL_LIFE * 1000 });
+    return r.data.signedUrl;
+  }).catch(err => { storyUrls.delete(path); throw err; });
+  storyUrls.set(path, { p }); return p;
+}
+function preloadStoryImage(path){
+  const e = storyImgs.get(path); if (e) return e.p;
+  const p = getStoryUrl(path).then(async url => { const im = new Image(); im.decoding = 'async'; im.src = url; await im.decode(); return im; }).catch(() => { storyImgs.delete(path); return null; });
+  storyImgs.set(path, { p }); if (storyImgs.size > 10) storyImgs.delete(storyImgs.keys().next().value);
+  return p;
+}
+function prefetchStory(a){
+  if (!a) return;
+  getStoryMeta(a).then(items => { const s = items.find(x => !x.seen) || items[0]; if (s) return preloadStoryImage(s.path); }).catch(() => {});
+}
 async function loadStories(){
   const run = ++storyRun, row = $('storyRow');
   const { data, error } = await db.rpc('story_feed');
@@ -1568,27 +1685,38 @@ async function loadStories(){
   if (error) { row.hidden = true; if (error.code !== 'PGRST202' && error.code !== '42883') console.error('stories', error); return; }
   storyRows = data || []; row.hidden = false;
   const mine = storyRows.find(r => r.author === me), others = storyRows.filter(r => r.author !== me);
-  const bubbles = [storyBubble(mine || { author: me, author_name: 'Your story', total: 0, unseen: 0 }, true), ...others.map(r => storyBubble(r, false))];
-  row.replaceChildren(...bubbles); dressFaces(row);
-  sweepOldStories();
+  row.replaceChildren(storyBubble(mine || { author: me, author_name: 'Your story', total: 0, unseen: 0 }, true), ...others.map(r => storyBubble(r, false))); dressFaces(row);
+  // quiet warm-up while the app is idle: the first photo of the first two people with new stories, so those open at once.
+  // (Skipped on Data Saver; photos are already compressed to at most 1080px.)
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 300)), saver = navigator.connection && navigator.connection.saveData;
+  idle(() => { if (run !== storyRun) return; const w = storyRows.filter(r => r.author === me ? r.total : r.unseen).slice(0, 2); w.forEach(r => saver ? getStoryMeta(r.author).catch(() => {}) : prefetchStory(r.author)); });
+  scheduleSweep();
 }
 function storyBubble(r, own){
   const b = el('button'); b.type = 'button'; b.className = 'story' + (r.unseen > 0 ? ' unseen' : '') + (own && !r.total ? ' nostory' : '');
   const ring = el('span'); ring.className = 'ring'; ring.append(face(own ? meName || 'Y' : r.author_name, r.author));
   if (own && !r.total) { const plus = el('i', '+'); plus.className = 'plus'; plus.setAttribute('aria-hidden', 'true'); ring.append(plus); }
-  const nm = el('small', own ? 'Your story' : r.author_name.split(' ')[0]);
-  b.append(ring, nm);
+  b.append(ring, el('small', own ? 'Your story' : r.author_name.split(' ')[0]));
   b.setAttribute('aria-label', own ? (r.total ? 'Your story, ' + r.total + ' item(s)' : 'Add to your story') : r.author_name + (r.unseen ? ', new story' : ', story'));
+  const warm = () => { if (!own || r.total) prefetchStory(r.author); };
+  b.addEventListener('pointerdown', warm, { passive: true }); b.addEventListener('mouseenter', warm, { passive: true }); b.addEventListener('touchstart', warm, { passive: true });
   b.onclick = () => (own && !r.total) ? addStory() : openStories(r.author);
   if (own && r.total) { const add = el('button'); add.type = 'button'; add.className = 'storyplus'; add.setAttribute('aria-label', 'Add to your story'); add.textContent = '+'; add.onclick = e => { e.stopPropagation(); addStory(); }; const w = el('span'); w.className = 'storywrap'; w.append(b, add); return w; }
   return b;
 }
-// Quietly remove my own expired photos so private files do not pile up.
-async function sweepOldStories(){
-  const { data } = await db.from('stories').select('id, path').eq('author', me).lt('expires_at', new Date().toISOString()).limit(20);
-  if (!data || !data.length) return;
-  const gone = await db.storage.from('story-media').remove(data.map(s => s.path));
-  if (!gone.error) await db.from('stories').delete().in('id', data.map(s => s.id));
+// Remove my own expired photos in the background (never while the feed is loading).
+function scheduleSweep(){
+  if (sweepTimer || Date.now() - lastSweep < 1800000) return;
+  const gen = sessionGen;
+  sweepTimer = setTimeout(async () => {
+    sweepTimer = 0; if (gen !== sessionGen || !me) return; lastSweep = Date.now();
+    try {
+      const { data } = await db.from('stories').select('id, path').eq('author', me).lt('expires_at', new Date().toISOString()).limit(20);
+      if (!data || !data.length || gen !== sessionGen) return;
+      const gone = await db.storage.from('story-media').remove(data.map(s => s.path));
+      if (!gone.error) await db.from('stories').delete().in('id', data.map(s => s.id));
+    } catch (err) { console.error('story cleanup', err); }
+  }, 8000);
 }
 function addStory(){
   if (storyBusy) return;
@@ -1596,7 +1724,7 @@ function addStory(){
   inp.onchange = async () => {
     const file = inp.files[0]; inp.remove(); if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return say('Please choose a JPG, PNG or WebP photo.');
-    const blob = await shrink(file, true, 1080), prev = URL.createObjectURL(blob);
+    const blob = await shrink(file, true, 1080), prev = URL.createObjectURL(blob), ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
     const sh = el('div'); sh.id = 'storyAdd'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'New story');
     const img = el('img'); img.src = prev; img.alt = 'Story preview';
     const cap = el('input'); cap.maxLength = 120; cap.placeholder = 'Add a caption (optional)'; cap.setAttribute('aria-label', 'Caption');
@@ -1605,13 +1733,13 @@ function addStory(){
     const esc = e => { if (e.key === 'Escape') close(); };
     const go = button('Share to story', async () => {
       if (storyBusy) return; storyBusy = true; go.disabled = true;
-      const path = me + '/' + Date.now() + '.jpg';
+      const path = me + '/' + Date.now() + '.' + ext;
       try {
-        const up = await db.storage.from('story-media').upload(path, blob, { contentType: 'image/jpeg' });
+        const up = await db.storage.from('story-media').upload(path, blob, { contentType: blob.type || 'image/jpeg' });
         if (up.error) throw up.error;
         const ins = await db.from('stories').insert({ path, caption: cap.value.trim() });
         if (ins.error) { await db.storage.from('story-media').remove([path]); throw ins.error; }
-        close(); say('Story shared. It disappears in 24 hours.'); loadStories();
+        storyMeta.delete(skey(me)); close(); say('Story shared. It disappears in 24 hours.'); loadStories();
       } catch (err) { console.error('story upload', err); say(/bucket|not found/i.test(err.message) ? 'Stories need one database update. Run stories.sql in Supabase.' : err.message); go.disabled = false; }
       storyBusy = false;
     });
@@ -1621,43 +1749,51 @@ function addStory(){
   document.body.append(inp); inp.click();
 }
 let sv = null;
-async function openStories(author){
-  closeStories(true);
+function openStories(author){
+  if (sv || Date.now() - lastStoryOpen < 400) return;   // no duplicate viewers from rapid taps
+  lastStoryOpen = Date.now();
   const order = storyRows.map(r => r.author), idx0 = Math.max(0, order.indexOf(author));
   const root = el('div'); root.id = 'storyView'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Stories');
   const bars = el('div'); bars.className = 'sbars';
   const head = el('div'); head.className = 'shead';
   const who = el('strong'), ago_ = el('small'); const x = el('button'); x.type = 'button'; x.className = 'sx'; x.setAttribute('aria-label', 'Close stories'); x.textContent = '×';
   const meta = el('div'); meta.append(who, ago_); head.append(meta, x);
-  const img = el('img'); img.alt = ''; const cap = el('p'); cap.className = 'scap';
+  // fixed 9:16 stage: the skeleton and the photo share one box, so nothing jumps when the photo arrives
+  const stage = el('div'); stage.className = 'sstage skel'; const img = el('img'); img.alt = ''; img.decoding = 'async'; stage.append(img);
+  const cap = el('p'); cap.className = 'scap'; cap.hidden = true;
   const prevZone = el('button'); prevZone.type = 'button'; prevZone.className = 'szone l'; prevZone.setAttribute('aria-label', 'Previous');
   const nextZone = el('button'); nextZone.type = 'button'; nextZone.className = 'szone r'; nextZone.setAttribute('aria-label', 'Next');
   const foot = el('div'); foot.className = 'sfoot';
-  root.append(bars, head, img, cap, prevZone, nextZone, foot); document.body.append(root); document.body.classList.add('instory');
-  const st = { root, ai: idx0, items: [], i: 0, timer: 0, token: 0, order, start: 0, left: STORY_MS, paused: false };
+  who.textContent = storyRows[idx0] ? (storyRows[idx0].author === me ? 'Your story' : storyRows[idx0].author_name) : '';
+  root.append(stage, bars, head, cap, prevZone, nextZone, foot); document.body.append(root); document.body.classList.add('instory');
+  const st = { root, ai: idx0, items: [], i: 0, timer: 0, token: 0, order, start: 0, left: STORY_MS, paused: false, mine: false };
   sv = st;
   const stop = () => { clearTimeout(st.timer); st.timer = 0; };
   const run = ms => { stop(); st.start = Date.now(); st.left = ms; const fill = bars.children[st.i]?.firstChild; if (fill && !calm()) { fill.style.transition = 'none'; fill.style.width = (100 - (ms / STORY_MS) * 100) + '%'; void fill.offsetWidth; fill.style.transition = 'width ' + ms + 'ms linear'; fill.style.width = '100%'; } st.timer = setTimeout(next, ms); };
+  const drawBars = () => bars.replaceChildren(...st.items.map(() => { const b = el('i'); b.append(el('b')); return b; }));
   async function loadAuthor(){
     const tok = ++st.token, a = st.order[st.ai];
-    const { data, error } = await db.rpc('author_stories', { a });
+    let items; try { items = await getStoryMeta(a); } catch (err) { items = null; }
     if (tok !== st.token || sv !== st) return;
-    if (error || !data.length) { if (st.ai + 1 < st.order.length) { st.ai++; return loadAuthor(); } return closeStories(); }
-    st.items = data; st.i = Math.max(0, data.findIndex(s => !s.seen)); const row = storyRows.find(r => r.author === a);
-    who.textContent = a === me ? 'Your story' : (row ? row.author_name : ''); st.mine = a === me;
-    bars.replaceChildren(...data.map(() => { const b = el('i'); b.append(el('b')); return b; }));
-    show_();
+    if (!items || !items.length) { if (st.ai + 1 < st.order.length) { st.ai++; return loadAuthor(); } return closeStories(); }
+    st.items = items.slice(); st.i = Math.max(0, st.items.findIndex(s => !s.seen)); st.mine = a === me;
+    const row = storyRows.find(r => r.author === a); who.textContent = st.mine ? 'Your story' : (row ? row.author_name : '');
+    drawBars(); show_();
   }
   async function show_(){
     const tok = ++st.token, s = st.items[st.i]; stop();
     [...bars.children].forEach((b, n) => { b.firstChild.style.transition = 'none'; b.firstChild.style.width = n < st.i ? '100%' : '0'; });
-    ago_.textContent = ' · ' + ago(s.created_at); cap.textContent = s.caption || ''; cap.hidden = !s.caption; img.removeAttribute('src');
-    const { data, error } = await db.storage.from('story-media').createSignedUrl(s.path, 3600);
+    ago_.textContent = ' · ' + ago(s.created_at); cap.textContent = s.caption || ''; cap.hidden = !s.caption;
+    stage.classList.remove('ready'); stage.classList.add('skel'); img.removeAttribute('src');
+    const im = await preloadStoryImage(s.path);
     if (tok !== st.token || sv !== st) return;
-    if (error || !data) { say('Could not load that story.'); return next(); }
-    img.onload = () => { if (tok === st.token && sv === st) run(STORY_MS); }; img.onerror = () => { if (tok === st.token) next(); };
-    img.src = data.signedUrl;
-    if (!st.mine && !s.seen) { db.rpc('view_story', { s: s.id }).then(r => { if (r.error) console.error('view_story', r.error); else s.seen = true; }); }
+    if (!im) { say('Could not load that story.'); return next(); }
+    img.src = im.src; try { await img.decode(); } catch {}
+    if (tok !== st.token || sv !== st) return;
+    stage.classList.add('ready'); stage.classList.remove('skel'); run(STORY_MS);
+    if (!st.mine && !s.seen) db.rpc('view_story', { s: s.id }).then(r => { if (r.error) console.error('view_story', r.error); else s.seen = true; });
+    // load the next photo while this one is on screen
+    const nx = st.items[st.i + 1]; if (nx) preloadStoryImage(nx.path); else prefetchStory(st.order[st.ai + 1]);
     foot.replaceChildren();
     if (st.mine) {
       const v = el('button', (s.views || 0) + ' view' + (s.views === 1 ? '' : 's')); v.type = 'button'; v.className = 'sbtn';
@@ -1666,9 +1802,9 @@ async function openStories(author){
       d.onclick = async () => {
         stop(); if (!confirm('Delete this story?')) return run(Math.max(1500, st.left));
         const r = await db.from('stories').delete().eq('id', s.id); if (r.error) { say(r.error.message); return run(1500); }
-        db.storage.from('story-media').remove([s.path]);
+        db.storage.from('story-media').remove([s.path]); storyMeta.delete(skey(me)); storyImgs.delete(s.path); storyUrls.delete(s.path);
         st.items.splice(st.i, 1); if (!st.items.length) return closeStories(); if (st.i >= st.items.length) st.i = st.items.length - 1;
-        bars.replaceChildren(...st.items.map(() => { const b = el('i'); b.append(el('b')); return b; })); show_();
+        drawBars(); show_();
       };
       foot.append(v, d);
     }
@@ -1686,7 +1822,6 @@ function closeStories(silent){
   const st = sv; if (!st) return; sv = null; st.token++; st.stop && st.stop(); document.removeEventListener('keydown', st.key); st.root.remove(); document.body.classList.remove('instory');
   if (!silent) loadStories();
 }
-
 let homeBefore = null, homeBusy = false, homeDone = false, homeReady = false;
 const homeObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !homeBusy && !homeDone) loadHome(false); }, { rootMargin:'600px' }) : null;
 async function openHome(){
@@ -1726,14 +1861,14 @@ async function loadHome(reset){
 }
 let pOpener = null;
 async function openPost(){
-  pOpener = document.activeElement; if (!groupRows.length) await loadGroups(); $('pErr').textContent = ''; $('pBody').value = ''; $('pCnt').textContent = '0/500';
+  pOpener = document.activeElement; if (!groupRows.length) await loadGroups(); $('pErr').textContent = ''; $('pBody').value = ''; $('pCnt').textContent = ''; $('pCnt').hidden = true;
   const sel = $('pWhere'); sel.replaceChildren(Object.assign(el('option', 'Whole campus'), { value:'campus' }), ...groupRows.filter(g => g.name.toLowerCase() !== 'campus feed').map(g => Object.assign(el('option', g.name), { value:String(g.id) })));
   $('pSheet').hidden = false; $('pBody').focus({ preventScroll:true });
 }
 function closePost(){ if ($('pPost').disabled) return; $('pSheet').hidden = true; if (pOpener && pOpener.isConnected) pOpener.focus({ preventScroll:true }); }
 $('composeBtn').onclick = openPost; $('pCancel').onclick = closePost; $('pSheet').querySelector('.scrim').onclick = closePost;
 sheetKeys($('pSheet'), closePost); swipeClose($('pSheet').querySelector('.grab'), closePost);
-$('pBody').oninput = () => { $('pCnt').textContent = $('pBody').value.length + '/500'; };
+$('pBody').oninput = () => { const n = $('pBody').value.length; $('pCnt').textContent = (500 - n) + ' left'; $('pCnt').hidden = n < 400; };
 $('postForm').onsubmit = async e => {
   e.preventDefault(); const btn = $('pPost'); if (btn.disabled) return;
   const body = $('pBody').value.trim(); if (!body) { $('pErr').textContent = 'Write something first.'; return; }
@@ -1798,7 +1933,7 @@ async function openGroup(id, focusPost, backFn){
         if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size > 15 * 1024 * 1024) return say('Choose a JPG, PNG or WebP photo under 15 MB.');
         pick.disabled = true; say('Uploading cover…');
         const path = `${me}/community-${Date.now()}`;
-        const up = await photos().upload(path, await shrink(f, true, 1280));
+        const up = await photoUpload(path, f, true, 1280);
         if (up.error) { pick.disabled = false; return say(up.error.message); }
         const r = await db.from('communities').update({ cover_path: path }).eq('id', id).select();
         if (r.error || !r.data.length) { photos().remove([path]); pick.disabled = false; return say(r.error ? r.error.message : 'Only the person who made this community can change its cover.'); }
@@ -1968,7 +2103,7 @@ async function loadPostReports(){
       button('Dismiss report', async () => { const d = await db.from('post_reports').delete().eq('id', r.id); if (d.error) return say(d.error.message); loadPostReports(); }, true)));
     return c;
   }));
-  $('postReports').replaceChildren(...(cards.length ? cards : [el('p', 'No reports.')]));
+  $('postReports').replaceChildren(...(cards.length ? cards : [emptyState('note', 'No reported posts.')]));
 }
 
 
