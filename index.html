@@ -461,12 +461,11 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
 #group .gcover{margin:0}
 /* ---- compact-on-scroll dock + liquid optical lens (last, so it wins) ---- */
 :root{--ly:5px}
-#tabs{--ly:5px;transition:padding .28s cubic-bezier(.25,1,.5,1)}
-#tabs button{transition:background .2s,transform .15s,min-height .28s cubic-bezier(.25,1,.5,1),padding .28s cubic-bezier(.25,1,.5,1)}
-#tabs .ic{transition:transform .28s cubic-bezier(.25,1,.5,1)}
-#tabs.compact{--ly:3px;padding:3px 5px}
-#tabs.compact button{min-height:46px;padding:2px 0}
-#tabs.compact .ic{transform:scale(.9)}
+#tabs{--ly:5px;transform-origin:bottom center;will-change:transform;transition:transform .3s cubic-bezier(.25,1,.5,1),padding .3s cubic-bezier(.25,1,.5,1)}
+/* compact: the whole bar (icons and lens included) scales down, anchored to the bottom.
+   Buttons stay 56px tall before scaling, so they are still 47px (above the 44px minimum) after. */
+#tabs.compact{--ly:3px;transform:scale(.85);padding:3px 5px}
+#tabs.compact button{min-height:56px;padding:2px 0}
 /* the lens: thick glass, rainbow rim, specular glint, elastic slide */
 #lens{top:var(--ly);bottom:var(--ly);border:1px solid rgba(255,255,255,.28);
   -webkit-backdrop-filter:blur(20px) contrast(1.2) brightness(1.1) saturate(150%);backdrop-filter:blur(20px) contrast(1.2) brightness(1.1) saturate(150%);
@@ -474,16 +473,17 @@ button.pgear{position:absolute;top:10px;right:12px;display:grid;place-items:cent
   transition:transform .6s cubic-bezier(.34,1.56,.64,1),width .45s cubic-bezier(.25,1,.5,1),top .28s cubic-bezier(.25,1,.5,1),bottom .28s cubic-bezier(.25,1,.5,1),opacity .2s}
 html[data-theme=light] #lens{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(11,107,69,.12))}
 html[data-theme=dark] #lens{border-color:rgba(255,255,255,.2);box-shadow:inset 0 2px 4px rgba(255,255,255,.3),inset 0 -2px 4px rgba(0,0,0,.45),0 4px 12px rgba(0,0,0,.35)}
-#lens::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:.8;
+#lens::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .3s ease;
   background:conic-gradient(from 200deg,rgba(0,220,255,.6),rgba(255,60,200,.5),rgba(255,220,60,.55),rgba(80,255,170,.45),rgba(0,220,255,.6));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
   filter:url(#liquid-distortion)}
+#lens.dragging::before{opacity:.9}
 #lens::after{content:"";position:absolute;left:14%;right:14%;top:2px;height:38%;border-radius:50%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0))}
 html[data-glass=performance] #lens{-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-glass=performance] #lens::before{filter:none}
 @media (max-width:360px){#lens::before{filter:none}}
-@media (prefers-reduced-motion:reduce){#tabs,#tabs button,#tabs .ic,#lens{transition:none!important}#lens::before{filter:none}}
-html[data-calm] #tabs,html[data-calm] #tabs button,html[data-calm] #tabs .ic,html[data-calm] #lens{transition:none!important}
+@media (prefers-reduced-motion:reduce){#tabs,#tabs button,#tabs .ic,#lens,#lens::before{transition:none!important}#lens::before{filter:none}}
+html[data-calm] #tabs,html[data-calm] #tabs button,html[data-calm] #tabs .ic,html[data-calm] #lens,html[data-calm] #lens::before{transition:none!important}
 html[data-calm] #lens::before{filter:none}
 #lens.dragging{transition:none!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#lens{background:rgba(120,140,132,.25)}}
@@ -675,12 +675,13 @@ function moveLens(){
     if (e.button > 0 || lens.style.opacity !== '1') return;
     const r = lens.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right) return;
     const bs = btns(), last = bs[bs.length - 1];
-    d = { id:e.pointerId, x0:e.clientX, left:parseFloat(lens.dataset.x) || 0, w:lens.offsetWidth, min:bs[0].offsetLeft, max:last.offsetLeft + last.offsetWidth - lens.offsetWidth, moved:false, lx:e.clientX, x:0 };
+    const k = tabs.getBoundingClientRect().width / tabs.offsetWidth || 1;
+    d = { k, id:e.pointerId, x0:e.clientX, left:parseFloat(lens.dataset.x) || 0, w:lens.offsetWidth, min:bs[0].offsetLeft, max:last.offsetLeft + last.offsetWidth - lens.offsetWidth, moved:false, lx:e.clientX, x:0 };
   });
   tabs.addEventListener('pointermove', e => {
     if (!d || e.pointerId !== d.id) return;
-    const dx = e.clientX - d.x0;
-    if (!d.moved) { if (Math.abs(dx) < 6) return; d.moved = true; try { tabs.setPointerCapture(e.pointerId); } catch {} lens.classList.add('dragging'); }
+    const dx = (e.clientX - d.x0) / d.k;
+    if (!d.moved) { if (Math.abs(dx) * d.k < 6) return; d.moved = true; try { tabs.setPointerCapture(e.pointerId); } catch {} lens.classList.add('dragging'); }
     d.x = Math.min(d.max, Math.max(d.min, d.left + dx));
     lens.style.transform = 'translateX(' + d.x + 'px)';
     const v = Math.abs(e.clientX - d.lx); d.lx = e.clientX; d.v = (d.v || 0) * .6 + v * .4;
