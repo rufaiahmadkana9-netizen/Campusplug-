@@ -625,6 +625,18 @@ html[data-theme=light] #demo #demoGlass{background:rgba(255,255,255,calc(.46 + v
 html[data-theme=dark] #demo #demoGlass{background:rgba(0,0,0,calc(.4 + var(--shift)));border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.04),0 8px 32px rgba(0,0,0,.15)}
 html[data-glass=performance][data-theme] #demo #demoGlass{-webkit-backdrop-filter:none;backdrop-filter:none}
 #ppanel article.post{margin:0;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* ---- profile polish: flush banner, X-style action area, fitted tabs ---- */
+.cback{position:absolute;top:10px;left:12px;z-index:2;display:grid;place-items:center;width:36px;min-height:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;box-shadow:none}
+.cback svg{width:20px;height:20px}
+.cback:active{background:rgba(0,0,0,.7)}
+.cback:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ptop{align-items:flex-start}
+.pact{align-self:flex-start;margin:40px 0 0;display:flex;align-items:center;justify-content:flex-end;gap:12px}
+button.pmore{width:36px;min-height:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--text-secondary);box-shadow:none}
+button.pmore:active{background:transparent;opacity:.6}
+button.pmore svg{width:22px;height:22px}
+button.ptab{flex:1 1 auto;min-width:0;padding:0 8px;font-size:14.5px}
+body.hasnav.inprof header{margin-bottom:0}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
@@ -851,7 +863,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
 function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
-  document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav; $('postFab').hidden = id !== 'home' || !nav; closeDrawer(true);
+  document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav; $('postFab').hidden = id !== 'home' || !nav; closeDrawer(true); document.body.classList.toggle('inprof', id === 'detail' && !!document.querySelector('#detail .prof'));
   if (id === 'market') { document.querySelector('header').classList.remove('tuck'); syncHeader(); }
   if (id === 'market') tab('market');
   if (id !== 'thread') current = null; requestAnimationFrame(moveLens); }
@@ -1338,6 +1350,10 @@ function drawProfile(person, d, nav, first){
   const self = person === me, y = scrollY, root = el('div'); root.className = 'prof';
   const cover = el('div'); cover.className = 'cover' + (d ? '' : ' sk');
   if (d && d.about.cover_path) cover.append(picture(d.about.cover_path, ''));
+  if (!self) {
+    const goBack = nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); };
+    const bb = el('button'); bb.type = 'button'; bb.className = 'cback'; bb.setAttribute('aria-label', nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings'); bb.innerHTML = svgi(ICON.back); bb.onclick = goBack; cover.append(bb);
+  }
   const top = el('div'); top.className = 'ptop';
   const av = el('div'); av.className = 'pav' + (d ? '' : ' sk');
   if (d) { if (d.about.avatar_path) av.append(picture(d.about.avatar_path, d.who.full_name)); else { const f = el('span', (d.who.full_name || '?').trim().slice(0, 1).toUpperCase() || '?'); f.className = 'face'; av.append(f); } }
@@ -1372,8 +1388,7 @@ function drawProfile(person, d, nav, first){
   let tabs = null;
   if (d) { profBack = () => { backTo = nav.ret; openProfile(person); }; tabs = profileTabs(person, d, self); root.append(tabs.bar, tabs.panel); }
   else { const grid = el('div'); grid.className = 'grid'; grid.append(skelItem(), skelItem()); root.append(grid); }
-  const back = self ? [] : [button(nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings', nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); }, true)];
-  $('detail').replaceChildren(...back, root); show('detail'); if (first) { say(''); scrollTo(0, 0); } else scrollTo(0, y);
+  $('detail').replaceChildren(root); show('detail'); if (first) { say(''); scrollTo(0, 0); } else scrollTo(0, y);
   if (tabs) tabs.init();
 }
 async function openProfile(person){
