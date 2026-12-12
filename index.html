@@ -519,13 +519,57 @@ small,.muted{font-size:var(--fs-small)}
 html[data-theme] #send{-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
 html[data-glass=performance][data-theme] #send{-webkit-backdrop-filter:none;backdrop-filter:none}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){body.hasnav header,.gbar,#send{background:var(--field)!important}}
+
+/* ===== profile (X style), follow buttons, search, toast ===== */
+#searchBtn{display:none;position:absolute;right:6px;top:calc(50% + env(safe-area-inset-top,0px) / 2);transform:translateY(-50%);place-items:center;width:44px;min-height:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);box-shadow:none}
+#searchBtn svg{width:23px;height:23px}
+body.hasnav #searchBtn{display:grid}
+body.hasnav #searchBtn:active{background:var(--bg-surface)}
+.phandle{margin:1px 0 0;color:var(--text-secondary);font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.pinfo .muted{margin:6px 0 0}.pinfo .muted.sm{margin-top:2px}
+.social-graph{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 4px;font-size:14px;color:var(--text-secondary)}
+.social-graph strong{color:var(--text-primary);font-weight:700;font-variant-numeric:tabular-nums}
+button.pfollow,button.sfollow{flex:none;display:inline-flex;width:auto;min-height:36px;margin:0;padding:0 18px;border:1px solid #0F1419;border-radius:999px;background:#0F1419;color:#fff;box-shadow:none;font-size:15px;font-weight:700;line-height:1;transition:background .2s,color .2s,border-color .2s}
+button.pfollow{min-height:38px;margin:0 0 6px;padding:0 20px}
+button.pfollow.on,button.sfollow.on{background:transparent;color:var(--text-primary);border-color:#cfd9de}
+html[data-theme=dark] button.pfollow:not(.on),html[data-theme=dark] button.sfollow:not(.on){background:#EFF3F4;border-color:#EFF3F4;color:#0F1419}
+html[data-theme=dark] button.pfollow.on,html[data-theme=dark] button.sfollow.on{border-color:rgba(255,255,255,.35)}
+button.pfollow:active,button.sfollow:active{opacity:.78}
+button.pfollow:focus-visible,button.sfollow:focus-visible,#searchBtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.prow{justify-content:flex-start;gap:14px;min-height:48px;font-size:15px;font-weight:500}
+button.prow .lead{flex:none;display:grid;place-items:center;width:22px;color:var(--text-secondary)}button.prow .lead svg{width:20px;height:20px}
+button.prow .lbl{flex:1;min-width:0}button.prow.danger .lead{color:inherit}button.prow .chev svg{width:18px;height:18px}
+body.searching{overflow:hidden}
+#sOverlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-primary)}
+#sOverlay[hidden]{display:none}
+#sOverlay .sbar{flex:none;display:flex;align-items:center;gap:4px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px 6px;border-bottom:1px solid var(--border-subtle)}
+#sOverlay .sback{flex:none;display:grid;place-items:center;width:44px;min-height:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text-primary);box-shadow:none}
+#sOverlay .sback svg{width:22px;height:22px}
+.sfield{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;margin:0;padding:0 6px 0 14px;border-radius:999px;background:var(--bg-surface);color:var(--text-secondary)}
+.sfield>svg{flex:none;width:18px;height:18px}
+.sfield input{flex:1;min-width:0;width:auto;min-height:0;height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text-primary);font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.sfield input::-webkit-search-cancel-button,.sfield input::-webkit-search-decoration{display:none;-webkit-appearance:none}
+.sfield:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.sclr{flex:none;display:grid;place-items:center;width:32px;min-height:32px;height:32px;margin:0;padding:0;border:0;border-radius:50%;background:var(--bg-surface);color:var(--text-secondary);box-shadow:none}.sclr svg{width:16px;height:16px}.sclr[hidden]{display:none}
+.sres{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:50vh}
+.srow{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border-subtle)}
+.sperson{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit;text-align:left}
+.sperson .face{width:44px;height:44px;font-size:17px}
+.sn{display:flex;flex-direction:column;min-width:0}
+.sn strong{display:flex;align-items:center;gap:4px;min-width:0;font-size:15px;font-weight:700}.sn .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn small{color:var(--text-secondary);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srow .sk-av{display:block;flex:none;width:44px;height:44px;border-radius:50%}.srow .sk-tx{flex:1}.srow .sk-tx .sk{display:block;height:12px;border-radius:6px;margin:6px 0;width:55%}.srow .sk-tx .sk+.sk{width:35%}
+#sRes .empty{padding-top:56px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:70;width:max-content;max-width:min(92vw,420px);padding:11px 16px;border-radius:14px;background:#1b1f23;color:#fff;font-size:14px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .2s,transform .2s}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+html[data-theme=dark] #toast{background:#2c3238;border:1px solid rgba(255,255,255,.12)}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
 <linearGradient id="lgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
 <linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs></svg><main>
-<header><h1 class="wordmark">CampusPlug</h1><button id="bell" type="button" aria-label="Notifications" hidden></button><button id="gear" type="button" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
+<header><h1 class="wordmark">CampusPlug</h1><button id="bell" type="button" aria-label="Notifications" hidden></button><button id="searchBtn" type="button" aria-label="Search students" aria-haspopup="dialog"></button><button id="gear" type="button" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
 <div id="splash" role="img" aria-label="CampusPlug"><svg class="premium-logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="plE" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#2FCB8E"/><stop offset=".3" stop-color="#079A62"/><stop offset=".62" stop-color="#046A38"/><stop offset="1" stop-color="#033A24"/></linearGradient><linearGradient id="plRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient><linearGradient id="plGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="plChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#E2E8F0"/><stop offset=".7" stop-color="#94A3B8"/><stop offset="1" stop-color="#64748B"/></linearGradient><linearGradient id="plPort" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748B"/><stop offset="1" stop-color="#B4BECC"/></linearGradient><linearGradient id="plSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="plBev" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/><feOffset in="b" dy="1.7" result="bd"/><feComposite in="SourceAlpha" in2="bd" operator="arithmetic" k2="1" k3="-1" result="top"/><feFlood flood-color="#fff" flood-opacity=".75"/><feComposite in2="top" operator="in" result="hi"/><feOffset in="b" dy="-1.7" result="bu"/><feComposite in="SourceAlpha" in2="bu" operator="arithmetic" k2="1" k3="-1" result="bot"/><feFlood flood-color="#02291A" flood-opacity=".8"/><feComposite in2="bot" operator="in" result="lo"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hi"/><feMergeNode in="lo"/></feMerge></filter><filter id="plInset" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#0B2A1D" flood-opacity=".32"/></filter><filter id="plFloat" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".14"/></filter><filter id="plGlow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180"><feGaussianBlur stdDeviation="8"/></filter><filter id="plSoft" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><feGaussianBlur stdDeviation=".45"/></filter><mask id="plMask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="#fff" stroke-width="13"/><rect x="38" y="40" width="42" height="20" rx="10" fill="#fff"/></mask></defs><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="#10B981" stroke-width="13" opacity=".3" filter="url(#plGlow)"/><g filter="url(#plFloat)"><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="url(#plRim)" stroke-width="14.4"/><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="url(#plE)" stroke-width="13" opacity=".97" filter="url(#plBev)"/><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="url(#plGloss)" stroke-width="13"/><path d="M19.5 33.5A37.2 37.2 0 0 1 47 12.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".75" filter="url(#plSoft)"/><g filter="url(#plInset)"><rect x="38" y="40" width="42" height="20" rx="10" fill="url(#plChrome)"/><rect x="38.4" y="40.4" width="41.2" height="19.2" rx="9.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/><rect x="44.5" y="44.8" width="29" height="10.4" rx="5.2" fill="url(#plPort)"/><path d="M49 54.6H69" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".7" stroke-linecap="round"/><path d="M46.5 41.7H71.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" filter="url(#plSoft)"/><path d="M46.5 58.5H71.5" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" opacity=".8" filter="url(#plSoft)"/></g></g><g mask="url(#plMask)"><g transform="rotate(45 50 50)"><rect class="sheen" x="38" y="-60" width="24" height="220" fill="url(#plSheen)"/></g></g></svg></div>
 <p id="msg" role="status"></p>
 <section id="auth" hidden>
@@ -749,7 +793,7 @@ function show(id){ for (const s of ['auth','signup','verify','done','market','de
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
   sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
-  homeSeen.clear(); closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
+  homeSeen.clear(); closeSearch(true); sCache.clear(); fstore.clear(); mineFollowing = null; closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
@@ -929,26 +973,169 @@ async function extras(item, box){
 const profileCache = new Map(); let profileRun = 0, editBusy = false, sessionGen = 0;
 const svgi = d => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
 const profileInflight = new Map(), PROFILE_TTL = 60000;
+/* ===== follows: one shared record per student, so every Follow button and count always agrees ===== */
+const fstore = new Map(); let mineFollowing = null, toastTimer = 0;
+const fnum = n => { n = Number(n) || 0; return n < 10000 ? n.toLocaleString('en') : (n < 100000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') : String(Math.round(n / 1000))) + 'K'; };
+function toast(msg){
+  let t = $('toast'); if (!t) { t = el('div'); t.id = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.append(t); }
+  t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 3400);
+}
+function fget(p){ let s = fstore.get(p); if (!s) { s = { on:false, srvOn:false, n:0, srvN:0, nKnown:false, following:0, known:false, busy:false, want:false, last:0 }; fstore.set(p, s); } return s; }
+const fBusy = except => [...fstore.values()].some(x => x.busy && x !== except);
+// Fresh numbers from the server. Ignored while a tap of ours is still in flight, so they cannot undo it.
+function fseed(p, so){
+  if (!so) return; const s = fget(p);
+  if (!s.busy) { s.on = s.srvOn = !!so.i_follow; s.n = s.srvN = Number(so.follower_count) || 0; s.nKnown = true; s.known = true; }
+  s.following = Number(so.following_count) || 0;
+  if (p === me && !fBusy()) mineFollowing = s.following;
+  fpaint(p);
+}
+function fseedRow(p, iFollow, force){ const s = fget(p); if (s.busy || (s.known && !force)) return; s.on = s.srvOn = !!iFollow; s.known = true; fpaint(p); }
+function fbtn(b){
+  const p = b.dataset.fp, s = fget(p), on = s.on;
+  if (!b.firstChild) { const sr = el('span', ' ' + (b.dataset.nm || 'student')); sr.className = 'sr'; b.append(el('span'), sr); }
+  const label = on ? 'Following' : 'Follow'; if (b.firstChild.textContent !== label) b.firstChild.textContent = label;
+  b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function fcounts(g){
+  const person = g.dataset.p, s = fget(person), isMe = person === me;
+  const following = isMe && mineFollowing !== null ? mineFollowing : s.following, followers = s.n;
+  const put = (k, v) => { const n = g.querySelector('[data-k=' + k + ']'); if (n && n.textContent !== v) n.textContent = v; };
+  put('following', fnum(following)); put('followers', fnum(followers));
+  const l = g.querySelector('[data-l=followers]'); if (l) l.textContent = followers === 1 ? 'Follower' : 'Followers';
+}
+function fpaint(p){
+  document.querySelectorAll('[data-fp="' + p + '"]').forEach(fbtn);
+  document.querySelectorAll('.social-graph').forEach(fcounts);
+}
+function followButton(p, name, cls){
+  const b = el('button'); b.type = 'button'; b.className = cls; b.dataset.fp = p; b.dataset.nm = name || 'student';
+  b.onclick = () => followToggle(p); fbtn(b); return b;
+}
+function followToggle(p){
+  const s = fget(p); if (!s.known || p === me) return;
+  const t = Date.now(); if (t - s.last < 300) return; s.last = t;            // double taps count once
+  s.on = !s.on; s.want = s.on; if (s.nKnown) s.n = Math.max(0, s.n + (s.on ? 1 : -1));
+  if (mineFollowing !== null) mineFollowing = Math.max(0, mineFollowing + (s.on ? 1 : -1));
+  fpaint(p);                                                                  // instant: button and both counts
+  if (!s.busy) fsend(p);
+}
+async function fsend(p){
+  const s = fget(p), gen = sessionGen; s.busy = true; let tries = 0;
+  try {
+    for (;;) {
+      if (++tries > 20) throw new Error('Too many changes. Try again.');
+      const { data, error } = await db.rpc('set_follow', { target: p, want: s.want });
+      if (gen !== sessionGen) return;
+      if (error) throw error;
+      const r = data && data[0]; if (!r) throw new Error('No answer from the server.');
+      s.srvOn = !!r.is_following; s.srvN = Number(r.follower_count) || 0; s.nKnown = true;
+      if (s.want === s.srvOn) { s.on = s.srvOn; s.n = s.srvN; if (!fBusy(s)) mineFollowing = Number(r.my_following_count) || 0; break; }
+      // the student tapped again while we waited: loop and send the newer choice
+    }
+  } catch (e) {
+    if (gen !== sessionGen) return;
+    const was = s.on; s.on = s.want = s.srvOn; if (s.nKnown) s.n = s.srvN;       // roll back to the last confirmed state
+    if (mineFollowing !== null && was !== s.on) mineFollowing = Math.max(0, mineFollowing + (s.on ? 1 : -1));
+    const m = (e && e.message) || '';
+    toast(/set_follow/.test(m) && /function|schema cache|find/i.test(m) ? 'Follow needs one database update. Run follows.sql in Supabase.'
+      : (!navigator.onLine || /fetch|network|load failed|offline/i.test(m)) ? 'No connection. That change was not saved.' : (m || 'Could not update. Try again.'));
+  } finally { if (gen === sessionGen) { s.busy = false; fpaint(p); } }
+}
+
+/* ===== student search ===== */
+const sCache = new Map(); let sSeq = 0, sTimer = 0, sOpener = null, sLast = '';
+function closeSearch(skipFocus){
+  const sh = $('sOverlay'); if (!sh || sh.hidden) return;
+  sh.hidden = true; document.body.classList.remove('searching'); sSeq++; clearTimeout(sTimer);
+  if (!skipFocus && sOpener && sOpener.isConnected) sOpener.focus({ preventScroll:true });
+}
+function openSearch(initial){
+  sOpener = document.activeElement; let sh = $('sOverlay');
+  if (!sh) {
+    sh = el('div'); sh.id = 'sOverlay'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'Search students');
+    sh.innerHTML = '<div class="sbar"><button type="button" class="sback" id="sClose" aria-label="Close search">' + svgi(ICON.back) + '</button>'
+      + '<label class="sfield">' + svgi(ICON.search) + '<input id="sInput" type="search" enterkeyhint="search" placeholder="Search students" maxlength="60" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search students by name or username">'
+      + '<button type="button" class="sclr" id="sClear" aria-label="Clear search" hidden>' + svgi(ICON.close) + '</button></label></div><div id="sRes" class="sres"></div>';
+    document.body.append(sh);
+    const inp = sh.querySelector('#sInput'), clr = sh.querySelector('#sClear');
+    sh.querySelector('#sClose').onclick = () => closeSearch();
+    clr.onclick = () => { inp.value = ''; clr.hidden = true; runSearch(''); inp.focus(); };
+    inp.oninput = () => { clr.hidden = !inp.value; clearTimeout(sTimer); const v = inp.value; sTimer = setTimeout(() => runSearch(v), 220); };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(sTimer); runSearch(inp.value); inp.blur(); } };
+    sheetKeys(sh, () => closeSearch());
+  }
+  const inp = sh.querySelector('#sInput'); sh.hidden = false; document.body.classList.add('searching');
+  inp.value = initial || ''; sh.querySelector('#sClear').hidden = !inp.value; inp.focus(); runSearch(inp.value);
+}
+function searchRow(r){
+  const row = el('div'); row.className = 'srow'; row.setAttribute('role', 'listitem');
+  const who = el('button'); who.type = 'button'; who.className = 'sperson';
+  let av; if (r.avatar_path) { av = picture(r.avatar_path, ''); av.className = 'face'; } else av = face(r.full_name, r.id);
+  const names = el('span'); names.className = 'sn'; const nm = el('strong'); nm.append(Object.assign(el('span', r.full_name), { className:'nm' }));
+  if (r.verified) { const v = el('span'); v.className = 'vtick sm'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = TICK; nm.append(v); }
+  names.append(nm); if (r.handle) names.append(el('small', '@' + r.handle));
+  who.append(av, names);
+  who.onclick = () => { closeSearch(true); backTo = { label: 'Back to search', go: () => openSearch(sLast) }; openProfile(r.id); };
+  row.append(who, followButton(r.id, r.full_name, 'sfollow')); return row;
+}
+function drawSearch(q, rows, fresh){
+  const box = $('sRes'); if (!box) return;
+  if (!rows.length) { const e = emptyState('search', 'No students found for “' + q + '”.'); e.append(Object.assign(el('small', 'Only students at your university appear here.'), { className:'muted' })); box.replaceChildren(e); return; }
+  const list = el('div'); list.setAttribute('role', 'list');
+  for (const r of rows) { fseedRow(r.id, r.i_follow, fresh); list.append(searchRow(r)); }
+  box.replaceChildren(list);
+}
+function runSearch(raw){
+  const q = raw.trim().replace(/^@+/, '').slice(0, 60), box = $('sRes'), my = ++sSeq; sLast = raw.trim(); if (!box) return;
+  if (!q) { box.replaceChildren(emptyState('search', 'Find students at your university by name or @username.')); return; }
+  const key = q.toLowerCase(), hit = sCache.get(key);
+  if (hit && Date.now() - hit.t < 30000) return drawSearch(q, hit.rows, false);
+  if (!box.querySelector('.srow')) { const sk = el('div'); sk.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 5; i++) { const r = el('div'); r.className = 'srow'; r.innerHTML = '<i class="sk sk-av"></i><div class="sk-tx"><i class="sk"></i><i class="sk"></i></div>'; sk.append(r); } box.replaceChildren(sk); }
+  const fail = e => {
+    if (my !== sSeq) return; const m = (e && e.message) || '';
+    const off = /search_students/.test(m) && /function|schema cache|find/i.test(m);
+    const d = el('div'); d.className = 'pad'; d.append(Object.assign(el('p', off ? 'Search needs one database update. Run follows.sql in Supabase.' : 'We could not search. Check your connection and try again.'), { className:'muted' }), button('Try again', () => runSearch($('sInput').value)));
+    box.replaceChildren(d);
+  };
+  db.rpc('search_students', { q: key }).then(({ data, error }) => {
+    if (my !== sSeq) return;                                                // a newer search replaced this one
+    if (error) return fail(error);
+    const rows = Array.isArray(data) ? data : []; sCache.set(key, { t: Date.now(), rows });
+    if (sCache.size > 30) sCache.delete(sCache.keys().next().value);
+    drawSearch(q, rows, true);
+  }, fail);
+}
+
 function fetchProfile(person){
   if (profileInflight.has(person)) return profileInflight.get(person);
-  const gen = sessionGen, job = loadProfile(person).then(d => { if (gen === sessionGen && d.who) profileCache.set(person, d); return d; }).finally(() => profileInflight.delete(person));
+  const gen = sessionGen, job = loadProfile(person).then(d => { if (gen === sessionGen && d.who) { profileCache.set(person, d); if (d.social) fseed(person, d.social); } return d; }).finally(() => profileInflight.delete(person));
   profileInflight.set(person, job); return job;
 }
 async function loadProfile(person){
-  const [c, a, l] = await Promise.all([
+  const [c, a, l, so] = await Promise.all([
     db.rpc('student_card', { person }),
     db.from('about').select('id, course, bio, avatar_path, cover_path').eq('id', person).maybeSingle(),
-    db.from('listings').select('*').eq('seller', person).order('created_at', { ascending:false }).range(0, 19)]);
+    db.from('listings').select('*').eq('seller', person).order('created_at', { ascending:false }).range(0, 19),
+    db.rpc('profile_social', { person })]);
   if (c.error) throw c.error;
-  return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [], at: Date.now() };
+  const social = !so.error && so.data && so.data[0] ? so.data[0] : null;       // handle, counts and whether I follow
+  const socialOff = !!so.error && /profile_social/.test(so.error.message || '') && /function|schema cache|find/i.test(so.error.message || '');
+  return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [], social, socialOff, at: Date.now() };
 }
 function warmProfile(){ if (me && !profileCache.has(me)) fetchProfile(me).catch(() => {}); }
 function profileActions(){
   const box = el('div'); box.className = 'pacts';
-  const row = (t, fn, danger) => { const b = el('button', t); b.type = 'button'; b.className = 'prow' + (danger ? ' danger' : ''); b.onclick = fn; b.append(Object.assign(document.createElement('span'), { className:'chev', innerHTML:svgi('<path d="m9 18 6-6-6-6"/>') })); return b; };
-  box.append(row('My communities', () => openGroups('mine')), row('Create a community', () => { openGroups('mine'); openCreate(); }), row('Saved items', () => $('savedBtn').click()));
-  if (isAdmin) box.append(row('Admin: review students and reports', () => $('adminBtn').click()));
-  box.append(row('Privacy notice', () => $('privacyBtn').click()), row('Log out', () => $('logout').click()), row('Delete my account', () => $('deleteBtn').click(), true));
+  const row = (ic, t, fn, danger) => {
+    const b = el('button'); b.type = 'button'; b.className = 'prow' + (danger ? ' danger' : ''); b.onclick = fn;
+    const lead = el('span'); lead.className = 'lead'; lead.innerHTML = svgi(ICON[ic]);
+    const lbl = el('span', t); lbl.className = 'lbl';
+    const ch = el('span'); ch.className = 'chev'; ch.innerHTML = svgi('<path d="m9 18 6-6-6-6"/>');
+    b.append(lead, lbl, ch); return b;
+  };
+  box.append(row('users', 'My communities', () => openGroups('mine')), row('plusc', 'Create a community', () => { openGroups('mine'); openCreate(); }), row('bookmark', 'Saved items', () => $('savedBtn').click()));
+  if (isAdmin) box.append(row('shield', 'Admin: review students and reports', () => $('adminBtn').click()));
+  box.append(row('lock', 'Privacy notice', () => $('privacyBtn').click()), row('logout', 'Log out', () => $('logout').click()), row('trash', 'Delete my account', () => $('deleteBtn').click(), true));
   return box;
 }
 function drawProfile(person, d, nav, first){
@@ -959,18 +1146,23 @@ function drawProfile(person, d, nav, first){
   const av = el('div'); av.className = 'pav' + (d ? '' : ' sk');
   if (d) { if (d.about.avatar_path) av.append(picture(d.about.avatar_path, d.who.full_name)); else { const f = el('span', (d.who.full_name || '?').trim().slice(0, 1).toUpperCase() || '?'); f.className = 'face'; av.append(f); } }
   top.append(av);
+  const so = d && d.social;
+  if (d && !self && so) top.append(followButton(person, d.who.full_name, 'pfollow'));
   if (self && d) { const e = button('Edit profile', () => openEdit()); e.className = 'outline'; top.append(e); const g = el('button'); g.type = 'button'; g.className = 'pgear'; g.setAttribute('aria-label', 'Settings'); g.innerHTML = $('gear').innerHTML; g.onclick = () => $('gear').click(); cover.append(g); }
   const info = el('div'); info.className = 'pinfo';
   if (!d) info.innerHTML = '<i class="sk"></i><i class="sk"></i><i class="sk"></i>';
   else {
     const h = el('h2'); h.className = 'pname'; h.append(el('span', d.who.full_name));
-    if (d.who.verified) { const v = el('span'); v.className = 'vtick'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" style="fill:#1D9BF0;stroke:#1D9BF0;stroke-width:1.5;stroke-linejoin:round"/><path d="m9 12 2 2 4-4" style="fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"/></svg>'; h.append(v); }
-    const uni = el('p', d.who.university); uni.className = 'muted';
-    const vs = el('p', d.who.verified ? 'Verified student' : 'Not verified'); vs.className = 'muted sm';
-    info.append(h, uni, vs);
+    if (d.who.verified) { const v = el('span'); v.className = 'vtick'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = TICK; h.append(v); }
+    info.append(h);
+    if (so && so.handle) { const hd = el('p', '@' + so.handle); hd.className = 'phandle'; info.append(hd); }
+    const uni = el('p', d.who.university); uni.className = 'muted'; info.append(uni);
+    if (!d.who.verified) { const vs = el('p', 'Not verified'); vs.className = 'muted sm'; info.append(vs); }
     if (d.about.course) { const c = el('p', 'Course: ' + d.about.course); c.className = 'muted'; info.append(c); }
     if (d.about.bio) { const b = el('p', d.about.bio); b.className = 'bio'; info.append(b); }
     else if (self) { const b = el('p', 'No bio yet. Tap Edit profile to add one.'); b.className = 'muted'; info.append(b); }
+    if (so) { const g = el('div'); g.className = 'social-graph'; g.dataset.p = person; g.innerHTML = '<span><strong data-k="following">0</strong> Following</span><span><strong data-k="followers">0</strong> <span data-l="followers">Followers</span></span>'; fcounts(g); info.append(g); }
+    else if (self && d.socialOff) { const n = el('p', 'Usernames, followers and search need one database update. Run follows.sql in Supabase.'); n.className = 'muted sm'; info.append(n); }
   }
   root.append(cover, top, info);
   if (d && self) root.append(profileActions());
@@ -1026,11 +1218,12 @@ function openEdit(){
     + '<button type="button" class="ecover" id="eCoverBtn" aria-label="Change cover photo"><span class="eimg"></span><span class="ecam">' + cam + '</span></button>'
     + '<button type="button" class="eav" id="eAvBtn" aria-label="Change profile photo"><span class="eimg"></span><span class="ecam">' + cam + '</span></button>'
     + '<input id="eCoverFile" class="vh" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1"><input id="eAvFile" class="vh" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1">'
+    + (d.social ? '<div class="fl"><input id="eUser" maxlength="21" placeholder=" " autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><label for="eUser">Username (letters, numbers, _)</label></div>' : '')
     + '<div class="fl"><input id="eCourse" maxlength="60" placeholder=" " autocomplete="off"><label for="eCourse">Course</label></div>'
     + '<div class="fl"><textarea id="eBio" rows="3" maxlength="200" placeholder=" "></textarea><label for="eBio">Bio</label><span class="cnt" id="eCnt"></span></div>'
     + '<p id="eErr" class="err" role="alert"></p></form>';
   const q = i => sh.querySelector('#' + i), form = sh.querySelector('form'), previews = [];
-  q('eCourse').value = d.about.course || ''; q('eBio').value = d.about.bio || '';
+  q('eCourse').value = d.about.course || ''; q('eBio').value = d.about.bio || ''; if (q('eUser')) q('eUser').value = (d.social && d.social.handle) || '';
   const count = () => { q('eCnt').textContent = q('eBio').value.length + '/200'; }; count(); q('eBio').oninput = count;
   const put = (btn, path) => { const box = btn.querySelector('.eimg'); box.replaceChildren(); if (path) box.append(picture(path, '')); };
   put(q('eCoverBtn'), d.about.cover_path); put(q('eAvBtn'), d.about.avatar_path);
@@ -1057,6 +1250,14 @@ function openEdit(){
     const save = q('eSave'), err = q('eErr'), uploaded = []; save.disabled = true; err.textContent = '';
     try {
       let avatar_path = d.about.avatar_path || null, cover_path = d.about.cover_path || null;
+      if (q('eUser')) {                                              // the username is checked first, so nothing else is saved if it is not allowed
+        const want = q('eUser').value.trim().replace(/^@/, '').toLowerCase();
+        if (want !== ((d.social && d.social.handle) || '')) {
+          if (!/^[a-z0-9_]{3,20}$/.test(want)) throw new Error('Usernames use 3 to 20 letters, numbers or underscores.');
+          save.textContent = 'Checking username…'; const r = await db.rpc('set_username', { new_name: want }); if (r.error) throw r.error;
+          d.social.handle = r.data;
+        }
+      }
       if (files.av) { save.textContent = 'Uploading photo…'; const pth = `${me}/avatar-${Date.now()}`; const up = await photoUpload(pth, files.av, true, 512); if (up.error) throw up.error; uploaded.push(pth); avatar_path = pth; }
       if (files.cover) { save.textContent = 'Uploading cover…'; const pth = `${me}/cover-${Date.now()}`; const up = await photoUpload(pth, files.cover, true, 1280); if (up.error) throw up.error; uploaded.push(pth); cover_path = pth; }
       save.textContent = 'Saving…';
@@ -1066,7 +1267,7 @@ function openEdit(){
       if (error) throw error;
       const old = []; if (files.av && d.about.avatar_path) old.push(d.about.avatar_path); if (files.cover && d.about.cover_path) old.push(d.about.cover_path);
       if (old.length) photos().remove(old);
-      const next = { ...d, about: { ...d.about, ...row }, at: 0 }; profileCache.set(me, next); avatarCache.set(me, avatar_path);
+      const next = { ...d, about: { ...d.about, ...row }, social: d.social ? { ...d.social } : d.social, at: 0 }; profileCache.set(me, next); avatarCache.set(me, avatar_path);
       editBusy = false; close(); loadAvatar(); drawProfile(me, next, {}, false); say('Profile saved.');
     } catch (ex) {
       if (uploaded.length) photos().remove(uploaded);
@@ -2141,6 +2342,11 @@ const ICON = {
   send:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   bag:'<path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/>', bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>', note:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', close:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>', plusc:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>',
+  shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+  lock:'<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>', logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
   repeat:'<path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/>' };
 // Consistent empty state: icon, short text, optional action.
 function emptyState(name, text, label, go){
@@ -2235,6 +2441,7 @@ async function openSettings(){
   show('settings'); scrollTo(0, 0);
 }
 $('gear').onclick = () => { say(''); openSettings(); };
+$('searchBtn').innerHTML = svgi(ICON.search); $('searchBtn').onclick = () => openSearch('');
 { let lastY = 0;
   addEventListener('scroll', () => { const y = scrollY, h = document.querySelector('header');
     if (y > 90 && y > lastY + 6 && $('market').hidden) h.classList.add('tuck'); else if (y < lastY - 6 || y < 90) h.classList.remove('tuck'); lastY = y; }, { passive:true });
