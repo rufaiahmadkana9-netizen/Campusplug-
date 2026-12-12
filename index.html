@@ -563,13 +563,75 @@ body.searching{overflow:hidden}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:70;width:max-content;max-width:min(92vw,420px);padding:11px 16px;border-radius:14px;background:#1b1f23;color:#fff;font-size:14px;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .2s,transform .2s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 html[data-theme=dark] #toast{background:#2c3238;border:1px solid rgba(255,255,255,.12)}
+/* ===== X-style overhaul: menu, drawer, post button, profile tabs, action sheet ===== */
+#menuBtn{display:none;position:absolute;left:6px;top:calc(50% + env(safe-area-inset-top,0px) / 2);transform:translateY(-50%);place-items:center;width:44px;min-height:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);box-shadow:none}
+#menuBtn svg{width:24px;height:24px}
+body.hasnav #menuBtn{display:grid}
+#menuBtn:active{background:var(--bg-surface)}
+#menuBtn:focus-visible,.postfab:focus-visible,.dlink:focus-visible,button.ptab:focus-visible,button.pmore:focus-visible,.aitem:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:9999}
+.drawer-overlay.open{opacity:1;pointer-events:auto}
+.side-drawer{position:fixed;top:0;left:0;width:280px;max-width:86vw;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow-y:auto;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:var(--bg-base);color:var(--text-primary);border-right:1px solid var(--border-subtle);transform:translateX(-100%);visibility:hidden;transition:transform .3s cubic-bezier(.25,1,.5,1),visibility 0s linear .3s;will-change:transform;z-index:10000;overscroll-behavior:contain}
+.side-drawer.open{transform:translateX(0);visibility:visible;transition:transform .3s cubic-bezier(.25,1,.5,1),visibility 0s}
+body.drawer-open{overflow:hidden}
+.drawer-header{padding:24px 20px 16px;border-bottom:1px solid var(--border-subtle)}
+.drawer-header .face{width:56px;height:56px;font-size:24px;margin-bottom:10px}
+.drawer-header img.face{object-fit:cover}
+.drawer-header .dname{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary);overflow-wrap:anywhere}
+.drawer-header .dhandle{margin:2px 0 0;font-size:14px;color:var(--text-secondary);overflow-wrap:anywhere}
+.drawer-links{display:flex;flex-direction:column;padding:8px 0}
+button.dlink{display:flex;align-items:center;justify-content:flex-start;gap:16px;width:100%;min-height:52px;margin:0;padding:0 20px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text-primary);font-size:16px;font-weight:500;text-align:left}
+button.dlink:active{background:var(--bg-surface)}
+button.dlink svg{flex:none;width:22px;height:22px}
+button.dlink.text-red{color:#ff4d4f}
+html[data-calm] .side-drawer,html[data-calm] .drawer-overlay{transition:none}
+@media (prefers-reduced-motion:reduce){.side-drawer,.drawer-overlay{transition:none}}
+.postfab{position:fixed;right:20px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:8;display:grid;place-items:center;width:56px;min-height:56px;height:56px;margin:0;padding:0;border:0;border-radius:50%;background:#1E6F44;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:transform .2s ease;will-change:transform}
+.postfab[hidden]{display:none}
+.postfab:active{transform:scale(1.05)}
+.postfab svg{width:26px;height:26px}
+.pact{display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.pact button.pfollow,.pact button.outline{margin:0}
+button.pmore{display:grid;place-items:center;width:38px;min-height:38px;height:38px;margin:0;padding:0;border:1px solid var(--border-subtle);border-radius:50%;background:transparent;color:var(--text-primary);box-shadow:none}
+button.pmore:active{background:var(--bg-surface)}
+button.pmore svg{width:20px;height:20px}
+.ptabs{position:relative;display:flex;margin-top:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--border-subtle)}
+.ptabs::-webkit-scrollbar{display:none}
+button.ptab{flex:1 0 auto;width:auto;min-height:52px;margin:0;padding:0 16px;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--text-secondary);font-size:15px;font-weight:600;white-space:nowrap}
+button.ptab:active,button.ptab[aria-selected=true]{background:transparent}
+button.ptab[aria-selected=true]{color:var(--text-primary);font-weight:800}
+.ptab-ind{position:absolute;left:0;bottom:0;width:40px;height:4px;border-radius:999px;background:#4ade80;transition:transform .3s cubic-bezier(.25,1,.5,1);will-change:transform;pointer-events:none}
+#ppanel{outline:0;min-height:160px}
+#ppanel .empty{padding:48px 24px}
+#ppanel .post .muted.sm{margin:0 0 2px;font-size:13px}
+button.quote{display:block;width:100%;min-height:0;margin:8px 0 0;padding:10px 12px;border:1px solid var(--border-subtle);border-radius:14px;background:transparent;color:var(--text-secondary);box-shadow:none;font-size:14px;font-weight:400;line-height:1.35;text-align:left;overflow-wrap:anywhere}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.pgrid button{display:block;width:100%;min-height:0;aspect-ratio:1;margin:0;padding:0;border:0;border-radius:0;background:var(--bg-surface);box-shadow:none;overflow:hidden}
+.pgrid img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.asheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.asheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.asheet .panel{position:relative;width:min(460px,100%);margin:12px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border:1px solid var(--border-subtle);border-radius:24px;background:var(--bg-elevated);color:var(--text-primary);box-shadow:0 20px 50px rgba(0,0,0,.3);animation:rise .22s cubic-bezier(.2,.8,.2,1)}
+.asheet .grab{margin:2px auto 8px}
+button.aitem{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:52px;margin:0;padding:0 16px;border:0;border-radius:16px;background:transparent;box-shadow:none;color:var(--text-primary);font-size:17px;font-weight:500;text-align:left}
+button.aitem+button.aitem{margin-top:2px}
+button.aitem:active{background:var(--bg-surface)}
+button.aitem svg{flex:none;width:22px;height:22px}
+button.aitem.danger{color:#ff4d4f}
+button.aitem.cancel{justify-content:center;color:var(--text-secondary);font-weight:600}
+button.aitem:disabled{opacity:.5}
+/* Settings glass preview: the exact glass of the bottom navigation, so what you see is what the nav does */
+#demo #demoGlass{padding:12px;border-radius:14px;font-weight:600;color:var(--ink);-webkit-backdrop-filter:blur(28px) saturate(200%);backdrop-filter:blur(28px) saturate(200%)}
+html[data-theme=light] #demo #demoGlass{background:rgba(255,255,255,calc(.46 + var(--shift)));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(0,0,0,.04),0 8px 32px rgba(0,0,0,.15)}
+html[data-theme=dark] #demo #demoGlass{background:rgba(0,0,0,calc(.4 + var(--shift)));border:1px solid rgba(255,255,255,.15);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(255,255,255,.04),0 8px 32px rgba(0,0,0,.15)}
+html[data-glass=performance][data-theme] #demo #demoGlass{-webkit-backdrop-filter:none;backdrop-filter:none}
+#ppanel article.post{margin:0;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
 <linearGradient id="lgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
 <linearGradient id="lgShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs></svg><main>
-<header><h1 class="wordmark">CampusPlug</h1><button id="bell" type="button" aria-label="Notifications" hidden></button><button id="searchBtn" type="button" aria-label="Search students" aria-haspopup="dialog"></button><button id="gear" type="button" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></header>
+<header><h1 class="wordmark">CampusPlug</h1><button id="bell" type="button" aria-label="Notifications" hidden></button><button id="searchBtn" type="button" aria-label="Search students" aria-haspopup="dialog"></button><button id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"></button></header>
 <div id="splash" role="img" aria-label="CampusPlug"><svg class="premium-logo" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="plE" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#2FCB8E"/><stop offset=".3" stop-color="#079A62"/><stop offset=".62" stop-color="#046A38"/><stop offset="1" stop-color="#033A24"/></linearGradient><linearGradient id="plRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient><linearGradient id="plGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="plChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#E2E8F0"/><stop offset=".7" stop-color="#94A3B8"/><stop offset="1" stop-color="#64748B"/></linearGradient><linearGradient id="plPort" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#64748B"/><stop offset="1" stop-color="#B4BECC"/></linearGradient><linearGradient id="plSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="plBev" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="b"/><feOffset in="b" dy="1.7" result="bd"/><feComposite in="SourceAlpha" in2="bd" operator="arithmetic" k2="1" k3="-1" result="top"/><feFlood flood-color="#fff" flood-opacity=".75"/><feComposite in2="top" operator="in" result="hi"/><feOffset in="b" dy="-1.7" result="bu"/><feComposite in="SourceAlpha" in2="bu" operator="arithmetic" k2="1" k3="-1" result="bot"/><feFlood flood-color="#02291A" flood-opacity=".8"/><feComposite in2="bot" operator="in" result="lo"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="hi"/><feMergeNode in="lo"/></feMerge></filter><filter id="plInset" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1.6" stdDeviation="1.3" flood-color="#0B2A1D" flood-opacity=".32"/></filter><filter id="plFloat" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".14"/></filter><filter id="plGlow" filterUnits="userSpaceOnUse" x="-40" y="-40" width="180" height="180"><feGaussianBlur stdDeviation="8"/></filter><filter id="plSoft" filterUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><feGaussianBlur stdDeviation=".45"/></filter><mask id="plMask" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="#fff" stroke-width="13"/><rect x="38" y="40" width="42" height="20" rx="10" fill="#fff"/></mask></defs><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="#10B981" stroke-width="13" opacity=".3" filter="url(#plGlow)"/><g filter="url(#plFloat)"><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="url(#plRim)" stroke-width="14.4"/><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="url(#plE)" stroke-width="13" opacity=".97" filter="url(#plBev)"/><path d="M75.27 27.25A34 34 0 1 0 75.27 72.75" fill="none" stroke="url(#plGloss)" stroke-width="13"/><path d="M19.5 33.5A37.2 37.2 0 0 1 47 12.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".75" filter="url(#plSoft)"/><g filter="url(#plInset)"><rect x="38" y="40" width="42" height="20" rx="10" fill="url(#plChrome)"/><rect x="38.4" y="40.4" width="41.2" height="19.2" rx="9.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/><rect x="44.5" y="44.8" width="29" height="10.4" rx="5.2" fill="url(#plPort)"/><path d="M49 54.6H69" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".7" stroke-linecap="round"/><path d="M46.5 41.7H71.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" filter="url(#plSoft)"/><path d="M46.5 58.5H71.5" fill="none" stroke="#CBD5E1" stroke-width="1.1" stroke-linecap="round" opacity=".8" filter="url(#plSoft)"/></g></g><g mask="url(#plMask)"><g transform="rotate(45 50 50)"><rect class="sheen" x="38" y="-60" width="24" height="220" fill="url(#plSheen)"/></g></g></svg></div>
 <p id="msg" role="status"></p>
 <section id="auth" hidden>
@@ -637,6 +699,7 @@ html[data-theme=dark] #toast{background:#2c3238;border:1px solid rgba(255,255,25
 <h3>Reported listings</h3><div id="reports"></div>
 <h3>Reported chats</h3><div id="chatReports"></div>
 <h3>Reported posts</h3><div id="postReports"></div>
+<h3>Reported students</h3><div id="userReports"></div>
 <button id="closeAdmin" class="alt">Back to the app</button></section>
 <section id="privacy" hidden>
 <h2>Privacy notice</h2>
@@ -647,15 +710,17 @@ html[data-theme=dark] #toast{background:#2c3238;border:1px solid rgba(255,255,25
 <p><strong>Where it is kept:</strong> with our database provider, Supabase.</p>
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
-<section id="home" hidden><div class="pad"><button id="composeBtn" type="button" class="composebar" aria-haspopup="dialog"><span id="cbSlot"></span><span class="cbtxt">What’s on your mind?</span></button></div>
-<div id="storyRow" class="storyrow" aria-label="Stories" hidden></div>
+<section id="home" hidden><div id="storyRow" class="storyrow" aria-label="Stories" hidden></div>
 <div id="homeFeed" aria-live="polite"></div></section>
 <section id="notesPage" hidden></section>
-<section id="groups" hidden><div class="gtop"><button type="button" id="groupsBack" class="round0" aria-label="Back to You"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>Communities</h2></div>
+<section id="groups" hidden><div class="gtop"><button type="button" id="groupsBack" class="round0" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>Communities</h2></div>
 <div class="pad seg" role="tablist" aria-label="Communities"><button type="button" id="gMine" role="tab" class="pill on">My communities</button><button type="button" id="gAll" role="tab" class="pill">Discover</button></div>
 <div class="pad"><label for="groupSearch" class="vh">Search communities</label><div class="search glass"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="groupSearch" type="search" placeholder="Search communities" autocomplete="off"></div></div>
 <div id="groupList"></div></section>
 <button id="newGroup" type="button" class="fab" aria-label="Start a community" aria-haspopup="dialog" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+<button id="postFab" type="button" class="postfab" aria-label="New post" aria-haspopup="dialog" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="side-drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert><div class="drawer-header" id="drawerHead"></div><nav class="drawer-links" id="drawerLinks" aria-label="Menu"></nav></aside>
 <div id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden><div class="scrim"></div>
 <form id="postForm" class="cpanel" novalidate><div class="grab" aria-hidden="true"></div><h3 id="pTitle">New post</h3>
 <label for="pWhere" class="vh">Post to</label><select id="pWhere"></select>
@@ -786,13 +851,13 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
 function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
-  document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav;
+  document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav; $('postFab').hidden = id !== 'home' || !nav; closeDrawer(true);
   if (id === 'market') { document.querySelector('header').classList.remove('tuck'); syncHeader(); }
   if (id === 'market') tab('market');
   if (id !== 'thread') current = null; requestAnimationFrame(moveLens); }
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
-  sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
+  sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); ptCache.clear(); ptState.person = null; msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
   homeSeen.clear(); closeSearch(true); sCache.clear(); fstore.clear(); mineFollowing = null; closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
@@ -1124,20 +1189,151 @@ async function loadProfile(person){
   return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [], social, socialOff, at: Date.now() };
 }
 function warmProfile(){ if (me && !profileCache.has(me)) fetchProfile(me).catch(() => {}); }
-function profileActions(){
-  const box = el('div'); box.className = 'pacts';
-  const row = (ic, t, fn, danger) => {
-    const b = el('button'); b.type = 'button'; b.className = 'prow' + (danger ? ' danger' : ''); b.onclick = fn;
-    const lead = el('span'); lead.className = 'lead'; lead.innerHTML = svgi(ICON[ic]);
-    const lbl = el('span', t); lbl.className = 'lbl';
-    const ch = el('span'); ch.className = 'chev'; ch.innerHTML = svgi('<path d="m9 18 6-6-6-6"/>');
-    b.append(lead, lbl, ch); return b;
-  };
-  box.append(row('users', 'My communities', () => openGroups('mine')), row('plusc', 'Create a community', () => { openGroups('mine'); openCreate(); }), row('bookmark', 'Saved items', () => $('savedBtn').click()));
-  if (isAdmin) box.append(row('shield', 'Admin: review students and reports', () => $('adminBtn').click()));
-  box.append(row('lock', 'Privacy notice', () => $('privacyBtn').click()), row('logout', 'Log out', () => $('logout').click()), row('trash', 'Delete my account', () => $('deleteBtn').click(), true));
-  return box;
+// ---- X-style profile: same layout for everyone, different buttons and tabs ----
+const PTABS = {
+  me: [['posts', 'Posts'], ['reposts', 'Reposts'], ['replies', 'Replies'], ['photos', 'Photos'], ['videos', 'Videos'], ['listings', 'Listings']],
+  other: [['posts', 'Posts'], ['replies', 'Replies'], ['videos', 'Videos'], ['photos', 'Photos'], ['listings', 'Listings']]
+};
+const ptState = { person: null, tab: 'posts' };      // the open tab survives the profile redrawing itself after a refresh
+const ptCache = new Map();                           // person|tab -> { rows, done, at }, so switching back is instant
+let ptRun = 0, ptPlace = null, profBack = () => {};
+const PT_FRESH = 30000;
+const ptRpc = { posts: 'profile_posts', reposts: 'profile_reposts', replies: 'profile_replies' };
+async function ptFetch(person, k, before){
+  const r = await db.rpc(ptRpc[k], { person, before });
+  if (r.error) return { error: r.error };
+  return { rows: Array.isArray(r.data) ? r.data : [] };
 }
+function ptMissing(e){ return !!e && (e.code === 'PGRST202' || e.code === '42883' || /profile_(posts|reposts|replies)|schema cache|could not find the function/i.test(e.message || '')); }
+function replyCard(r, person, name){
+  const c = el('article'); c.className = 'post';
+  const main = el('div'); main.className = 'main';
+  const head = el('div'); head.className = 'ph'; const who = el('strong', name); const ag = el('span', '· ' + ago(r.created_at)); ag.className = 'ago'; ag.title = when(r.created_at); head.append(who, ag);
+  const to = el('p', 'Replying to ' + (r.post_author_name || 'a student')); to.className = 'muted sm';
+  const body = el('p', r.body); body.className = 'body';
+  const q = el('button', (r.post_body || '').slice(0, 160)); q.type = 'button'; q.className = 'quote'; q.setAttribute('aria-label', 'Open the post this replies to');
+  q.onclick = () => openGroup(r.community_id, r.post_id, profBack);
+  main.append(head, to, body, q); c.append(face(name, person), main); return c;
+}
+function photosGrid(d, self){
+  const shots = [];
+  for (const item of d.listings) for (const path of [item.photo_path, ...(item.extra_photos || [])]) if (path) shots.push({ item, path });
+  if (!shots.length) return emptyState('img', self ? 'No photos yet. Photos from your listings appear here.' : 'No photos yet.');
+  const g = el('div'); g.className = 'pgrid';
+  for (const { item, path } of shots) { const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Open ' + item.title); b.append(picture(path, item.title)); b.onclick = () => openItem(item); g.append(b); }
+  return g;
+}
+function paintTab(panel, person, k, d, self, st){
+  const kids = st.rows.map(r => {
+    if (k === 'replies') return replyCard(r, person, d.who.full_name);
+    const row = k === 'reposts' ? { ...r, reposted_by: person, reposted_by_name: d.who.full_name } : r;
+    return postCard({ id: r.community_id, name: r.community_name }, row, 'profile');
+  });
+  if (!kids.length) kids.push(emptyState(k === 'replies' ? 'reply' : 'note', self ? (k === 'posts' ? 'You have not posted yet.' : k === 'reposts' ? 'You have not reposted anything yet.' : 'You have not replied yet.') : (k === 'posts' ? 'No posts yet.' : 'No replies yet.')));
+  if (!st.done && st.rows.length) {
+    const more = el('button', 'Load more'); more.type = 'button'; more.className = 'li more'; more.style.justifyContent = 'center';
+    more.onclick = async () => {
+      more.disabled = true; const res = await ptFetch(person, k, k === 'replies' ? st.rows[st.rows.length - 1].id : st.rows[st.rows.length - 1].id);
+      if (!panel.isConnected) return;
+      if (res.error) { more.disabled = false; return say(res.error.message); }
+      st.rows.push(...res.rows); st.done = res.rows.length < 20; st.at = Date.now();
+      if (ptState.person === person && ptState.tab === k) paintTab(panel, person, k, d, self, st);
+    };
+    kids.push(more);
+  }
+  panel.replaceChildren(...kids); dressFaces(panel);
+}
+async function drawTab(panel, person, k, d, self){
+  const run = ++ptRun; panel.setAttribute('aria-labelledby', 'ptab-' + k);
+  if (k === 'photos') return panel.replaceChildren(photosGrid(d, self));
+  if (k === 'videos') return panel.replaceChildren(emptyState('vid', 'No videos yet. Video posts are not part of CampusPlug yet.'));
+  if (k === 'listings') {
+    if (!d.listings.length) return panel.replaceChildren(emptyState('bag', self ? 'You have not posted anything yet.' : 'No listings yet.'));
+    const g = el('div'); g.className = 'grid'; g.append(...d.listings.map(card)); return panel.replaceChildren(g);
+  }
+  const key = person + '|' + k, hit = ptCache.get(key);
+  if (hit && Date.now() - hit.at < PT_FRESH) return paintTab(panel, person, k, d, self, hit);
+  panel.replaceChildren(...Array.from({ length: 3 }, () => { const s = el('div'); s.className = 'post sk-post'; s.innerHTML = '<i class="sk"></i><div><i class="sk"></i><i class="sk"></i></div>'; return s; }));
+  const res = await ptFetch(person, k, null);
+  if (run !== ptRun || !panel.isConnected) return;
+  if (res.error) {
+    const msg = ptMissing(res.error) ? (self || isAdmin ? 'This tab needs one database update. Run profile_tabs.sql in Supabase.' : 'This tab is not available yet.') : 'We could not load this. ' + res.error.message;
+    const box = el('div'); box.append(emptyState('note', msg)); if (!ptMissing(res.error)) box.append(button('Try again', () => drawTab(panel, person, k, d, self)));
+    return panel.replaceChildren(box);
+  }
+  const st = { rows: res.rows, done: res.rows.length < 20, at: Date.now() };
+  ptCache.set(key, st); paintTab(panel, person, k, d, self, st);
+}
+function profileTabs(person, d, self){
+  const set = self ? PTABS.me : PTABS.other;
+  if (ptState.person !== person || !set.some(t => t[0] === ptState.tab)) { ptState.person = person; ptState.tab = 'posts'; }
+  const bar = el('div'); bar.className = 'ptabs'; bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Profile sections');
+  const ind = el('span'); ind.className = 'ptab-ind'; ind.setAttribute('aria-hidden', 'true');
+  const panel = el('div'); panel.id = 'ppanel'; panel.setAttribute('role', 'tabpanel'); panel.tabIndex = 0;
+  const btns = set.map(([k, label]) => { const b = el('button', label); b.type = 'button'; b.className = 'ptab'; b.id = 'ptab-' + k; b.dataset.k = k; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'ppanel'); return b; });
+  const place = anim => {
+    const b = btns.find(x => x.dataset.k === ptState.tab); if (!b || !b.offsetWidth) return;
+    ind.style.transition = anim && !calm() ? '' : 'none';
+    ind.style.transform = 'translateX(' + Math.round(b.offsetLeft + (b.offsetWidth - 40) / 2) + 'px)';
+    const want = b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2;
+    if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: Math.max(0, want), behavior: anim && !calm() ? 'smooth' : 'auto' });
+  };
+  const mark = () => { for (const b of btns) { const on = b.dataset.k === ptState.tab; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; } };
+  const pick = (k, focus) => { if (k === ptState.tab && !focus) return; ptState.tab = k; mark(); place(true); if (focus) btns.find(x => x.dataset.k === k).focus({ preventScroll: true }); drawTab(panel, person, k, d, self); };
+  for (const b of btns) b.onclick = () => pick(b.dataset.k);
+  bar.onkeydown = e => {
+    const i = btns.findIndex(x => x.dataset.k === ptState.tab); let j = -1;
+    if (e.key === 'ArrowRight') j = (i + 1) % btns.length; else if (e.key === 'ArrowLeft') j = (i - 1 + btns.length) % btns.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = btns.length - 1;
+    if (j >= 0) { e.preventDefault(); pick(btns[j].dataset.k, true); }
+  };
+  bar.append(...btns, ind); mark();
+  ptPlace = place;
+  return { bar, panel, init: () => { place(false); requestAnimationFrame(() => place(false)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(false)); drawTab(panel, person, ptState.tab, d, self); } };
+}
+addEventListener('resize', () => { if (ptPlace) ptPlace(false); });
+
+// ---- the three-dot menu on someone else's profile: Block / Report ----
+let umSheet = null;
+function closeUserMenu(){ if (umSheet) { const s = umSheet; umSheet = null; s.remove(); if (s._opener && s._opener.isConnected) s._opener.focus({ preventScroll: true }); } }
+async function openUserMenu(person, name, opener){
+  closeUserMenu();
+  const root = el('div'); root.className = 'asheet'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Actions for ' + name); root._opener = opener;
+  const scrim = el('div'); scrim.className = 'scrim'; scrim.onclick = closeUserMenu;
+  const panel = el('div'); panel.className = 'panel';
+  const grab = el('div'); grab.className = 'grab'; grab.setAttribute('aria-hidden', 'true');
+  const item = (ic, text, fn, danger) => { const b = el('button'); b.type = 'button'; b.className = 'aitem' + (danger ? ' danger' : ''); b.innerHTML = svgi(ICON[ic]); b.append(el('span', text)); b.onclick = fn; return b; };
+  let blocked = false;
+  const blockBtn = item('ban', 'Block User', async () => {
+    if (!blocked && !confirm('Block ' + name + '? Neither of you will be able to send messages to the other.')) return;
+    blockBtn.disabled = true;
+    const r = blocked ? await db.from('blocks').delete().eq('blocked', person) : await db.from('blocks').insert({ blocked: person });
+    if (r.error && !(r.error.code === '23505' && !blocked)) { blockBtn.disabled = false; return toast(r.error.message); }
+    const was = blocked; closeUserMenu(); toast(was ? name + ' is unblocked.' : name + ' is blocked.');
+  }, true);
+  blockBtn.disabled = true;
+  const reportBtn = item('flag', 'Report User', async () => {
+    await refreshChats(); const chat = chatRows.find(c => c.other === person && c.last_body);
+    closeUserMenu();
+    const reason = (prompt('What is wrong with this account?' + (chat ? ' An admin will be able to read your chat with this student.' : '')) || '').trim();
+    if (!reason) return;
+    if (reason.length < 3) return toast('Please give a little more detail.');
+    const u = await db.rpc('report_user', { target: person, why: reason.slice(0, 300) });
+    let c = null; if (chat) c = await db.from('chat_reports').insert({ chat_id: chat.id, reason: reason.slice(0, 300) });
+    const userOk = !u.error, chatOk = !!c && !c.error;
+    const dup = (u.error && /already reported/i.test(u.error.message || '')) || (c && c.error && c.error.code === '23505');
+    if (userOk || chatOk) toast('Thank you. An admin will review it.');
+    else if (dup) toast('You already reported this student.');
+    else if (u.error && (u.error.code === 'PGRST202' || u.error.code === '42883' || /report_user|schema cache/i.test(u.error.message || ''))) toast('Reporting needs one database update. Run profile_tabs.sql in Supabase.');
+    else toast((u.error || c.error).message);
+  }, true);
+  const cancel = el('button', 'Cancel'); cancel.type = 'button'; cancel.className = 'aitem cancel'; cancel.onclick = closeUserMenu;
+  panel.append(grab, blockBtn, reportBtn, cancel); root.append(scrim, panel); document.body.append(root); umSheet = root;
+  sheetKeys(root, closeUserMenu); swipeClose(grab, closeUserMenu); reportBtn.focus({ preventScroll: true });
+  const q = await db.from('blocks').select('blocked').eq('blocked', person);
+  if (umSheet !== root) return;
+  blocked = !!(q.data && q.data.length); blockBtn.lastChild.textContent = blocked ? 'Unblock User' : 'Block User'; blockBtn.disabled = false;
+}
+
 function drawProfile(person, d, nav, first){
   const self = person === me, y = scrollY, root = el('div'); root.className = 'prof';
   const cover = el('div'); cover.className = 'cover' + (d ? '' : ' sk');
@@ -1147,8 +1343,16 @@ function drawProfile(person, d, nav, first){
   if (d) { if (d.about.avatar_path) av.append(picture(d.about.avatar_path, d.who.full_name)); else { const f = el('span', (d.who.full_name || '?').trim().slice(0, 1).toUpperCase() || '?'); f.className = 'face'; av.append(f); } }
   top.append(av);
   const so = d && d.social;
-  if (d && !self && so) top.append(followButton(person, d.who.full_name, 'pfollow'));
-  if (self && d) { const e = button('Edit profile', () => openEdit()); e.className = 'outline'; top.append(e); const g = el('button'); g.type = 'button'; g.className = 'pgear'; g.setAttribute('aria-label', 'Settings'); g.innerHTML = $('gear').innerHTML; g.onclick = () => $('gear').click(); cover.append(g); }
+  if (d) {
+    const act = el('div'); act.className = 'pact';
+    if (self) { const e = button('Edit Profile', () => openEdit()); e.className = 'outline'; act.append(e); }
+    else {
+      const more = el('button'); more.type = 'button'; more.className = 'pmore'; more.setAttribute('aria-label', 'More actions'); more.setAttribute('aria-haspopup', 'dialog'); more.innerHTML = svgi(ICON.dots);
+      more.onclick = () => openUserMenu(person, d.who.full_name, more); act.append(more);
+      if (so) act.append(followButton(person, d.who.full_name, 'pfollow'));
+    }
+    top.append(act);
+  }
   const info = el('div'); info.className = 'pinfo';
   if (!d) info.innerHTML = '<i class="sk"></i><i class="sk"></i><i class="sk"></i>';
   else {
@@ -1156,25 +1360,21 @@ function drawProfile(person, d, nav, first){
     if (d.who.verified) { const v = el('span'); v.className = 'vtick'; v.setAttribute('role', 'img'); v.setAttribute('aria-label', 'Verified student'); v.innerHTML = TICK; h.append(v); }
     info.append(h);
     if (so && so.handle) { const hd = el('p', '@' + so.handle); hd.className = 'phandle'; info.append(hd); }
+    if (d.about.bio) { const b = el('p', d.about.bio); b.className = 'bio'; info.append(b); }
+    else if (self) { const b = el('p', 'No bio yet. Tap Edit Profile to add one.'); b.className = 'muted'; info.append(b); }
     const uni = el('p', d.who.university); uni.className = 'muted'; info.append(uni);
     if (!d.who.verified) { const vs = el('p', 'Not verified'); vs.className = 'muted sm'; info.append(vs); }
     if (d.about.course) { const c = el('p', 'Course: ' + d.about.course); c.className = 'muted'; info.append(c); }
-    if (d.about.bio) { const b = el('p', d.about.bio); b.className = 'bio'; info.append(b); }
-    else if (self) { const b = el('p', 'No bio yet. Tap Edit profile to add one.'); b.className = 'muted'; info.append(b); }
     if (so) { const g = el('div'); g.className = 'social-graph'; g.dataset.p = person; g.innerHTML = '<span><strong data-k="following">0</strong> Following</span><span><strong data-k="followers">0</strong> <span data-l="followers">Followers</span></span>'; fcounts(g); info.append(g); }
     else if (self && d.socialOff) { const n = el('p', 'Usernames, followers and search need one database update. Run follows.sql in Supabase.'); n.className = 'muted sm'; info.append(n); }
   }
   root.append(cover, top, info);
-  if (d && self) root.append(profileActions());
-  if (d && !self) { const sb = el('div'); sb.className = 'pad'; safety(person, sb); root.append(sb); }
-  const h3 = el('h3', 'Listings'); h3.className = 'sh';
-  const grid = el('div'); grid.className = 'grid';
-  if (!d) grid.append(skelItem(), skelItem());
-  else if (d.listings.length) grid.append(...d.listings.map(card));
-  else grid.append(Object.assign(el('p', self ? 'You have not posted anything yet.' : 'No listings yet.'), { className:'none' }));
-  root.append(h3, grid);
+  let tabs = null;
+  if (d) { profBack = () => { backTo = nav.ret; openProfile(person); }; tabs = profileTabs(person, d, self); root.append(tabs.bar, tabs.panel); }
+  else { const grid = el('div'); grid.className = 'grid'; grid.append(skelItem(), skelItem()); root.append(grid); }
   const back = self ? [] : [button(nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings', nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); }, true)];
   $('detail').replaceChildren(...back, root); show('detail'); if (first) { say(''); scrollTo(0, 0); } else scrollTo(0, y);
+  if (tabs) tabs.init();
 }
 async function openProfile(person){
   const nav = { fromChat: current, ret: backTo }; backTo = null;
@@ -1411,7 +1611,7 @@ async function loadReports(){
     return c;
   }) : [emptyState('bag', 'No reported listings.')]));
 }
-$('adminBtn').onclick = () => { say(''); show('admin'); $('adminBtn').hidden = true; loadPeople(); loadReports(); loadChatReports(); loadPostReports(); };
+$('adminBtn').onclick = () => { say(''); show('admin'); $('adminBtn').hidden = true; loadPeople(); loadReports(); loadChatReports(); loadPostReports(); loadUserReports(); };
 $('which').onchange = loadPeople;
 $('closeAdmin').onclick = route;
 $('privacyBtn').onclick = () => { show('privacy'); scrollTo(0, 0); };
@@ -1785,27 +1985,6 @@ $('recSend').onclick = async () => {
 };
 $('threadBack').onclick = () => { leaveRoom(); dropRec(); if (playing) playing.pause(); say(''); openChats(); };
 $('chatSearch').oninput = drawChats;
-async function safety(person, box){
-  await refreshChats();
-  const chat = chatRows.find(c => c.other === person && c.last_body);
-  if (!chat) return;
-  const { data } = await db.from('blocks').select('blocked').eq('blocked', person);
-  let blocked = !!(data && data.length);
-  const block = button(blocked ? 'Unblock' : 'Block', async () => {
-    if (!blocked && !confirm('Block this student? Neither of you can send messages.')) return;
-    const { error } = blocked ? await db.from('blocks').delete().eq('blocked', person) : await db.from('blocks').insert({ blocked: person });
-    if (error) return say(error.message);
-    blocked = !blocked; block.textContent = blocked ? 'Unblock' : 'Block'; say(blocked ? 'Blocked.' : 'Unblocked.');
-  }, true);
-  const report = button('Report', async () => {
-    const reason = (prompt('What is wrong? An admin will be able to read your chat with this student.') || '').trim();
-    if (!reason) return;
-    if (reason.length < 3) return say('Please give a little more detail.');
-    const { error } = await db.from('chat_reports').insert({ chat_id: chat.id, reason: reason.slice(0, 300) });
-    alert(!error ? 'Thank you. An admin will review it.' : error.code === '23505' ? 'You already reported this chat.' : error.message);
-  }, true);
-  const row = el('div'); row.className = 'two'; row.append(block, report); box.append(row);
-}
 $('threadWho').onclick = () => openProfile(other);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && approved) { current ? loadMessages() : refreshChats(); refreshNotes(); } });
 async function loadChatReports(){
@@ -1856,10 +2035,10 @@ function drawGroups(){
 }
 async function openGroups(mode){
   if (mode) gMode = mode;
-  tab('you'); show('groups'); scrollTo(0, 0);
+  show('groups'); scrollTo(0, 0);
   if (await loadGroups()) drawGroups();
 }
-$('groupsBack').onclick = () => { say(''); openProfile(me); };
+$('groupsBack').onclick = () => { say(''); $('tabs').querySelector('[data-tab=' + lastTab + ']').click(); };
 $('gMine').onclick = () => { gMode = 'mine'; drawGroups(); };
 $('gAll').onclick = () => { gMode = 'all'; drawGroups(); };
 // ---- Stories: photo + caption, 24 hours, same university only ----
@@ -2052,7 +2231,6 @@ const homeSeen = new Set();   // like X: each post appears once, at its most rec
 const homeObs = 'IntersectionObserver' in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !homeBusy && !homeDone) loadHome(false); }, { rootMargin:'600px' }) : null;
 async function openHome(){
   tab('home'); lastTab = 'home'; show('home'); scrollTo(0, 0);
-  myName().then(n => { $('cbSlot').replaceChildren(face(n, me)); dressFaces($('cbSlot')); });
   if (!groupRows.length) loadGroups();
   loadStories();
   if (!homeReady || !$('homeFeed').children.length) loadHome(true);
@@ -2092,7 +2270,7 @@ async function openPost(){
   $('pSheet').hidden = false; $('pBody').focus({ preventScroll:true });
 }
 function closePost(){ if ($('pPost').disabled) return; $('pSheet').hidden = true; if (pOpener && pOpener.isConnected) pOpener.focus({ preventScroll:true }); }
-$('composeBtn').onclick = openPost; $('pCancel').onclick = closePost; $('pSheet').querySelector('.scrim').onclick = closePost;
+$('postFab').onclick = openPost; $('pCancel').onclick = closePost; $('pSheet').querySelector('.scrim').onclick = closePost;
 sheetKeys($('pSheet'), closePost); swipeClose($('pSheet').querySelector('.grab'), closePost);
 $('pBody').oninput = () => { const n = $('pBody').value.length; $('pCnt').textContent = (500 - n) + ' left'; $('pCnt').hidden = n < 400; };
 $('postForm').onsubmit = async e => {
@@ -2246,7 +2424,7 @@ function postCard(g, p, ctx){
   const c = el('article'); c.className = 'post'; c.dataset.post = p.id;
   const main = el('div'); main.className = 'main';
   const nm = el('button', p.author_name); nm.type = 'button'; nm.className = 'nm';
-  nm.onclick = () => { backTo = ctx === 'home' ? { label: 'Back to home', go: openHome } : { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
+  nm.onclick = () => { backTo = ctx === 'profile' ? { label: 'Back to profile', go: profBack } : ctx === 'home' ? { label: 'Back to home', go: openHome } : { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
   const stamp = el('span', '· ' + ago(p.created_at)); stamp.className = 'ago'; stamp.title = when(p.created_at);
   const head = el('div'); head.className = 'ph'; head.append(nm, ...(p.verified ? [tickEl()] : []), stamp);
   const body = el('p', p.body); body.className = 'body';
@@ -2307,11 +2485,11 @@ function postCard(g, p, ctx){
   }
   c.openThread = () => { if (talk.hidden) reply.click(); };
   draw();
-  if (ctx === 'home') {
+  if (ctx === 'home' || ctx === 'profile') {
     if (p.reposted_by_name) { const rl = el('div'); rl.className = 'rpline'; rl.innerHTML = svgi(ICON.repeat); rl.append(el('span', (p.reposted_by === me ? 'You' : p.reposted_by_name) + ' reposted')); main.append(rl); }
   }
   main.append(head);
-  if (ctx === 'home' && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = () => openGroup(p.community_id, undefined, openHome); main.append(ct); }
+  if ((ctx === 'home' || ctx === 'profile') && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = () => openGroup(p.community_id, undefined, ctx === 'profile' ? profBack : openHome); main.append(ct); }
   main.append(body, acts, menu, talk);
   c.append(face(p.author_name, p.author), main);
   return c;
@@ -2334,6 +2512,9 @@ async function loadPostReports(){
 
 
 const ICON = {
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', plus:'<path d="M5 12h14M12 5v14"/>', dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>', ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V15"/>',
+  img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', vid:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
   back:'<path d="M19 12H5M12 19l-7-7 7-7"/>', chev:'<path d="m9 18 6-6-6-6"/>',
   reply:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
@@ -2403,7 +2584,7 @@ async function openSettings(){
   const val = el('span', names[glass.value]); val.className = 'val';
   glass.oninput = () => { cpPrefs.glass = level[glass.value]; cpSave(); val.textContent = names[glass.value]; glass.setAttribute('aria-valuetext', names[glass.value]); };
   glass.setAttribute('aria-valuetext', names[glass.value]);
-  const demo = el('div'); demo.id = 'demo'; demo.append(el('div', 'This is how glass looks'));
+  const demo = el('div'); demo.id = 'demo'; { const dg = el('div', 'This is how glass looks'); dg.id = 'demoGlass'; demo.append(dg); }
   const slide = el('div'); slide.className = 'li slide'; const top = el('div'); top.className = 'top';
   const t = el('span'); t.className = 't'; t.append(el('span', 'Glass intensity'), el('small', 'Lower is faster on older phones')); top.append(t, val); slide.append(top, glass, demo);
   const mail = el('a'); mail.className = 'li'; mail.href = 'mailto:Rufaiahmadkana9@gmail.com?subject=CampusPlug%20support'; mail.style.textDecoration = 'none';
@@ -2440,8 +2621,70 @@ async function openSettings(){
     section('Support', mail, row('CampusPlug', 'Your Campus. Your Community. Your Marketplace. Early test version.')));
   show('settings'); scrollTo(0, 0);
 }
-$('gear').onclick = () => { say(''); openSettings(); };
-$('searchBtn').innerHTML = svgi(ICON.search); $('searchBtn').onclick = () => openSearch('');
+// ---- Slide-out menu (hamburger) ----
+function drawerRow(ic, text, fn, danger){
+  const b = el('button'); b.type = 'button'; b.className = 'dlink' + (danger ? ' text-red' : ''); b.innerHTML = svgi(ICON[ic]); b.append(el('span', text));
+  b.onclick = () => { closeDrawer(true); fn(); }; return b;
+}
+function fillDrawer(){
+  const head = $('drawerHead'), cached = profileCache.get(me);
+  const paint = (name, handle) => {
+    const av = face(name, me), nm = el('h3', name || 'Your account'); nm.className = 'dname';
+    head.replaceChildren(av, nm, ...(handle ? [Object.assign(el('p', '@' + handle), { className: 'dhandle' })] : [])); dressFaces(head);
+  };
+  paint(meName || (cached && cached.who && cached.who.full_name) || '', cached && cached.social && cached.social.handle);
+  myName().then(n => { if (document.body.classList.contains('drawer-open')) { const c = profileCache.get(me); paint(n, c && c.social && c.social.handle); } });
+  if (!cached) fetchProfile(me).then(d => { if (d && document.body.classList.contains('drawer-open') && d.who) paint(d.who.full_name, d.social && d.social.handle); }).catch(() => {});
+  $('drawerLinks').replaceChildren(
+    drawerRow('users', 'Communities', () => openGroups('mine')),
+    drawerRow('bookmark', 'Saved items', () => $('savedBtn').click()),
+    drawerRow('gear', 'Settings', () => { say(''); openSettings(); }),
+    ...(isAdmin ? [drawerRow('shield', 'Admin', () => $('adminBtn').click())] : []),
+    drawerRow('lock', 'Privacy notice', () => $('privacyBtn').click()),
+    drawerRow('logout', 'Log out', () => $('logout').click(), true),
+    drawerRow('trash', 'Delete account', () => $('deleteBtn').click(), true));
+}
+function openDrawer(){
+  const d = $('drawer'); if (!approved || document.body.classList.contains('drawer-open')) return;
+  d._opener = document.activeElement; fillDrawer();
+  d.removeAttribute('inert'); d.setAttribute('aria-hidden', 'false'); d.style.transform = '';
+  document.body.classList.add('drawer-open'); d.classList.add('open'); $('drawerOverlay').classList.add('open'); $('menuBtn').setAttribute('aria-expanded', 'true');
+  d.querySelector('button').focus({ preventScroll: true });
+}
+function closeDrawer(skipFocus){
+  if (!document.body.classList.contains('drawer-open')) return;
+  const d = $('drawer'); document.body.classList.remove('drawer-open'); d.classList.remove('open'); $('drawerOverlay').classList.remove('open');
+  d.style.transform = ''; d.style.transition = ''; d.setAttribute('inert', ''); d.setAttribute('aria-hidden', 'true'); $('menuBtn').setAttribute('aria-expanded', 'false');
+  const o = d._opener; d._opener = null; if (!skipFocus && o && o.isConnected) o.focus({ preventScroll: true });
+}
+$('menuBtn').onclick = openDrawer; $('drawerOverlay').onclick = () => closeDrawer();
+$('drawer').addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); }
+  if (e.key === 'Tab') { const f = [...$('drawer').querySelectorAll('button')]; if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+});
+{ let x0 = null, dx = 0;      // drag the drawer left to close it
+  const d = $('drawer');
+  d.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; dx = 0; }, { passive: true });
+  d.addEventListener('touchmove', e => { if (x0 === null) return; dx = Math.min(0, e.touches[0].clientX - x0); if (dx < -8) { d.style.transition = 'none'; d.style.transform = 'translateX(' + dx + 'px)'; } }, { passive: true });
+  d.addEventListener('touchend', () => { if (x0 === null) return; const far = dx < -70; x0 = null; d.style.transition = ''; d.style.transform = ''; if (far) closeDrawer(); }, { passive: true }); }
+
+// ---- Admin: reported students ----
+async function loadUserReports(){
+  const box = $('userReports'), { data, error } = await db.rpc('admin_user_reports');
+  if (error) { box.replaceChildren(Object.assign(el('p', /admin_user_reports|schema cache|function/i.test(error.message) ? 'Run profile_tabs.sql in Supabase to turn on student reports.' : error.message), { className: 'muted' })); return; }
+  const cards = data.map(r => {
+    const name = r.target_name || 'this student', c = el('article');
+    c.append(el('h3', name), el('p', 'Reported by ' + (r.reporter_name || 'a student')), el('p', 'Reason: ' + r.reason));
+    c.append(actions(
+      button('View profile', () => { backTo = { label: 'Back to admin', go: () => $('adminBtn').click() }; openProfile(r.target); }),
+      button('Suspend ' + name, async () => { if (!confirm('Suspend ' + name + '?')) return; const s = await db.rpc('set_status', { person: r.target, new_status: 'suspended' }); say(s.error ? s.error.message : name + ' is suspended.'); }),
+      button('Dismiss report', async () => { const x = await db.rpc('admin_clear_user_report', { rid: r.id }); if (x.error) return say(x.error.message); loadUserReports(); }, true)));
+    return c;
+  });
+  box.replaceChildren(...(cards.length ? cards : [emptyState('note', 'No reported students.')]));
+}
+
+$('menuBtn').innerHTML = svgi(ICON.menu); $('postFab').innerHTML = svgi(ICON.plus); $('searchBtn').innerHTML = svgi(ICON.search); $('searchBtn').onclick = () => openSearch('');
 { let lastY = 0;
   addEventListener('scroll', () => { const y = scrollY, h = document.querySelector('header');
     if (y > 90 && y > lastY + 6 && $('market').hidden) h.classList.add('tuck'); else if (y < lastY - 6 || y < 90) h.classList.remove('tuck'); lastY = y; }, { passive:true });
