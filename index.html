@@ -636,7 +636,41 @@ button.pmore{width:36px;min-height:36px;height:36px;border:0;border-radius:50%;b
 button.pmore:active{background:transparent;opacity:.6}
 button.pmore svg{width:22px;height:22px}
 button.ptab{flex:1 1 auto;min-width:0;padding:0 8px;font-size:14.5px}
-body.hasnav.inprof header{margin-bottom:0}
+
+/* ---- 1:1 X profile: floating glass bar, 200px banner, big avatar, action row below the banner ---- */
+body.inprof header{display:none}
+body.inprof main{padding-top:0}
+.prof{position:relative}
+.x-profile-header{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:0 16px;pointer-events:none}
+.x-profile-header>*{pointer-events:auto}
+.header-right-actions{display:flex;gap:12px}
+button.glass-icon-btn{display:grid;place-items:center;flex:none;width:36px;min-height:36px;height:36px;margin:0;padding:0;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;box-shadow:none}
+button.glass-icon-btn svg{width:20px;height:20px}
+button.glass-icon-btn:active{background:rgba(0,0,0,.7)}
+button.glass-icon-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.prof .cover{height:calc(200px + env(safe-area-inset-top,0px));background-size:cover}
+.prof .cover::after{background:linear-gradient(to bottom,rgba(0,0,0,.6) 0%,transparent 45%)}
+.prof .ptop{margin-top:-60px;align-items:flex-start}
+.prof .pav{width:120px;height:120px;border:4px solid var(--bg-base)}
+.prof .pav .face{font-size:46px}
+.prof .pact{align-self:flex-start;margin:74px 0 0;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.pact button.glass-icon-btn{background:transparent;color:var(--text-primary);border:1px solid #536471;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-theme=light] .pact button.glass-icon-btn{border-color:#cfd9de}
+.pact button.glass-icon-btn:active{background:var(--bg-surface)}
+.pact button.glass-icon-btn[hidden]{display:none}
+.prof .pinfo{padding-top:12px}
+.prof .phandle{color:#71767B;font-size:15px;margin:2px 0 0}
+.prof .bio{font-size:15px;line-height:1.4;margin:12px 0 4px}
+.pjoined{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:#71767B;font-size:15px}
+.pjoined[hidden]{display:none}
+.pjoined svg{flex:none;width:18px;height:18px}
+.prof .social-graph{margin-top:10px;font-size:15px;color:#71767B}
+.prof .social-graph strong{color:var(--text-primary);font-weight:700}
+#ppanel article.post{border-bottom:0;padding:14px 16px}
+.asheet .ahead{margin:4px 16px 8px;color:var(--text-secondary);font-size:14px;font-weight:600}
+.asheet .aitem .atick{margin-left:auto;display:grid;place-items:center}
+.asheet .aitem .atick svg{width:20px;height:20px;color:#4ade80}
+.asheet .anote{margin:6px 16px 8px;color:var(--text-secondary);font-size:13px;line-height:1.35}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
@@ -1083,6 +1117,7 @@ function fcounts(g){
 }
 function fpaint(p){
   document.querySelectorAll('[data-fp="' + p + '"]').forEach(fbtn);
+  document.querySelectorAll('[data-bell="' + p + '"]').forEach(b => { b.hidden = !fget(p).on; });
   document.querySelectorAll('.social-graph').forEach(fcounts);
 }
 function followButton(p, name, cls){
@@ -1346,14 +1381,52 @@ async function openUserMenu(person, name, opener){
   blocked = !!(q.data && q.data.length); blockBtn.lastChild.textContent = blocked ? 'Unblock User' : 'Block User'; blockBtn.disabled = false;
 }
 
+// ---- Message and the post-alert bell ----
+async function messagePerson(person, d, btn){
+  btn.disabled = true;
+  try {
+    await refreshChats(); const chat = chatRows.find(c => c.other === person);
+    if (chat) return await openThread(chat.id);
+    const item = d.listings.find(l => !l.sold && l.seller === person) || d.listings.find(l => l.seller === person);
+    if (!item) return toast(d.who.full_name + ' has no listings yet. Chats start from a listing.');
+    const r = await db.rpc('start_chat', { listing: item.id });
+    if (r.error) return toast(r.error.message);
+    await openThread(r.data);
+  } finally { btn.disabled = false; }
+}
+const BELL_OPTS = [['none', 'None'], ['posts', 'All posts'], ['replies', 'All posts and replies'], ['live', 'Live videos']];
+function bellGet(p){ try { return localStorage.getItem('cp-bell-' + p) || 'none'; } catch (e) { return 'none'; } }
+function openBellSheet(person, name, opener){
+  closeUserMenu();
+  const root = el('div'); root.className = 'asheet'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Post alerts for ' + name); root._opener = opener;
+  const scrim = el('div'); scrim.className = 'scrim'; scrim.onclick = closeUserMenu;
+  const panel = el('div'); panel.className = 'panel';
+  const grab = el('div'); grab.className = 'grab'; grab.setAttribute('aria-hidden', 'true');
+  const head = el('p', 'Post alerts for ' + name); head.className = 'ahead';
+  const cur = bellGet(person);
+  const items = BELL_OPTS.map(([k, label]) => {
+    const b = el('button'); b.type = 'button'; b.className = 'aitem'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(k === cur));
+    b.append(el('span', label)); const tick = el('span'); tick.className = 'atick'; tick.innerHTML = k === cur ? svgi('<path d="M20 6 9 17l-5-5"/>') : ''; b.append(tick);
+    b.onclick = () => { try { localStorage.setItem('cp-bell-' + person, k); } catch (e) {} closeUserMenu(); toast(k === 'none' ? 'Alerts off for ' + name + '.' : 'Saved: ' + label.toLowerCase() + '.'); };
+    return b;
+  });
+  const note = el('p', 'Saved on this phone. Push alerts for new posts are not switched on yet.'); note.className = 'anote';
+  panel.append(grab, head, ...items, note); root.append(scrim, panel); document.body.append(root); umSheet = root;
+  sheetKeys(root, closeUserMenu); swipeClose(grab, closeUserMenu); (items.find(b => b.getAttribute('aria-checked') === 'true') || items[0]).focus({ preventScroll: true });
+}
+
 function drawProfile(person, d, nav, first){
   const self = person === me, y = scrollY, root = el('div'); root.className = 'prof';
+  const gbtn = (ic, label, fn) => { const b = el('button'); b.type = 'button'; b.className = 'glass-icon-btn'; b.setAttribute('aria-label', label); b.innerHTML = svgi(ICON[ic]); b.onclick = () => fn(b); return b; };
+  // floating bar over the banner (the global header is hidden on profile pages)
+  const bar = el('div'); bar.className = 'x-profile-header'; const right = el('div'); right.className = 'header-right-actions';
+  if (self) bar.append(gbtn('menu', 'Open menu', openDrawer));
+  else bar.append(gbtn('back', nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings', nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); }));
+  right.append(gbtn('search', 'Search students', () => openSearch('')));
+  if (d && !self) right.append(gbtn('dots', 'More actions', b => openUserMenu(person, d.who.full_name, b)));
+  bar.append(right);
   const cover = el('div'); cover.className = 'cover' + (d ? '' : ' sk');
   if (d && d.about.cover_path) cover.append(picture(d.about.cover_path, ''));
-  if (!self) {
-    const goBack = nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); };
-    const bb = el('button'); bb.type = 'button'; bb.className = 'cback'; bb.setAttribute('aria-label', nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings'); bb.innerHTML = svgi(ICON.back); bb.onclick = goBack; cover.append(bb);
-  }
   const top = el('div'); top.className = 'ptop';
   const av = el('div'); av.className = 'pav' + (d ? '' : ' sk');
   if (d) { if (d.about.avatar_path) av.append(picture(d.about.avatar_path, d.who.full_name)); else { const f = el('span', (d.who.full_name || '?').trim().slice(0, 1).toUpperCase() || '?'); f.className = 'face'; av.append(f); } }
@@ -1363,8 +1436,8 @@ function drawProfile(person, d, nav, first){
     const act = el('div'); act.className = 'pact';
     if (self) { const e = button('Edit Profile', () => openEdit()); e.className = 'outline'; act.append(e); }
     else {
-      const more = el('button'); more.type = 'button'; more.className = 'pmore'; more.setAttribute('aria-label', 'More actions'); more.setAttribute('aria-haspopup', 'dialog'); more.innerHTML = svgi(ICON.dots);
-      more.onclick = () => openUserMenu(person, d.who.full_name, more); act.append(more);
+      act.append(gbtn('msgc', 'Message ' + d.who.full_name, b => messagePerson(person, d, b)));
+      const bell = gbtn('bell', 'Post alerts for ' + d.who.full_name, b => openBellSheet(person, d.who.full_name, b)); bell.dataset.bell = person; bell.hidden = !(so && fget(person).on); act.append(bell);
       if (so) act.append(followButton(person, d.who.full_name, 'pfollow'));
     }
     top.append(act);
@@ -1381,10 +1454,12 @@ function drawProfile(person, d, nav, first){
     const uni = el('p', d.who.university); uni.className = 'muted'; info.append(uni);
     if (!d.who.verified) { const vs = el('p', 'Not verified'); vs.className = 'muted sm'; info.append(vs); }
     if (d.about.course) { const c = el('p', 'Course: ' + d.about.course); c.className = 'muted'; info.append(c); }
+    const jn = el('p'); jn.className = 'pjoined'; jn.hidden = true; info.append(jn);
+    db.rpc('profile_joined', { person }).then(r => { const t = !r.error && r.data ? new Date(r.data) : null; if (t && !isNaN(t) && jn.isConnected) { jn.innerHTML = svgi(ICON.cal); jn.append(el('span', 'Joined ' + t.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }))); jn.hidden = false; } }).catch(() => {});
     if (so) { const g = el('div'); g.className = 'social-graph'; g.dataset.p = person; g.innerHTML = '<span><strong data-k="following">0</strong> Following</span><span><strong data-k="followers">0</strong> <span data-l="followers">Followers</span></span>'; fcounts(g); info.append(g); }
     else if (self && d.socialOff) { const n = el('p', 'Usernames, followers and search need one database update. Run follows.sql in Supabase.'); n.className = 'muted sm'; info.append(n); }
   }
-  root.append(cover, top, info);
+  root.append(bar, cover, top, info);
   let tabs = null;
   if (d) { profBack = () => { backTo = nav.ret; openProfile(person); }; tabs = profileTabs(person, d, self); root.append(tabs.bar, tabs.panel); }
   else { const grid = el('div'); grid.className = 'grid'; grid.append(skelItem(), skelItem()); root.append(grid); }
@@ -2527,7 +2602,7 @@ async function loadPostReports(){
 
 
 const ICON = {
-  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', plus:'<path d="M5 12h14M12 5v14"/>', dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', plus:'<path d="M5 12h14M12 5v14"/>', cal:'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>', msgc:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>', ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V15"/>',
   img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', vid:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
   back:'<path d="M19 12H5M12 19l-7-7 7-7"/>', chev:'<path d="m9 18 6-6-6-6"/>',
