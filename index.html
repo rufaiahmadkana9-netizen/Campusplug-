@@ -648,7 +648,7 @@ button.glass-icon-btn{display:grid;place-items:center;flex:none;width:36px;min-h
 button.glass-icon-btn svg{width:20px;height:20px}
 button.glass-icon-btn:active{background:rgba(0,0,0,.7)}
 button.glass-icon-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.prof .cover{height:calc(200px + env(safe-area-inset-top,0px));background-size:cover}
+.prof .cover{height:calc(150px + env(safe-area-inset-top,0px));background-size:cover}
 .prof .cover::after{background:linear-gradient(to bottom,rgba(0,0,0,.6) 0%,transparent 45%)}
 .prof .ptop{margin-top:-60px;align-items:flex-start}
 .prof .pav{width:120px;height:120px;border:4px solid var(--bg-base)}
@@ -671,6 +671,23 @@ html[data-theme=light] .pact button.glass-icon-btn{border-color:#cfd9de}
 .asheet .aitem .atick{margin-left:auto;display:grid;place-items:center}
 .asheet .aitem .atick svg{width:20px;height:20px;color:#4ade80}
 .asheet .anote{margin:6px 16px 8px;color:var(--text-secondary);font-size:13px;line-height:1.35}
+
+/* ---- sticky profile header: transparent at the top, Liquid Glass once the banner is scrolled past ---- */
+.profile-sticky-header{display:none;position:fixed;top:0;left:0;right:0;max-width:460px;margin:0 auto;z-index:7;height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 16px 0;align-items:center;justify-content:space-between;gap:8px;background:transparent;border-bottom:1px solid transparent;pointer-events:none;transition:background .3s ease,border-color .3s ease}
+body.inprof .profile-sticky-header{display:flex}
+.profile-sticky-header>*{pointer-events:auto}
+.profile-sticky-header.scrolled{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);border-bottom-color:rgba(0,0,0,.06);pointer-events:auto}
+html[data-theme=dark] .profile-sticky-header.scrolled{background:rgba(0,0,0,.65);border-bottom-color:rgba(255,255,255,.1)}
+html[data-glass=performance] .profile-sticky-header.scrolled{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg-base)}
+.profile-sticky-header .header-center{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;opacity:0;transition:opacity .2s ease;pointer-events:none}
+.profile-sticky-header.scrolled .header-center{opacity:1}
+.header-center h2{margin:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:800;line-height:1.2;color:var(--text-primary)}
+.header-center span{font-size:13px;line-height:1.2;color:#71767B}
+.profile-sticky-header.scrolled .glass-icon-btn{background:transparent;border-color:transparent;color:var(--text-primary);-webkit-backdrop-filter:none;backdrop-filter:none}
+.profile-sticky-header:not(.scrolled) .hs-follow{display:none}
+.profile-sticky-header.scrolled .hs-search{display:none}
+.profile-sticky-header button.pfollow{min-height:32px;margin:0;padding:0 14px;font-size:14px}
+.profile-sticky-header .header-right-actions{gap:8px;align-items:center}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
@@ -765,6 +782,7 @@ html[data-theme=light] .pact button.glass-icon-btn{border-color:#cfd9de}
 <div id="groupList"></div></section>
 <button id="newGroup" type="button" class="fab" aria-label="Start a community" aria-haspopup="dialog" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <button id="postFab" type="button" class="postfab" aria-label="New post" aria-haspopup="dialog" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<div id="pHead" class="profile-sticky-header" role="group" aria-label="Profile"></div>
 <div class="drawer-overlay" id="drawerOverlay"></div>
 <aside class="side-drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert><div class="drawer-header" id="drawerHead"></div><nav class="drawer-links" id="drawerLinks" aria-label="Menu"></nav></aside>
 <div id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden><div class="scrim"></div>
@@ -1225,15 +1243,16 @@ function fetchProfile(person){
   profileInflight.set(person, job); return job;
 }
 async function loadProfile(person){
-  const [c, a, l, so] = await Promise.all([
+  const [c, a, l, so, jn, pc] = await Promise.all([
     db.rpc('student_card', { person }),
     db.from('about').select('id, course, bio, avatar_path, cover_path').eq('id', person).maybeSingle(),
     db.from('listings').select('*').eq('seller', person).order('created_at', { ascending:false }).range(0, 19),
-    db.rpc('profile_social', { person })]);
+    db.rpc('profile_social', { person }),
+    db.rpc('profile_joined', { person }), db.rpc('profile_post_count', { person })]);
   if (c.error) throw c.error;
   const social = !so.error && so.data && so.data[0] ? so.data[0] : null;       // handle, counts and whether I follow
   const socialOff = !!so.error && /profile_social/.test(so.error.message || '') && /function|schema cache|find/i.test(so.error.message || '');
-  return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [], social, socialOff, at: Date.now() };
+  return { who: c.data[0] || null, about: a.data || { course:'', bio:'', avatar_path:null, cover_path:null }, listings: l.data || [], social, socialOff, joined: !jn.error && typeof jn.data === 'string' ? jn.data : null, postCount: !pc.error && pc.data != null && !Array.isArray(pc.data) ? Number(pc.data) : null, at: Date.now() };
 }
 function warmProfile(){ if (me && !profileCache.has(me)) fetchProfile(me).catch(() => {}); }
 // ---- X-style profile: same layout for everyone, different buttons and tabs ----
@@ -1415,16 +1434,33 @@ function openBellSheet(person, name, opener){
   sheetKeys(root, closeUserMenu); swipeClose(grab, closeUserMenu); (items.find(b => b.getAttribute('aria-checked') === 'true') || items[0]).focus({ preventScroll: true });
 }
 
+// ---- X-style sticky header: transparent over the banner, glass with name + post count once you scroll past it ----
+function kfmt(n){ n = Number(n) || 0; if (n < 1000) return String(n); if (n < 10000) return (Math.floor(n / 100) / 10).toString().replace(/\.0$/, '') + 'K'; if (n < 1e6) return Math.floor(n / 1000) + 'K'; return (Math.floor(n / 1e5) / 10).toString().replace(/\.0$/, '') + 'M'; }
+let profHeadOn = false, profHeadTick = false;
+function profHeadUpdate(){
+  const h = $('pHead'), c = document.querySelector('#detail .cover'); if (!h || !c || !document.body.classList.contains('inprof')) return;
+  const on = scrollY > Math.max(20, c.offsetHeight - 56 - 8);
+  if (on !== profHeadOn) { profHeadOn = on; h.classList.toggle('scrolled', on); }
+}
+addEventListener('scroll', () => { if (profHeadTick) return; profHeadTick = true; requestAnimationFrame(() => { profHeadTick = false; profHeadUpdate(); }); }, { passive: true });
+function buildProfHead(person, d, self, nav, so){
+  const h = $('pHead');
+  const gbtn = (ic, label, fn) => { const b = el('button'); b.type = 'button'; b.className = 'glass-icon-btn'; b.setAttribute('aria-label', label); b.innerHTML = svgi(ICON[ic]); b.onclick = () => fn(b); return b; };
+  const left = self ? gbtn('menu', 'Open menu', openDrawer) : gbtn('back', nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings', nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); });
+  const mid = el('div'); mid.className = 'header-center';
+  if (d) { const t = el('h2', d.who.full_name); mid.append(t); if (d.postCount != null) mid.append(el('span', kfmt(d.postCount) + (d.postCount === 1 ? ' post' : ' posts'))); }
+  const right = el('div'); right.className = 'header-right-actions';
+  const sb = gbtn('search', 'Search students', () => openSearch('')); sb.classList.add('hs-search'); right.append(sb);
+  if (d && !self) {
+    if (so) { const f = followButton(person, d.who.full_name, 'pfollow'); f.classList.add('hs-follow'); right.append(f); }
+    right.append(gbtn('dots', 'More actions', b => openUserMenu(person, d.who.full_name, b)));
+  }
+  h.replaceChildren(left, mid, right); h.classList.remove('scrolled'); profHeadOn = false; profHeadUpdate();
+}
+
 function drawProfile(person, d, nav, first){
   const self = person === me, y = scrollY, root = el('div'); root.className = 'prof';
   const gbtn = (ic, label, fn) => { const b = el('button'); b.type = 'button'; b.className = 'glass-icon-btn'; b.setAttribute('aria-label', label); b.innerHTML = svgi(ICON[ic]); b.onclick = () => fn(b); return b; };
-  // floating bar over the banner (the global header is hidden on profile pages)
-  const bar = el('div'); bar.className = 'x-profile-header'; const right = el('div'); right.className = 'header-right-actions';
-  if (self) bar.append(gbtn('menu', 'Open menu', openDrawer));
-  else bar.append(gbtn('back', nav.ret ? nav.ret.label : nav.fromChat ? 'Back to chat' : 'Back to listings', nav.ret ? nav.ret.go : nav.fromChat ? () => openThread(nav.fromChat) : () => { say(''); show('market'); loadListings(); }));
-  right.append(gbtn('search', 'Search students', () => openSearch('')));
-  if (d && !self) right.append(gbtn('dots', 'More actions', b => openUserMenu(person, d.who.full_name, b)));
-  bar.append(right);
   const cover = el('div'); cover.className = 'cover' + (d ? '' : ' sk');
   if (d && d.about.cover_path) cover.append(picture(d.about.cover_path, ''));
   const top = el('div'); top.className = 'ptop';
@@ -1454,16 +1490,17 @@ function drawProfile(person, d, nav, first){
     const uni = el('p', d.who.university); uni.className = 'muted'; info.append(uni);
     if (!d.who.verified) { const vs = el('p', 'Not verified'); vs.className = 'muted sm'; info.append(vs); }
     if (d.about.course) { const c = el('p', 'Course: ' + d.about.course); c.className = 'muted'; info.append(c); }
-    const jn = el('p'); jn.className = 'pjoined'; jn.hidden = true; info.append(jn);
-    db.rpc('profile_joined', { person }).then(r => { const t = !r.error && r.data ? new Date(r.data) : null; if (t && !isNaN(t) && jn.isConnected) { jn.innerHTML = svgi(ICON.cal); jn.append(el('span', 'Joined ' + t.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }))); jn.hidden = false; } }).catch(() => {});
+    const jt = d.joined ? new Date(d.joined) : null;
+    if (jt && !isNaN(jt)) { const jn = el('p'); jn.className = 'pjoined'; jn.innerHTML = svgi(ICON.cal); jn.append(el('span', 'Joined ' + jt.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }))); info.append(jn); }
     if (so) { const g = el('div'); g.className = 'social-graph'; g.dataset.p = person; g.innerHTML = '<span><strong data-k="following">0</strong> Following</span><span><strong data-k="followers">0</strong> <span data-l="followers">Followers</span></span>'; fcounts(g); info.append(g); }
     else if (self && d.socialOff) { const n = el('p', 'Usernames, followers and search need one database update. Run follows.sql in Supabase.'); n.className = 'muted sm'; info.append(n); }
   }
-  root.append(bar, cover, top, info);
+  root.append(cover, top, info);
   let tabs = null;
   if (d) { profBack = () => { backTo = nav.ret; openProfile(person); }; tabs = profileTabs(person, d, self); root.append(tabs.bar, tabs.panel); }
   else { const grid = el('div'); grid.className = 'grid'; grid.append(skelItem(), skelItem()); root.append(grid); }
   $('detail').replaceChildren(root); show('detail'); if (first) { say(''); scrollTo(0, 0); } else scrollTo(0, y);
+  buildProfHead(person, d, self, nav, so);
   if (tabs) tabs.init();
 }
 async function openProfile(person){
@@ -1476,7 +1513,7 @@ async function openProfile(person){
     const fresh = await fetchProfile(person);
     if (run !== profileRun) return;
     if (!fresh.who) { if (!cached) say('This profile is not available.'); return; }
-    if (!cached || JSON.stringify(cached) !== JSON.stringify(fresh)) drawProfile(person, fresh, nav, false);
+    if (!cached || JSON.stringify({ ...cached, at: 0 }) !== JSON.stringify({ ...fresh, at: 0 })) drawProfile(person, fresh, nav, false);
   } catch (e) {
     if (run !== profileRun || cached) return;
     const box = el('div'); box.className = 'pad'; box.append(Object.assign(el('p', 'We could not load this profile. Check your connection and try again.'), { className:'muted' }), button('Try again', () => openProfile(person)));
@@ -2514,6 +2551,7 @@ function postCard(g, p, ctx){
   const c = el('article'); c.className = 'post'; c.dataset.post = p.id;
   const main = el('div'); main.className = 'main';
   const nm = el('button', p.author_name); nm.type = 'button'; nm.className = 'nm';
+  nm.addEventListener('pointerdown', () => { if (p.author && !profileCache.has(p.author)) fetchProfile(p.author).catch(() => {}); }, { passive: true });
   nm.onclick = () => { backTo = ctx === 'profile' ? { label: 'Back to profile', go: profBack } : ctx === 'home' ? { label: 'Back to home', go: openHome } : { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
   const stamp = el('span', '· ' + ago(p.created_at)); stamp.className = 'ago'; stamp.title = when(p.created_at);
   const head = el('div'); head.className = 'ph'; head.append(nm, ...(p.verified ? [tickEl()] : []), stamp);
