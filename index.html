@@ -707,7 +707,7 @@ body.inpost header{display:none}body.inpost main{padding-top:0;padding-bottom:0}
 #postPage,#bookmarksPage{margin:0 -16px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 #postPage:not([hidden]){display:flex;flex-direction:column;min-height:100dvh}
 #bookmarksPage article.post{margin:0;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
-.pdtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;min-height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border-bottom:1px solid var(--line)}
+.pdtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;min-height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .pdtop h2{margin:0;padding:0;font-size:20px;font-weight:800}
 .pdtop .round0{margin:0}
 .pd{flex:1;padding:12px 16px 16px}
@@ -729,7 +729,7 @@ body.inpost header{display:none}body.inpost main{padding-top:0;padding-bottom:0}
 .tcacts{display:flex;gap:18px}
 .tkids{margin-left:15px;padding-left:25px;border-left:2px solid var(--line)}
 .tkids.flat{margin-left:0;padding-left:0;border-left:0}
-.pdcomp{position:sticky;bottom:0;margin-top:auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border-top:1px solid var(--line)}
+.pdcomp{position:sticky;bottom:0;margin-top:auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .rchip{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px;color:var(--soft);font-size:13px}
 .rchip .x{width:32px;min-height:32px;margin:0;padding:0;background:none;box-shadow:none;color:var(--soft)}
 :root{--pillbg:#0F1419;--pillfg:#fff}
@@ -770,6 +770,14 @@ button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)
 .lightbox img{max-width:100%;max-height:100%;object-fit:contain}
 .lightbox .lbx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;min-height:44px;margin:0;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;display:grid;place-items:center}
 .lightbox .lbp,.lightbox .lbn{position:absolute;top:50%;width:44px;min-height:44px;margin:-22px 0 0;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;box-shadow:none}.lbp{left:8px}.lbn{right:8px}
+
+/* ===== performance round: no blur on anything that scrolls, lighter rendering of long feeds ===== */
+#homeFeed article.post,#bookmarksPage article.post,#ppanel article.post{content-visibility:auto;contain-intrinsic-size:auto 220px}
+.mgrid .mcell.sk{background-color:var(--bg-surface)}
+.vwrap{position:relative;background:#000;line-height:0}.vwrap video{display:block;width:100%;max-height:480px;aspect-ratio:16/9;object-fit:cover;background:#000}
+.mgrid.g1 .vwrap video{aspect-ratio:auto;min-height:200px;object-fit:contain}
+.vwrap .vmute{position:absolute;right:8px;bottom:8px;width:36px;min-height:36px;margin:0;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;box-shadow:none;display:grid;place-items:center}
+.vwrap .vmute svg{width:18px;height:18px}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1009,7 +1017,7 @@ function show(id){ for (const s of ['auth','signup','verify','done','market','de
   if (id !== 'thread') current = null; requestAnimationFrame(moveLens); }
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
-  sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); ptCache.clear(); ptState.person = null; msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear(); statStore.clear(); viewSeen.clear(); statQ.clear(); viewQ.clear(); postPrev = null; navReset();
+  sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); ptCache.clear(); ptState.person = null; msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear(); if (viewObs) viewObs.disconnect(); if (vidObs) vidObs.disconnect(); statStore.clear(); viewSeen.clear(); statQ.clear(); viewQ.clear(); postPrev = null; navReset();
   homeSeen.clear(); closeSearch(true); sCache.clear(); fstore.clear(); mineFollowing = null; closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
@@ -2764,7 +2772,7 @@ function postCard(g, p, ctx){
   const body = el('p', p.body); body.className = 'body'; body.tabIndex = 0; body.setAttribute('role', 'link'); body.setAttribute('aria-label', 'Open post by ' + p.author_name);
   const open = focus => openPostPage(p.id, ctx, focus);
   body.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); open(); } };
-  c.onclick = e => { if (e.target.closest('button,a,input,textarea,video,.pmenu,.pa,.face,.xhost')) return; const sel = getSelection(); if (sel && String(sel)) return; open(); };
+  c.onclick = e => { if (e.target.closest('button,a,input,textarea,.pmenu,.pa,.face')) return; const sel = getSelection(); if (sel && String(sel)) return; open(); };
   const eng = engagement(p), s = stat(p.id);
   const acts = engagementBar(p, eng, { onReply: () => open(true), onDraw: () => { hd.textContent = s.handle ? '@' + s.handle : ''; } });
   const un1 = eng.watch(() => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) return un1(); acts.draw(); });
@@ -2774,7 +2782,7 @@ function postCard(g, p, ctx){
   if (ctx === 'home' && p.reposted_by_name) { const rl = el('div'); rl.className = 'rpline'; rl.innerHTML = svgi(ICON.repeat); rl.append(el('span', (p.reposted_by === me ? 'You' : p.reposted_by_name) + ' reposted')); main.append(rl); }
   main.append(head);
   if (ctx === 'home' && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = e => { e.stopPropagation(); openGroup(p.community_id, undefined, openHome); }; main.append(ct); }
-  main.append(body, extrasHost(p.id), acts, menu);
+  main.append(body, extrasHost(p.id, true), acts, menu);
   c.append(face(p.author_name, p.author), main);
   statWant(p.id); if (viewObs) viewObs.observe(c);
   return c;
@@ -2948,17 +2956,39 @@ function openLightbox(urls, i){
   root.onclick = e => { if (e.target === root) close(); };
   document.addEventListener('keydown', key); draw(); document.body.append(root); x.focus({ preventScroll: true });
 }
-function mediaGrid(list){
+const vidSaver = () => { const c = navigator.connection; return !!(c && c.saveData); };
+let vidNow = null;
+const vidObs = 'IntersectionObserver' in window ? new IntersectionObserver(list => {
+  for (const en of list) {
+    const v = en.target; if (!v.isConnected) { vidObs.unobserve(v); continue; }
+    const ok = en.isIntersecting && (en.intersectionRatio >= .5 || en.intersectionRect.height >= innerHeight * .5);
+    if (ok && !vidSaver()) {
+      if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src;
+      if (vidNow && vidNow !== v) vidNow.pause();
+      vidNow = v; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
+    } else { v.pause(); if (vidNow === v) vidNow = null; }
+  }
+}, { threshold: [0, .25, .5, .75, 1] }) : null;
+document.addEventListener('visibilitychange', () => { if (document.hidden) document.querySelectorAll('video.fv').forEach(v => v.pause()); });
+// Photos in the feed use the small copy (poster_path); the viewer and the post page use the full one.
+function mediaGrid(list, feed){
   const n = list.length, g = el('div'); g.className = 'mgrid g' + n;
   list.forEach((m, i) => {
     if (m.kind === 'video') {
-      const v = el('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.setAttribute('playsinline', ''); v.src = pmUrl(m.path); if (m.poster_path) v.poster = pmUrl(m.poster_path);
-      v.setAttribute('aria-label', 'Video'); g.append(v);
+      const w = el('div'); w.className = 'vwrap';
+      const v = el('video'); v.className = 'fv'; v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = 'none';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Video'); v.dataset.src = pmUrl(m.path); if (m.poster_path) v.poster = pmUrl(m.poster_path);
+      if (!feed) v.controls = true;
+      const mb = el('button'); mb.type = 'button'; mb.className = 'vmute'; mb.setAttribute('aria-label', 'Unmute'); mb.setAttribute('aria-pressed', 'false'); mb.innerHTML = svgi(ICON.vx);
+      mb.onclick = e => { e.stopPropagation(); v.muted = !v.muted; mb.setAttribute('aria-pressed', String(!v.muted)); mb.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute'); mb.innerHTML = svgi(v.muted ? ICON.vx : ICON.vo); };
+      w.append(v, mb); g.append(w); if (vidObs) vidObs.observe(v);
     } else {
-      const b = el('button'); b.type = 'button'; b.className = 'mcell'; b.setAttribute('aria-label', 'Open photo ' + (i + 1) + ' of ' + n);
-      const im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = pmUrl(m.path); b.append(im);
-      if (n === 1 && m.width && m.height) b.style.aspectRatio = String(Math.min(Math.max(m.width / m.height, 0.8), 1.91));
-      b.onclick = e => { e.stopPropagation(); openLightbox(list.filter(x => x.kind === 'image').map(x => pmUrl(x.path)), list.filter(x => x.kind === 'image').indexOf(m)); };
+      const b = el('button'); b.type = 'button'; b.className = 'mcell sk'; b.setAttribute('aria-label', 'Open photo ' + (i + 1) + ' of ' + n);
+      const im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.onload = im.onerror = () => b.classList.remove('sk');
+      im.src = pmUrl(feed && m.poster_path ? m.poster_path : m.path); b.append(im);
+      if (m.width && m.height) { if (n === 1) b.style.aspectRatio = String(Math.min(Math.max(m.width / m.height, 0.8), 1.91)); im.width = m.width; im.height = m.height; }
+      const imgs = list.filter(x => x.kind === 'image');
+      b.onclick = e => { e.stopPropagation(); openLightbox(imgs.map(x => pmUrl(x.path)), imgs.indexOf(m)); };
       g.append(b);
     }
   });
@@ -2989,11 +3019,11 @@ function pollNode(id, poll, redraw){
   const foot = el('div'); foot.className = 'pfoot'; foot.textContent = total + (total === 1 ? ' vote' : ' votes') + ' · ' + leftText(poll.ends_at); box.append(foot);
   return box;
 }
-function extrasHost(id){
+function extrasHost(id, feed){
   const host = el('div'), x = xget(id); host.className = 'xhost';
   const draw = () => {
     if (host.isConnected) host.dataset.seen = '1'; else if (host.dataset.seen) { x.subs.delete(draw); return; }
-    const kids = []; if (x.media.length) kids.push(mediaGrid(x.media)); if (x.poll) kids.push(pollNode(id, x.poll, draw));
+    const kids = []; if (x.media.length) kids.push(mediaGrid(x.media, feed)); if (x.poll) kids.push(pollNode(id, x.poll, draw));
     host.replaceChildren(...kids); host.hidden = !kids.length;
   };
   x.subs.add(draw); host.hidden = true; draw(); return host;
@@ -3066,14 +3096,19 @@ function addFiles(files){
 }
 function videoPoster(file){
   return new Promise(res => {
-    const v = document.createElement('video'), u = URL.createObjectURL(file); let done = false;
+    const v = document.createElement('video'), u = URL.createObjectURL(file); let done = false, tries = 0, times = [];
     const fin = out => { if (done) return; done = true; URL.revokeObjectURL(u); res(out); };
-    v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.src = u; setTimeout(() => fin(null), 6000);
+    v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = u; setTimeout(() => fin(null), 8000);
     v.onerror = () => fin(null);
-    v.onloadedmetadata = () => { v.currentTime = Math.min(0.5, (v.duration || 1) / 2); };
+    v.onloadedmetadata = () => { const d = v.duration || 1; times = [Math.min(1, d * .1), d * .3, d * .6, 0]; v.currentTime = times[0]; };
     v.onseeked = () => {
       const k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight, 1)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(v.videoWidth * k)); c.height = Math.max(1, Math.round(v.videoHeight * k));
-      try { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => fin(b ? { blob: b, w: v.videoWidth, h: v.videoHeight } : null), 'image/jpeg', .8); } catch { fin(null); }
+      try {
+        const x = c.getContext('2d'); x.drawImage(v, 0, 0, c.width, c.height);
+        const d = x.getImageData(0, 0, c.width, c.height).data; let sum = 0, cnt = 0; for (let i = 0; i < d.length; i += 4 * 97) { sum += d[i] + d[i + 1] + d[i + 2]; cnt++; }
+        if (sum / (cnt * 3) < 12 && ++tries < times.length) { v.currentTime = times[tries]; return; }
+        c.toBlob(b => fin(b ? { blob: b, w: v.videoWidth, h: v.videoHeight } : null), 'image/jpeg', .8);
+      } catch { fin(null); }
     };
   });
 }
@@ -3107,7 +3142,7 @@ async function richSubmit(){
     if (cFiles.length) {
       const jobs = [];
       for (const f of cFiles) {
-        if (f.kind === 'image') { const b = await shrink(f.file, true, 1600); const [w, h] = await imgSize(b); jobs.push({ kind: 'image', blob: b, w, h }); }
+        if (f.kind === 'image') { const b = await shrink(f.file, true, 1600), t = await shrink(f.file, true, 960); const [w, h] = await imgSize(b); jobs.push({ kind: 'image', blob: b, poster: t, w, h, thumb: true }); }
         else { const pst = await videoPoster(f.file); jobs.push({ kind: 'video', blob: f.file, poster: pst && pst.blob, w: pst ? pst.w : 0, h: pst ? pst.h : 0 }); }
       }
       const total = jobs.reduce((s, j) => s + j.blob.size + (j.poster ? j.poster.size : 0), 0) || 1; let done = 0;
@@ -3118,7 +3153,7 @@ async function richSubmit(){
         n++; const base = me + '/' + crypto.randomUUID();
         const upl = async (path, blob) => { const before = done; await xhrUpload(path, blob, loaded => { const p = Math.min(100, Math.round((before + loaded) * 100 / total)); fill.style.width = p + '%'; txt.textContent = 'Uploading ' + n + ' of ' + jobs.length + ' · ' + p + '%'; prog.setAttribute('aria-valuenow', String(p)); }); done += blob.size; uploaded.push(path); };
         const path = base + '.' + ext(j.blob); await upl(path, j.blob);
-        let poster = null; if (j.poster) { poster = base + '-poster.jpg'; await upl(poster, j.poster); }
+        let poster = null; if (j.poster) { poster = base + (j.thumb ? '-t.' + ext(j.poster) : '-poster.jpg'); await upl(poster, j.poster); }
         media.push({ kind: j.kind, path, poster_path: poster, width: j.w || null, height: j.h || null });
       }
       txt.textContent = 'Posting…';
@@ -3155,6 +3190,7 @@ async function loadPostReports(){
 
 
 const ICON = {
+  vx:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>', vo:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
   pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   bars:'<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
   menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', plus:'<path d="M5 12h14M12 5v14"/>', cal:'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>', msgc:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
