@@ -737,6 +737,39 @@ body.inpost header{display:none}body.inpost main{padding-top:0;padding-bottom:0}
 :root[data-theme="dark"]{--pillbg:#EDF5F1;--pillfg:#0C1511}
 button.fpill{width:auto;min-height:28px;margin:0 0 0 4px;padding:0 14px;border:1px solid var(--pillbg);border-radius:999px;background:var(--pillbg);color:var(--pillfg);font-size:14px;font-weight:700;box-shadow:none;flex:none}
 button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)}
+/* ===== round 2: + sheet, composer media/poll, media grid, polls ===== */
+.asheet .atext{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.asheet .atext small{color:var(--soft);font-weight:400;font-size:13px}
+.ptools{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--soft);font-size:13px}.ptools[hidden]{display:none}
+#pAdd{width:44px;min-height:44px;padding:0;margin:0;display:inline-grid;place-items:center;color:var(--link)}#pAdd:disabled{opacity:.4}
+#pAdd::before{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='18' x='3' y='3' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21'/%3E%3C/svg%3E") center/contain no-repeat}
+.pmedia{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.pmedia[hidden]{display:none}
+.mprev{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg-surface)}.mprev img,.mprev video{width:100%;height:100%;object-fit:cover;display:block}
+.mprev .mx{position:absolute;top:6px;right:6px;width:32px;min-height:32px;margin:0;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:20px;line-height:1;box-shadow:none}
+.pprog{margin-top:12px}.pprog[hidden]{display:none}.pprog .bar{height:6px;border-radius:999px;background:var(--bg-surface);overflow:hidden}.pprog .bar i{display:block;height:100%;width:0;background:var(--link);transition:width .15s linear}.pprog small{display:block;margin-top:6px;color:var(--soft)}
+#pPoll{margin-top:4px}#pPoll[hidden]{display:none}.popt{position:relative}.popt .popx{position:absolute;right:6px;top:6px;width:36px;min-height:36px;margin:0;padding:0;background:none;box-shadow:none;color:var(--soft);font-size:20px}
+.padd{margin:8px 0 0;padding:0}.plen{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;color:var(--soft);font-size:14px}.plen select{min-height:40px;padding:0 12px;border:0;border-radius:12px;background:var(--bg-surface);color:var(--text-primary);font-size:16px}
+.xhost{margin:10px 0 2px}.xhost[hidden]{display:none}
+.mgrid{display:grid;gap:2px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--line)}
+.mgrid .mcell{display:block;width:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:var(--bg-surface);box-shadow:none;cursor:zoom-in}
+.mgrid img{display:block;width:100%;height:100%;object-fit:cover}
+.mgrid.g1{display:block}.mgrid.g1 .mcell{aspect-ratio:4/3;max-height:480px}
+.mgrid.g1 video{display:block;width:100%;max-height:480px;background:#000}
+.mgrid.g2{grid-template-columns:1fr 1fr;aspect-ratio:16/9}
+.mgrid.g3{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:16/9}.mgrid.g3 .mcell:first-child{grid-row:1/3}
+.mgrid.g4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:16/9}
+.poll{display:flex;flex-direction:column;gap:8px}
+.popt-btn{width:100%;min-height:44px;margin:0;padding:0 16px;border:1.5px solid var(--link);border-radius:12px;background:transparent;color:var(--link);font-weight:700;box-shadow:none}
+.popt-btn:disabled{opacity:.6}.popt-btn.pend{background:color-mix(in srgb,var(--link) 14%,transparent)}
+.prow{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;overflow:hidden;background:var(--bg-surface)}
+.prow i{position:absolute;left:0;top:0;bottom:0;background:color-mix(in srgb,var(--link) 22%,transparent);transition:width .3s}
+.prow.mine i{background:color-mix(in srgb,var(--link) 38%,transparent)}
+.prow .pl{position:relative;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prow.mine .pl{font-weight:700}
+.prow b{position:relative;font-variant-numeric:tabular-nums}.prow .pck{position:relative;display:grid;place-items:center;color:var(--link)}.prow .pck svg{width:16px;height:16px}
+.pfoot{color:var(--soft);font-size:13px}
+.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.92)}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lightbox .lbx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:44px;min-height:44px;margin:0;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;box-shadow:none;display:grid;place-items:center}
+.lightbox .lbp,.lightbox .lbn{position:absolute;top:50%;width:44px;min-height:44px;margin:-22px 0 0;padding:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;box-shadow:none}.lbp{left:8px}.lbn{right:8px}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -839,6 +872,9 @@ button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)
 <form id="postForm" class="cpanel" novalidate><div class="grab" aria-hidden="true"></div><h3 id="pTitle">New post</h3>
 <label for="pWhere" class="vh">Post to</label><select id="pWhere"></select>
 <div class="fl"><textarea id="pBody" rows="4" maxlength="500" placeholder=" "></textarea><label for="pBody">What’s on your mind?</label><span class="cnt" id="pCnt" hidden aria-live="polite"></span></div>
+<div id="pPoll" hidden></div><div id="pMedia" class="pmedia" hidden></div>
+<div id="pProg" class="pprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress" hidden><div class="bar"><i></i></div><small></small></div>
+<div id="pTools" class="ptools"><button type="button" id="pAdd" class="tx" aria-label="Add photos or video"></button><span id="pHint" aria-live="polite"></span></div><input type="file" id="pFile" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden>
 <p id="pErr" class="err" role="alert"></p>
 <div class="sact"><button type="button" class="tx" id="pCancel">Cancel</button><button type="submit" class="gbtn" id="pPost">Post</button></div></form></div>
 <div id="cSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden><div class="scrim"></div>
@@ -1799,9 +1835,9 @@ $('deleteBtn').onclick = async () => {
   if (!confirm('Delete your account, photos and listings for good?')) return;
   say('Deleting...');
   const { data:{ user } } = await db.auth.getUser();
-  for (const bucket of ['student-ids', 'listing-photos']) {
+  for (const bucket of ['student-ids', 'listing-photos', 'post-media']) {
     const files = await db.storage.from(bucket).list(user.id, { limit: 1000 });
-    if (files.error) return say(files.error.message);
+    if (files.error) { if (bucket === 'post-media') continue; return say(files.error.message); }
     if (files.data.length) {
       const { error } = await db.storage.from(bucket).remove(files.data.map(f => user.id + '/' + f.name));
       if (error) return say(error.message);
@@ -2454,12 +2490,13 @@ async function openPost(){
   const sel = $('pWhere'); sel.replaceChildren(Object.assign(el('option', 'Whole campus'), { value:'campus' }), ...groupRows.filter(g => g.name.toLowerCase() !== 'campus feed').map(g => Object.assign(el('option', g.name), { value:String(g.id) })));
   $('pSheet').hidden = false; $('pBody').focus({ preventScroll:true });
 }
-function closePost(){ if ($('pPost').disabled) return; $('pSheet').hidden = true; if (pOpener && pOpener.isConnected) pOpener.focus({ preventScroll:true }); }
-$('postFab').onclick = openPost; $('pCancel').onclick = closePost; $('pSheet').querySelector('.scrim').onclick = closePost;
+function closePost(){ if ($('pPost').disabled) return; cReset(); $('pSheet').hidden = true; if (pOpener && pOpener.isConnected) pOpener.focus({ preventScroll:true }); }
+$('postFab').onclick = () => openCreateMenu($('postFab')); $('pCancel').onclick = closePost; $('pSheet').querySelector('.scrim').onclick = closePost;
 sheetKeys($('pSheet'), closePost); swipeClose($('pSheet').querySelector('.grab'), closePost);
 $('pBody').oninput = () => { const n = $('pBody').value.length; $('pCnt').textContent = (500 - n) + ' left'; $('pCnt').hidden = n < 400; };
 $('postForm').onsubmit = async e => {
   e.preventDefault(); const btn = $('pPost'); if (btn.disabled) return;
+  if (cMode === 'poll' || cFiles.length) return richSubmit();
   const body = $('pBody').value.trim(); if (!body) { $('pErr').textContent = 'Write something first.'; return; }
   btn.disabled = true; btn.textContent = 'Posting…'; $('pErr').textContent = '';
   const where = $('pWhere').value;
@@ -2624,6 +2661,7 @@ function statWant(id){ if (stat(id).known || statQ.has(id)) return; statQ.add(id
 async function statFlush(ids){
   ids = ids || [...statQ]; statQ.clear(); const gen = sessionGen;
   for (let i = 0; i < ids.length; i += 60) {
+    extrasLoad(ids.slice(i, i + 60));
     const r = await db.rpc('post_stats', { ids: ids.slice(i, i + 60) });
     if (gen !== sessionGen) return; if (r.error || !Array.isArray(r.data)) continue; r.data.forEach(statApply);
   }
@@ -2669,7 +2707,9 @@ function postMenu(p, gone){
     const d = el('button', 'Delete post'); d.type = 'button'; d.className = 'tx danger';
     d.onclick = async () => {
       if (!confirm('Delete this post?')) return;
+      const xs = xStore.get(p.id), files = xs ? xs.media.flatMap(m => [m.path, m.poster_path]).filter(Boolean) : [];
       const r = await db.from('posts').delete().eq('id', p.id).select(); if (r.error) return say(r.error.message);
+      if (files.length) db.storage.from('post-media').remove(files);
       document.querySelectorAll('article.post[data-post="' + p.id + '"]').forEach(x => x.remove()); if (gone) gone();
     }; menu.append(d);
   } else {
@@ -2724,7 +2764,7 @@ function postCard(g, p, ctx){
   const body = el('p', p.body); body.className = 'body'; body.tabIndex = 0; body.setAttribute('role', 'link'); body.setAttribute('aria-label', 'Open post by ' + p.author_name);
   const open = focus => openPostPage(p.id, ctx, focus);
   body.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); open(); } };
-  c.onclick = e => { if (e.target.closest('button,a,input,textarea,.pmenu,.pa,.face')) return; const sel = getSelection(); if (sel && String(sel)) return; open(); };
+  c.onclick = e => { if (e.target.closest('button,a,input,textarea,video,.pmenu,.pa,.face,.xhost')) return; const sel = getSelection(); if (sel && String(sel)) return; open(); };
   const eng = engagement(p), s = stat(p.id);
   const acts = engagementBar(p, eng, { onReply: () => open(true), onDraw: () => { hd.textContent = s.handle ? '@' + s.handle : ''; } });
   const un1 = eng.watch(() => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) return un1(); acts.draw(); });
@@ -2734,7 +2774,7 @@ function postCard(g, p, ctx){
   if (ctx === 'home' && p.reposted_by_name) { const rl = el('div'); rl.className = 'rpline'; rl.innerHTML = svgi(ICON.repeat); rl.append(el('span', (p.reposted_by === me ? 'You' : p.reposted_by_name) + ' reposted')); main.append(rl); }
   main.append(head);
   if (ctx === 'home' && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = e => { e.stopPropagation(); openGroup(p.community_id, undefined, openHome); }; main.append(ct); }
-  main.append(body, acts, menu);
+  main.append(body, extrasHost(p.id), acts, menu);
   c.append(face(p.author_name, p.author), main);
   statWant(p.id); if (viewObs) viewObs.observe(c);
   return c;
@@ -2857,7 +2897,7 @@ async function openPostPage(id, from, focus, keep){
     inp.value = ''; say(''); setReply(null); await loadTree();
   };
   page.replaceChildren(top, Object.assign(el('div'), { className: 'pd' }), comp);
-  const pd = page.querySelector('.pd'); pd.append(head, menu, body, meta, counts, bar, thread);
+  const pd = page.querySelector('.pd'); pd.append(head, menu, body, extrasHost(id), meta, counts, bar, thread); extrasLoad([id]);
   dressFaces(page); loadTree(); viewMark(id, null);
   if (focus) setTimeout(() => inp.focus({ preventScroll: true }), 50);
 }
@@ -2880,6 +2920,223 @@ async function loadBookmarks(list, before){
   dressFaces(list);
 }
 
+// ===== Round 2: + sheet, composer with photos/video and polls, media grid, poll voting =====
+const pmUrl = path => db.storage.from('post-media').getPublicUrl(path).data.publicUrl;
+const xStore = new Map(); // post id -> { media: [], poll: null, known, subs }
+function xget(id){ let x = xStore.get(id); if (!x) { x = { media: [], poll: null, known: false, subs: new Set() }; xStore.set(id, x); } return x; }
+async function extrasLoad(ids){
+  ids = ids.filter(id => !xget(id).known); if (!ids.length) return; ids.forEach(id => { xget(id).known = true; });
+  const gen = sessionGen;
+  const [m, pl] = await Promise.all([
+    db.from('post_media').select('post_id,kind,path,poster_path,position,width,height').in('post_id', ids).order('position'),
+    db.rpc('poll_info', { ids })
+  ]);
+  if (gen !== sessionGen) return;
+  if (m.data) for (const r of m.data) xget(r.post_id).media.push(r);
+  if (pl.data) for (const r of pl.data) xget(r.post_id).poll = r;
+  ids.forEach(id => { const x = xget(id); if (x.media.length || x.poll) x.subs.forEach(f => f()); });
+}
+const leftText = iso => { const ms = new Date(iso) - Date.now(); if (ms <= 0) return 'Final results'; const m = Math.ceil(ms / 60000); if (m < 60) return m + 'm left'; const h = Math.ceil(m / 60); return h < 24 ? h + 'h left' : Math.ceil(h / 24) + 'd left'; };
+function openLightbox(urls, i){
+  const root = el('div'); root.className = 'lightbox'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Photo viewer');
+  const img = el('img'); img.alt = ''; const draw = () => { img.src = urls[i]; img.alt = 'Photo ' + (i + 1) + ' of ' + urls.length; };
+  const close = () => { root.remove(); document.removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight' && i < urls.length - 1) { i++; draw(); } else if (e.key === 'ArrowLeft' && i > 0) { i--; draw(); } };
+  const x = button('', close, true); x.className = 'lbx'; x.setAttribute('aria-label', 'Close'); x.innerHTML = svgi(ICON.x || '<path d="M18 6 6 18M6 6l12 12"/>');
+  root.append(img, x);
+  if (urls.length > 1) for (const [d, t, c] of [[-1, '‹', 'lbp'], [1, '›', 'lbn']]) { const b = el('button', t); b.type = 'button'; b.className = c; b.setAttribute('aria-label', d < 0 ? 'Previous photo' : 'Next photo'); b.onclick = e => { e.stopPropagation(); const n = i + d; if (n >= 0 && n < urls.length) { i = n; draw(); } }; root.append(b); }
+  root.onclick = e => { if (e.target === root) close(); };
+  document.addEventListener('keydown', key); draw(); document.body.append(root); x.focus({ preventScroll: true });
+}
+function mediaGrid(list){
+  const n = list.length, g = el('div'); g.className = 'mgrid g' + n;
+  list.forEach((m, i) => {
+    if (m.kind === 'video') {
+      const v = el('video'); v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.setAttribute('playsinline', ''); v.src = pmUrl(m.path); if (m.poster_path) v.poster = pmUrl(m.poster_path);
+      v.setAttribute('aria-label', 'Video'); g.append(v);
+    } else {
+      const b = el('button'); b.type = 'button'; b.className = 'mcell'; b.setAttribute('aria-label', 'Open photo ' + (i + 1) + ' of ' + n);
+      const im = el('img'); im.loading = 'lazy'; im.decoding = 'async'; im.alt = ''; im.src = pmUrl(m.path); b.append(im);
+      if (n === 1 && m.width && m.height) b.style.aspectRatio = String(Math.min(Math.max(m.width / m.height, 0.8), 1.91));
+      b.onclick = e => { e.stopPropagation(); openLightbox(list.filter(x => x.kind === 'image').map(x => pmUrl(x.path)), list.filter(x => x.kind === 'image').indexOf(m)); };
+      g.append(b);
+    }
+  });
+  return g;
+}
+function pollNode(id, poll, redraw){
+  const box = el('div'); box.className = 'poll';
+  const ended = new Date(poll.ends_at) <= new Date(), show = !!poll.counts;
+  const total = Number(poll.total) || 0;
+  poll.options.forEach((label, i) => {
+    if (show) {
+      const n = poll.counts[i] || 0, pct = total ? Math.round(n * 100 / total) : 0;
+      const row = el('div'); row.className = 'prow' + (poll.my_vote === i ? ' mine' : ''); row.setAttribute('role', 'img'); row.setAttribute('aria-label', label + ', ' + pct + ' percent' + (poll.my_vote === i ? ', your vote' : ''));
+      const fill = el('i'); fill.style.width = pct + '%'; const t = el('span', label); t.className = 'pl'; const p = el('b', pct + '%');
+      row.append(fill, t); if (poll.my_vote === i) { const ck = el('span'); ck.className = 'pck'; ck.innerHTML = svgi('<path d="M20 6 9 17l-5-5"/>'); row.append(ck); } row.append(p); box.append(row);
+    } else {
+      const b = el('button', label); b.type = 'button'; b.className = 'popt-btn'; b.disabled = poll.pending != null || ended;
+      if (poll.pending === i) b.classList.add('pend');
+      b.onclick = async e => {
+        e.stopPropagation(); poll.pending = i; redraw();
+        const r = await db.rpc('vote_poll', { p: id, choice: i }); poll.pending = null;
+        if (r.error) { redraw(); return toast(/vote_poll|schema cache/i.test(r.error.message) ? 'Polls are not switched on yet. Run rich_posts.sql in Supabase.' : r.error.message); }
+        const row = Array.isArray(r.data) ? r.data[0] : r.data; if (row) xget(id).poll = row; redraw();
+      };
+      box.append(b);
+    }
+  });
+  const foot = el('div'); foot.className = 'pfoot'; foot.textContent = total + (total === 1 ? ' vote' : ' votes') + ' · ' + leftText(poll.ends_at); box.append(foot);
+  return box;
+}
+function extrasHost(id){
+  const host = el('div'), x = xget(id); host.className = 'xhost';
+  const draw = () => {
+    if (host.isConnected) host.dataset.seen = '1'; else if (host.dataset.seen) { x.subs.delete(draw); return; }
+    const kids = []; if (x.media.length) kids.push(mediaGrid(x.media)); if (x.poll) kids.push(pollNode(id, x.poll, draw));
+    host.replaceChildren(...kids); host.hidden = !kids.length;
+  };
+  x.subs.add(draw); host.hidden = true; draw(); return host;
+}
+
+// ---- the + sheet ----
+function openCreateMenu(opener){
+  closeUserMenu();
+  const root = el('div'); root.className = 'asheet'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Create'); root._opener = opener;
+  const scrim = el('div'); scrim.className = 'scrim'; scrim.onclick = closeUserMenu;
+  const panel = el('div'); panel.className = 'panel'; const grab = el('div'); grab.className = 'grab'; grab.setAttribute('aria-hidden', 'true');
+  const item = (ic, text, sub, fn) => { const b = el('button'); b.type = 'button'; b.className = 'aitem'; b.innerHTML = svgi(ICON[ic]); const t = el('span'); t.className = 'atext'; t.append(el('strong', text), el('small', sub)); b.append(t); b.onclick = fn; return b; };
+  const go = mode => async () => { closeUserMenu(); await openPost(); setComposerMode(mode); };
+  const cancel = el('button', 'Cancel'); cancel.type = 'button'; cancel.className = 'aitem cancel'; cancel.onclick = closeUserMenu;
+  panel.append(grab, item('pen', 'Post', 'Text, photos or a video', go('post')), item('bars', 'Poll', 'Ask your campus a question', go('poll')), cancel);
+  root.append(scrim, panel); document.body.append(root); umSheet = root; sheetKeys(root, closeUserMenu); swipeClose(grab, closeUserMenu); panel.querySelector('.aitem').focus({ preventScroll: true });
+}
+
+// ---- the composer ----
+let cMode = 'post', cFiles = [];
+const C_MAX_VIDEO = 45 * 1024 * 1024;
+function cReset(){ cFiles.forEach(f => URL.revokeObjectURL(f.url)); cFiles = []; cMode = 'post'; if ($('pProg')) $('pProg').hidden = true; }
+function setComposerMode(mode){
+  cReset(); cMode = mode;
+  $('pTitle').textContent = mode === 'poll' ? 'New poll' : 'New post';
+  document.querySelector('label[for=pBody]').textContent = mode === 'poll' ? 'Ask a question' : 'What’s on your mind?';
+  $('pPoll').hidden = mode !== 'poll'; $('pTools').hidden = mode === 'poll';
+  if (mode === 'poll') drawPoll(['', '']); else $('pPoll').replaceChildren();
+  drawMedia();
+}
+function drawPoll(values){
+  const box = $('pPoll'), keepDur = $('pDur') ? $('pDur').value : '72'; box.replaceChildren();
+  values.forEach((v, i) => {
+    const f = el('div'); f.className = 'fl popt'; const inp = el('input'); inp.maxLength = 60; inp.placeholder = ' '; inp.value = v; inp.id = 'pOpt' + i; inp.autocomplete = 'off';
+    const lb = el('label', 'Option ' + (i + 1) + (i < 2 ? '' : ' (optional)')); lb.htmlFor = inp.id; f.append(inp, lb);
+    if (i >= 2) { const x = button('×', () => { const vals = [...box.querySelectorAll('.popt input')].map(q => q.value); vals.splice(i, 1); drawPoll(vals); }); x.type = 'button'; x.className = 'popx'; x.setAttribute('aria-label', 'Remove option ' + (i + 1)); f.append(x); }
+    box.append(f);
+  });
+  if (values.length < 4) { const a = el('button', '+ Add option'); a.type = 'button'; a.className = 'tx padd'; a.onclick = () => { const vals = [...box.querySelectorAll('.popt input')].map(q => q.value); vals.push(''); drawPoll(vals); box.querySelector('.popt:last-of-type input')?.focus(); }; box.append(a); }
+  const sel = el('select'); sel.id = 'pDur'; sel.setAttribute('aria-label', 'Poll length');
+  [['24', '1 day'], ['72', '3 days'], ['168', '7 days']].forEach(([v, t]) => sel.append(Object.assign(el('option', t), { value: v })));
+  sel.value = keepDur || '72'; const lab = el('label', 'Poll length'); lab.className = 'plen'; lab.htmlFor = 'pDur'; lab.append(sel); box.append(lab);
+}
+function drawMedia(){
+  const box = $('pMedia'); box.replaceChildren(...cFiles.map((f, i) => {
+    const t = el('div'); t.className = 'mprev';
+    const m = f.kind === 'video' ? Object.assign(el('video'), { src: f.url, muted: true, playsInline: true, preload: 'metadata' }) : Object.assign(el('img'), { src: f.url, alt: 'Selected photo ' + (i + 1) });
+    const x = button('×', () => { URL.revokeObjectURL(f.url); cFiles.splice(i, 1); drawMedia(); }); x.type = 'button'; x.className = 'mx'; x.setAttribute('aria-label', 'Remove');
+    t.append(m, x); return t;
+  }));
+  box.hidden = !cFiles.length;
+  const vid = cFiles.some(f => f.kind === 'video'); $('pAdd').disabled = vid || cFiles.length >= 4;
+  $('pHint').textContent = vid ? '1 video' : cFiles.length ? cFiles.length + '/4 photos' : 'Up to 4 photos or 1 video';
+}
+function addFiles(files){
+  for (const f of files) {
+    const vid = f.type.startsWith('video/'), img = f.type.startsWith('image/');
+    if (!vid && !img) { toast('That file type is not supported.'); continue; }
+    if (vid) {
+      if (cFiles.length) { toast('A video cannot be mixed with photos.'); continue; }
+      if (f.size > C_MAX_VIDEO) { toast('Videos can be up to 45 MB.'); continue; }
+      cFiles.push({ file: f, kind: 'video', url: URL.createObjectURL(f) }); break;
+    }
+    if (cFiles.some(x => x.kind === 'video')) { toast('A video cannot be mixed with photos.'); continue; }
+    if (f.size > 30 * 1024 * 1024) { toast('That photo is too large.'); continue; }
+    if (cFiles.length >= 4) { toast('You can add up to 4 photos.'); break; }
+    cFiles.push({ file: f, kind: 'image', url: URL.createObjectURL(f) });
+  }
+  drawMedia();
+}
+function videoPoster(file){
+  return new Promise(res => {
+    const v = document.createElement('video'), u = URL.createObjectURL(file); let done = false;
+    const fin = out => { if (done) return; done = true; URL.revokeObjectURL(u); res(out); };
+    v.muted = true; v.playsInline = true; v.preload = 'metadata'; v.src = u; setTimeout(() => fin(null), 6000);
+    v.onerror = () => fin(null);
+    v.onloadedmetadata = () => { v.currentTime = Math.min(0.5, (v.duration || 1) / 2); };
+    v.onseeked = () => {
+      const k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight, 1)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(v.videoWidth * k)); c.height = Math.max(1, Math.round(v.videoHeight * k));
+      try { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob(b => fin(b ? { blob: b, w: v.videoWidth, h: v.videoHeight } : null), 'image/jpeg', .8); } catch { fin(null); }
+    };
+  });
+}
+function xhrUpload(path, blob, onBytes){
+  return new Promise(async (resolve, reject) => {
+    const s = (await db.auth.getSession()).data.session; if (!s) return reject(new Error('Please sign in again.'));
+    const x = new XMLHttpRequest(); x.open('POST', SUPABASE_URL + '/storage/v1/object/post-media/' + path.split('/').map(encodeURIComponent).join('/'));
+    x.setRequestHeader('Authorization', 'Bearer ' + s.access_token); x.setRequestHeader('apikey', SUPABASE_KEY);
+    x.setRequestHeader('Content-Type', blob.type || 'application/octet-stream'); x.setRequestHeader('cache-control', 'max-age=31536000');
+    x.upload.onprogress = e => { if (e.lengthComputable) onBytes(e.loaded); };
+    x.onload = () => { if (x.status >= 200 && x.status < 300) { onBytes(blob.size); resolve(); } else { let m = 'Upload failed.'; try { m = JSON.parse(x.responseText).message || m; } catch {} reject(new Error(m)); } };
+    x.onerror = () => reject(new Error('Upload failed. Check your connection and try again.')); x.ontimeout = x.onerror; x.timeout = 180000;
+    x.send(blob);
+  });
+}
+const imgSize = blob => new Promise(r => { const u = URL.createObjectURL(blob), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); r([i.naturalWidth, i.naturalHeight]); }; i.onerror = () => { URL.revokeObjectURL(u); r([0, 0]); }; i.src = u; });
+async function richSubmit(){
+  const btn = $('pPost'), err = $('pErr'), body = $('pBody').value.trim();
+  if (!body) { err.textContent = cMode === 'poll' ? 'Ask a question first.' : 'Add a caption first.'; return; }
+  let opts = null, hours = null;
+  if (cMode === 'poll') {
+    opts = [...document.querySelectorAll('#pPoll .popt input')].map(i => i.value.trim()).filter(Boolean);
+    if (opts.length < 2) { err.textContent = 'Add at least 2 options.'; return; }
+    hours = Number($('pDur').value);
+  }
+  const where = $('pWhere').value; let cid;
+  if (where === 'campus') { const g = groupRows.find(x => x.name.trim().toLowerCase() === 'campus feed'); if (!g) { err.textContent = 'Could not find your campus feed. Open Communities once, then try again.'; return; } cid = g.id; } else cid = Number(where);
+  btn.disabled = true; err.textContent = ''; btn.textContent = cFiles.length ? 'Uploading…' : 'Posting…';
+  const uploaded = [], media = [], prog = $('pProg'), fill = prog.querySelector('i'), txt = prog.querySelector('small');
+  try {
+    if (cFiles.length) {
+      const jobs = [];
+      for (const f of cFiles) {
+        if (f.kind === 'image') { const b = await shrink(f.file, true, 1600); const [w, h] = await imgSize(b); jobs.push({ kind: 'image', blob: b, w, h }); }
+        else { const pst = await videoPoster(f.file); jobs.push({ kind: 'video', blob: f.file, poster: pst && pst.blob, w: pst ? pst.w : 0, h: pst ? pst.h : 0 }); }
+      }
+      const total = jobs.reduce((s, j) => s + j.blob.size + (j.poster ? j.poster.size : 0), 0) || 1; let done = 0;
+      prog.hidden = false; fill.style.width = '0%';
+      const ext = b => b.type === 'image/webp' ? 'webp' : b.type === 'image/png' ? 'png' : b.type === 'video/quicktime' ? 'mov' : b.type === 'video/webm' ? 'webm' : b.type.startsWith('video/') ? 'mp4' : 'jpg';
+      let n = 0;
+      for (const j of jobs) {
+        n++; const base = me + '/' + crypto.randomUUID();
+        const upl = async (path, blob) => { const before = done; await xhrUpload(path, blob, loaded => { const p = Math.min(100, Math.round((before + loaded) * 100 / total)); fill.style.width = p + '%'; txt.textContent = 'Uploading ' + n + ' of ' + jobs.length + ' · ' + p + '%'; prog.setAttribute('aria-valuenow', String(p)); }); done += blob.size; uploaded.push(path); };
+        const path = base + '.' + ext(j.blob); await upl(path, j.blob);
+        let poster = null; if (j.poster) { poster = base + '-poster.jpg'; await upl(poster, j.poster); }
+        media.push({ kind: j.kind, path, poster_path: poster, width: j.w || null, height: j.h || null });
+      }
+      txt.textContent = 'Posting…';
+    }
+    const r = await db.rpc('create_rich_post', { c: cid, post_body: body, media, poll_options: opts, poll_hours: hours });
+    if (r.error) throw r.error;
+  } catch (e) {
+    if (uploaded.length) db.storage.from('post-media').remove(uploaded);
+    btn.disabled = false; btn.textContent = 'Post'; prog.hidden = true;
+    const m = e && e.message || 'Something went wrong.';
+    err.textContent = /create_rich_post|schema cache/i.test(m) ? 'Photos, video and polls are not switched on yet. Run rich_posts.sql in Supabase.' : /bucket not found|Bucket/i.test(m) ? 'Photo storage is not set up yet. Run rich_posts.sql in Supabase.' : m;
+    return;
+  }
+  btn.disabled = false; btn.textContent = 'Post'; closePost(); say('Posted.'); await loadGroups(); refreshHome();
+}
+$('pAdd').onclick = () => $('pFile').click();
+$('pFile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; addFiles(fs); };
+
 async function loadPostReports(){
   const { data, error } = await db.from('post_reports').select('id, reason, posts(id, body, author)').order('created_at').limit(20);
   if (error) return say(error.message);
@@ -2898,6 +3155,7 @@ async function loadPostReports(){
 
 
 const ICON = {
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   bars:'<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
   menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', plus:'<path d="M5 12h14M12 5v14"/>', cal:'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>', msgc:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>', ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V15"/>',
