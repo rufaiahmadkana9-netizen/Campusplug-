@@ -791,6 +791,44 @@ button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)
 .audb{display:inline-flex;align-items:center;gap:5px;margin:2px 0 4px;font-size:12px;color:var(--soft)}.audb[hidden]{display:none}.audb svg{width:13px;height:13px}
 .mn.on{all:unset;display:inline;font:inherit;color:var(--accent);cursor:pointer}.mn.on:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 .mn.on:hover{text-decoration:underline}
+
+/* ===== CampusPlug Live ===== */
+.liverow{display:flex;gap:10px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.liverow::-webkit-scrollbar{display:none}.liverow[hidden]{display:none}
+.livecard{all:unset;box-sizing:border-box;position:relative;flex:0 0 118px;height:168px;border-radius:16px;overflow:hidden;background:#12261c;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;gap:1px}
+.livecard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.livecard .lcbg{position:absolute;inset:0;z-index:0}.livecard .lcbg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}.livecard .lcbg .face{width:100%;height:100%;border-radius:0;font-size:44px;display:flex;align-items:center;justify-content:center}
+.livecard::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 62%)}
+.livecard>*:not(.lcbg){position:relative;z-index:2}.livecard .livepill{position:absolute;top:8px;left:8px}.livecard .lcv{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.5);font-size:11px}.livecard .lcv svg{width:11px;height:11px}
+.livecard strong{font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.livecard small{font-size:11px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livepill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:#e5232d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em}
+.livepill.pulse{animation:lvpulse 1.6s ease-in-out infinite}@keyframes lvpulse{50%{opacity:.6}}
+.livepg{position:fixed;inset:0;z-index:65;background:#000;color:#fff;overflow:hidden;font-family:inherit}
+body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(safe-area-inset-top))}
+.livevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}.livevid.mirror{transform:scaleX(-1)}
+.livestage{position:absolute;inset:0}
+.livewait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,.8);text-align:center;padding:24px}.livewait[hidden]{display:none}
+.livetop{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0))}
+.livewho{display:flex;align-items:center;gap:8px;min-width:0}.livewho .face{width:34px;height:34px;font-size:15px;flex:none}
+.livecnt,.livetimer{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.45);font-size:13px}.livecnt svg{width:14px;height:14px}.livetimer[hidden]{display:none}
+.lvb{all:unset;box-sizing:border-box;flex:none;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(30,30,30,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;cursor:pointer}
+.lvb svg{width:22px;height:22px}.lvb.off{background:rgba(255,255,255,.92);color:#111}.lvb.heart{color:#ff4d6a}.lvb:focus-visible,.livego:focus-visible,.liveunmute:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.livectl{position:absolute;z-index:3;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:16px}
+.livepanel{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:10px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.35) 80%,rgba(0,0,0,0))}
+.livepanel input,.livepanel select{all:unset;box-sizing:border-box;width:100%;min-height:46px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:16px}
+.livepanel select option{color:#111}.livepanel input::placeholder{color:rgba(255,255,255,.65)}
+.liverow2{display:flex;justify-content:center;gap:16px}
+.livemsg{margin:0;min-height:0;font-size:14px;color:#ffb4b4;text-align:center}.livemsg:empty{display:none}
+.livego{all:unset;box-sizing:border-box;width:100%;min-height:52px;border-radius:26px;background:#e5232d;color:#fff;font-size:17px;font-weight:800;text-align:center;cursor:pointer}.livego:disabled{opacity:.5;cursor:default}
+.livechat{position:absolute;z-index:2;left:12px;right:84px;bottom:calc(86px + env(safe-area-inset-bottom));max-height:34%;margin:0;padding:0;list-style:none;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%);mask-image:linear-gradient(to bottom,transparent,#000 35%)}
+.livechat li{margin:3px 0;padding:5px 10px;border-radius:12px;background:rgba(0,0,0,.38);font-size:14px;line-height:1.3;width:fit-content;max-width:100%;overflow-wrap:anywhere}.livechat strong{margin-right:2px}
+.livebar{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.livebar input{all:unset;box-sizing:border-box;flex:1;min-width:0;min-height:44px;padding:0 14px;border-radius:22px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:16px}.livebar input::placeholder{color:rgba(255,255,255,.65)}
+.liveinfo{position:absolute;z-index:2;left:14px;right:70px;top:calc(60px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:1px;text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none}.liveinfo strong{font-size:15px}.liveinfo small{font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livepoor{position:absolute;z-index:4;top:calc(58px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(229,35,45,.9);font-size:13px;font-weight:600}.livepoor[hidden]{display:none}
+.liveunmute{all:unset;position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 18px;border-radius:999px;background:rgba(0,0,0,.65);color:#fff;font-size:15px;font-weight:600;cursor:pointer}.liveunmute[hidden]{display:none}
+.lvheart{position:absolute;z-index:3;bottom:calc(70px + env(safe-area-inset-bottom));pointer-events:none;color:#ff4d6a;animation:lvfloat 2.2s ease-out forwards}.lvheart svg{width:30px;height:30px}
+@keyframes lvfloat{0%{transform:translate(0,0) scale(.6);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-340px) scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livepill.pulse{animation:none}.lvheart{animation-duration:.5s}}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -878,6 +916,7 @@ button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
 <section id="home" hidden><div id="storyRow" class="storyrow" aria-label="Stories" hidden></div>
+<div id="liveRow" class="liverow" aria-label="Live now" hidden></div>
 <div id="homeFeed" aria-live="polite"></div></section>
 <section id="notesPage" hidden></section>
 <section id="groups" hidden><div class="gtop"><button type="button" id="groupsBack" class="round0" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><h2>Communities</h2></div>
@@ -1033,7 +1072,7 @@ function show(id){ for (const s of ['auth','signup','verify','done','market','de
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
   sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); ptCache.clear(); ptState.person = null; msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear(); if (viewObs) viewObs.disconnect(); if (vidObs) vidObs.disconnect(); statStore.clear(); viewSeen.clear(); statQ.clear(); viewQ.clear(); postPrev = null; navReset();
-  homeSeen.clear(); closeSearch(true); sCache.clear(); fstore.clear(); mineFollowing = null; closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
+  homeSeen.clear(); closeSearch(true); sCache.clear(); fstore.clear(); mineFollowing = null; closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); liveReset(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
@@ -2476,12 +2515,12 @@ const homeObs = 'IntersectionObserver' in window ? new IntersectionObserver(es =
 async function openHome(){
   tab('home'); lastTab = 'home'; show('home'); scrollTo(0, 0);
   if (!groupRows.length) loadGroups();
-  loadStories();
+  loadStories(); loadLive();
   if (!homeReady || !$('homeFeed').children.length) loadHome(true);
 }
 async function refreshHome(){
   const f = $('homeFeed'); scrollTo({ top:0, behavior: calm() ? 'auto' : 'smooth' });
-  f.classList.add('fading'); await loadHome(true); f.classList.remove('fading');
+  f.classList.add('fading'); loadLive(); await loadHome(true); f.classList.remove('fading');
 }
 async function loadHome(reset){
   if (homeBusy) return; homeBusy = true;
@@ -3054,7 +3093,7 @@ function openCreateMenu(opener){
   const item = (ic, text, sub, fn) => { const b = el('button'); b.type = 'button'; b.className = 'aitem'; b.innerHTML = svgi(ICON[ic]); const t = el('span'); t.className = 'atext'; t.append(el('strong', text), el('small', sub)); b.append(t); b.onclick = fn; return b; };
   const go = mode => async () => { closeUserMenu(); await openPost(); setComposerMode(mode); };
   const cancel = el('button', 'Cancel'); cancel.type = 'button'; cancel.className = 'aitem cancel'; cancel.onclick = closeUserMenu;
-  panel.append(grab, item('pen', 'Post', 'Text, photos or a video', go('post')), item('bars', 'Poll', 'Ask your campus a question', go('poll')), cancel);
+  panel.append(grab, item('pen', 'Post', 'Text, photos or a video', go('post')), item('bars', 'Poll', 'Ask your campus a question', go('poll')), item('live', 'Live', 'Broadcast live to your campus', () => { closeUserMenu(); openLiveSetup(); }), cancel);
   root.append(scrim, panel); document.body.append(root); umSheet = root; sheetKeys(root, closeUserMenu); swipeClose(grab, closeUserMenu); panel.querySelector('.aitem').focus({ preventScroll: true });
 }
 
@@ -3282,6 +3321,275 @@ async function mnFlush(){
   if (mnWait.size) { clearTimeout(mnT); mnT = setTimeout(mnFlush, 60); }
 }
 
+
+// ===== CampusPlug Live (LiveKit) =====
+// The video tool is only downloaded when someone opens Live. The secret keys never reach this page:
+// a Supabase function checks the student and hands out a short-lived pass.
+const LV_ICON = {
+  mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+  micoff:'<line x1="2" x2="22" y1="2" y2="22"/><path d="M18.9 13A7 7 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.3V5a3 3 0 0 0-5.7-1.3"/><path d="M9 9v3a3 3 0 0 0 5.1 2.1"/><line x1="12" x2="12" y1="19" y2="22"/>',
+  cam:'<path d="m22 8-6 4 6 4V8z"/><rect width="14" height="12" x="2" y="6" rx="2"/>',
+  camoff:'<path d="M10.7 5H12a2 2 0 0 1 2 2v1.3M16 16v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="m22 8-6 4 6 4V8z"/><line x1="2" x2="22" y1="2" y2="22"/>',
+  flip:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
+  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  heartf:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z" fill="currentColor"/>'
+};
+const LV_MAX_MIN = 120, LV_WARN_AT = 0.8;
+let lvP = null, L = null, lvRowT = 0, lvRowRun = 0;
+function loadLivekit(){
+  if (window.LivekitClient) return Promise.resolve(window.LivekitClient);
+  if (lvP) return lvP;
+  lvP = new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/livekit-client/2.9.2/livekit-client.umd.min.js';
+    s.onload = () => window.LivekitClient ? ok(window.LivekitClient) : (lvP = null, no(new Error('The live video tool did not start. Try again.')));
+    s.onerror = () => { lvP = null; s.remove(); no(new Error('Could not load the live video tool. Check your connection and try again.')); };
+    document.head.append(s);
+  });
+  return lvP;
+}
+async function lvToken(body){
+  const r = await db.functions.invoke('generate-livekit-token', { body });
+  if (r.error) {
+    let m = ''; try { const j = await r.error.context.json(); m = j.error || j.message || ''; } catch (e) {}
+    if (!m || /not found|failed to send|fetch/i.test(m + ' ' + (r.error.message || ''))) m = /not found|failed to send|fetch/i.test(m + ' ' + (r.error.message || '')) && !/broadcast|sign in|full/i.test(m) ? 'Live is not switched on yet. The generate-livekit-token function has to be deployed in Supabase.' : (m || 'Could not connect to the live. Try again.');
+    throw new Error(m);
+  }
+  if (!r.data || !r.data.token) throw new Error((r.data && r.data.error) || 'Could not connect to the live. Try again.');
+  return r.data;
+}
+function lvBtn(icon, label, cls, fn){ const b = el('button'); b.type = 'button'; b.className = 'lvb ' + (cls || ''); b.setAttribute('aria-label', label); b.innerHTML = svgi(LV_ICON[icon] || ICON[icon]); b.onclick = fn; return b; }
+function lvSet(b, icon, label, on){ b.innerHTML = svgi(LV_ICON[icon]); b.setAttribute('aria-label', label); b.classList.toggle('off', !on); b.setAttribute('aria-pressed', String(on)); }
+function lvPage(label){
+  const root = el('div'); root.className = 'livepg'; root.id = 'livePage'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', label);
+  document.body.append(root); document.body.classList.add('inlive'); return root;
+}
+function lvFinish(){ document.body.classList.remove('inlive'); const p = $('livePage'); if (p) p.remove(); }
+
+// ---------- Go Live: setup ----------
+async function openLiveSetup(){
+  if (L || $('livePage')) return;
+  const root = lvPage('Go live'), vid = el('video'); vid.className = 'livevid mirror'; vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.autoplay = true;
+  const top = el('div'); top.className = 'livetop'; const x = lvBtn('close', 'Close', '', () => { stop(); lvFinish(); }); top.append(el('span'), x);
+  const panel = el('div'); panel.className = 'livepanel';
+  const title = el('input'); title.id = 'lvTitle'; title.maxLength = 80; title.placeholder = 'What is your live about?'; title.setAttribute('aria-label', 'Live title'); title.autocomplete = 'off';
+  const aud = el('select'); aud.setAttribute('aria-label', 'Who can watch'); aud.innerHTML = '<option value="everyone">Everyone on your campus</option><option value="following">Accounts you follow</option>';
+  const msg = el('p'); msg.className = 'livemsg'; msg.setAttribute('role', 'alert');
+  const row = el('div'); row.className = 'liverow2';
+  let stream = null, mic = true, cam = true, face = 'user', busy = false;
+  const mb = lvBtn('mic', 'Mute microphone', '', () => { mic = !mic; if (stream) stream.getAudioTracks().forEach(t => t.enabled = mic); lvSet(mb, mic ? 'mic' : 'micoff', mic ? 'Mute microphone' : 'Unmute microphone', mic); });
+  const cb = lvBtn('cam', 'Turn camera off', '', () => { cam = !cam; if (stream) stream.getVideoTracks().forEach(t => t.enabled = cam); vid.style.visibility = cam ? '' : 'hidden'; lvSet(cb, cam ? 'cam' : 'camoff', cam ? 'Turn camera off' : 'Turn camera on', cam); });
+  const fb = lvBtn('flip', 'Flip camera', '', async () => { face = face === 'user' ? 'environment' : 'user'; await start(); });
+  const go = el('button', 'Go Live'); go.type = 'button'; go.className = 'livego'; go.disabled = true;
+  row.append(mb, cb, fb);
+  panel.append(title, aud, row, msg, go);
+  root.append(vid, top, panel);
+  function stop(){ if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } vid.srcObject = null; }
+  async function start(){
+    stop(); msg.textContent = '';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { msg.textContent = 'This phone or browser cannot use the camera here. Open CampusPlug in Safari or Chrome.'; return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: face, width: { ideal: 720 }, height: { ideal: 1280 } }, audio: true });
+      if (!$('livePage')) { stop(); return; }
+      stream.getAudioTracks().forEach(t => t.enabled = mic); stream.getVideoTracks().forEach(t => t.enabled = cam);
+      vid.classList.toggle('mirror', face === 'user'); vid.srcObject = stream; vid.play().catch(() => {}); go.disabled = busy;
+    } catch (e) {
+      go.disabled = true;
+      msg.textContent = e && e.name === 'NotAllowedError' ? 'Camera and microphone are blocked. Allow them in your browser settings, then reopen this screen.' : e && e.name === 'NotFoundError' ? 'No camera or microphone was found on this device.' : 'Could not start the camera. Close other apps that use it and try again.';
+    }
+  }
+  go.onclick = async () => {
+    const t = title.value.trim(); if (!t) { msg.textContent = 'Give your live a title first.'; title.focus(); return; }
+    if (busy) return; busy = true; go.disabled = true; go.textContent = 'Starting…'; msg.textContent = '';
+    let sid = null;
+    try {
+      const LK = await loadLivekit();
+      const s = await db.rpc('start_live', { p_title: t, p_audience: aud.value });
+      if (s.error) throw new Error(/start_live|schema cache/i.test(s.error.message) ? 'Live is not switched on yet. Run live.sql in Supabase.' : s.error.message);
+      sid = s.data;
+      const tk = await lvToken({ streamId: sid });
+      stop();
+      await lvBroadcast(root, LK, sid, tk, t, mic, cam, face);
+    } catch (e) {
+      if (sid) { db.rpc('end_live', { sid }).then(() => {}, () => {}); }
+      busy = false; go.textContent = 'Go Live'; msg.textContent = e.message || 'Could not go live.'; if ($('livePage') === root && !stream) start(); else go.disabled = false;
+    }
+  };
+  title.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go.click(); } });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') x.click(); });
+  start();
+}
+
+// ---------- shared pieces ----------
+function lvChat(root){
+  const ul = el('ul'); ul.className = 'livechat'; ul.setAttribute('aria-live', 'polite'); ul.setAttribute('aria-label', 'Live chat'); root.append(ul);
+  return c => { if (!c || !c.id || ul.querySelector('[data-id="' + c.id + '"]')) return; const li = el('li'); li.dataset.id = c.id; li.append(el('strong', c.user_name || 'Student'), document.createTextNode(' ' + c.text)); ul.append(li); while (ul.children.length > 40) ul.firstChild.remove(); ul.scrollTop = ul.scrollHeight; };
+}
+function lvHeart(root){
+  if (root.querySelectorAll('.lvheart').length > 24) return;
+  const h = el('span'); h.className = 'lvheart'; h.innerHTML = svgi(LV_ICON.heartf); h.style.setProperty('--dx', Math.round((Math.random() - .5) * 90) + 'px'); h.style.right = (18 + Math.round(Math.random() * 22)) + 'px';
+  h.addEventListener('animationend', () => h.remove()); root.append(h); if (calm()) setTimeout(() => h.remove(), 600);
+}
+function lvTop(root, onClose){
+  const top = el('div'); top.className = 'livetop';
+  const who = el('div'); who.className = 'livewho'; const f = face(meName || 'You', me); const pill = el('span', 'LIVE'); pill.className = 'livepill';
+  const cnt = el('span'); cnt.className = 'livecnt'; cnt.innerHTML = svgi(LV_ICON.eye); const n = el('b', '0'); cnt.append(n); cnt.setAttribute('aria-label', 'Viewers');
+  const timer = el('span'); timer.className = 'livetimer'; timer.hidden = true;
+  who.append(f, pill, cnt, timer); const x = lvBtn('close', 'Close', '', onClose); top.append(who, x); root.append(top);
+  return { who, f, n, timer, x };
+}
+
+// ---------- the broadcast ----------
+async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing){
+  const room = new LK.Room({ adaptiveStream: true, dynacast: true });
+  try { await room.connect(tk.url, tk.token); } catch (e) { throw new Error('Could not connect to the live. Check your connection and try again.'); }
+  let curFace = facing;
+  root.replaceChildren(); root.setAttribute('aria-label', 'You are live');
+  const vid = el('video'); vid.className = 'livevid mirror'; vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.autoplay = true;
+  const addC = (() => { root.append(vid); return lvChat(root); })();
+  L = { id: sid, host: true, room, root, timers: [], ch: null, gen: sessionGen, ended: false, endsAt: new Date(tk.ends_at).getTime(), warned: false };
+  const t = lvTop(root, () => { if (confirm('End your live broadcast?')) lvClose('You ended your live.'); });
+  t.f.title = title; const poor = el('div'); poor.className = 'livepoor'; poor.hidden = true; root.append(poor);
+  const ctl = el('div'); ctl.className = 'livectl';
+  const mb = lvBtn('mic', 'Mute microphone', '', async () => { mic = !mic; try { await room.localParticipant.setMicrophoneEnabled(mic); } catch (e) { mic = !mic; toast('Could not change the microphone.'); } lvSet(mb, mic ? 'mic' : 'micoff', mic ? 'Mute microphone' : 'Unmute microphone', mic); });
+  const cb = lvBtn('cam', 'Turn camera off', '', async () => { cam = !cam; try { await room.localParticipant.setCameraEnabled(cam, { facingMode: curFace }); } catch (e) { cam = !cam; toast('Could not change the camera.'); } vid.style.visibility = cam ? '' : 'hidden'; lvSet(cb, cam ? 'cam' : 'camoff', cam ? 'Turn camera off' : 'Turn camera on', cam); });
+  const fb = lvBtn('flip', 'Flip camera', '', async () => { const next = curFace === 'user' ? 'environment' : 'user'; try { const pub = room.localParticipant.getTrackPublication(LK.Track.Source.Camera); if (pub && pub.track) await pub.track.restartTrack({ facingMode: next }); curFace = next; vid.classList.toggle('mirror', next === 'user'); } catch (e) { toast('Could not flip the camera.'); } });
+  lvSet(mb, mic ? 'mic' : 'micoff', 'Mute microphone', mic); lvSet(cb, cam ? 'cam' : 'camoff', 'Turn camera off', cam);
+  ctl.append(mb, cb, fb); root.append(ctl);
+  room.on(LK.RoomEvent.Disconnected, () => { if (L && L.room === room && !L.ended) lvClose('The connection was lost, so your live ended.'); });
+  room.on(LK.RoomEvent.ConnectionQualityChanged, (q, p) => { if (p && p.isLocal) { poor.hidden = !(q === LK.ConnectionQuality.Poor || q === LK.ConnectionQuality.Lost); poor.textContent = 'Poor connection'; } });
+  room.on(LK.RoomEvent.Reconnecting, () => { poor.hidden = false; poor.textContent = 'Reconnecting…'; });
+  room.on(LK.RoomEvent.Reconnected, () => { poor.hidden = true; });
+  room.on(LK.RoomEvent.DataReceived, () => lvHeart(root));
+  room.on(LK.RoomEvent.ParticipantConnected, () => { t.n.textContent = String(room.remoteParticipants.size); });
+  room.on(LK.RoomEvent.ParticipantDisconnected, () => { t.n.textContent = String(room.remoteParticipants.size); });
+  try {
+    await room.localParticipant.setMicrophoneEnabled(mic);
+    await room.localParticipant.setCameraEnabled(cam, { facingMode: facing });
+    const pub = room.localParticipant.getTrackPublication(LK.Track.Source.Camera); if (pub && pub.track) pub.track.attach(vid);
+    vid.classList.toggle('mirror', facing === 'user'); vid.style.visibility = cam ? '' : 'hidden'; vid.play().catch(() => {});
+  } catch (e) { const m = e && e.name === 'NotAllowedError' ? 'Camera or microphone permission was lost.' : 'Could not start the camera.'; await lvClose(m); throw new Error(m); }
+  lvComments(L, addC);
+  const beat = async () => {
+    if (!L || L.ended) return; const gen = L.gen;
+    const r = await db.rpc('live_ping', { sid }); if (!L || gen !== L.gen) return;
+    if (r.data && r.data.live === false) return lvClose('Your live has ended.');
+    if (r.data && typeof r.data.viewers === 'number') t.n.textContent = String(Math.max(r.data.viewers, room.remoteParticipants.size));
+  };
+  const tick = () => {
+    if (!L || L.ended) return; const left = L.endsAt - Date.now(), total = LV_MAX_MIN * 60000;
+    if (left <= 0) return lvClose('Your 2 hour limit was reached, so your live ended.');
+    if (!L.warned && left <= total * (1 - LV_WARN_AT)) { L.warned = true; toast('Your live ends in ' + Math.ceil(left / 60000) + ' minutes (2 hour limit).'); }
+    if (L.warned) { t.timer.hidden = false; const s = Math.floor(left / 1000); t.timer.textContent = 'Ends in ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  };
+  L.timers.push(setInterval(beat, 20000), setInterval(tick, 1000)); beat(); tick();
+  L.onHide = () => { if (!document.hidden) return; toast('Keep this screen open. Your live pauses when the app is in the background.'); };
+  document.addEventListener('visibilitychange', L.onHide);
+  L.onKey = e => { if (e.key === 'Escape') t.x.click(); }; root.addEventListener('keydown', L.onKey); t.x.focus({ preventScroll: true });
+}
+
+// chat + "stream ended" watching through Supabase Realtime
+function lvComments(S, add){
+  db.from('live_comments').select('id, user_name, text').eq('stream_id', S.id).order('id', { ascending: false }).limit(30).then(r => { if (L === S && Array.isArray(r.data)) r.data.reverse().forEach(add); });
+  S.ch = db.channel('live-' + S.id)
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'live_comments', filter: 'stream_id=eq.' + S.id }, p => { if (L === S) add(p.new); })
+    .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'live_streams', filter: 'id=eq.' + S.id }, p => { if (L === S && p.new && p.new.status === 'ended' && !S.host) lvClose('This broadcast has ended'); })
+    .subscribe();
+}
+
+// ---------- closing (always cleans up camera, listeners and the connection) ----------
+async function lvClose(message){
+  const S = L; if (!S || S.ended) return; S.ended = true; L = null;
+  S.timers.forEach(clearInterval); if (S.onHide) document.removeEventListener('visibilitychange', S.onHide); if (S.onVis) document.removeEventListener('visibilitychange', S.onVis);
+  try { if (S.ch) db.removeChannel(S.ch); } catch (e) {}
+  try { if (S.host) S.room.localParticipant.trackPublications.forEach(p => { if (p.track) p.track.stop(); }); } catch (e) {}
+  try { S.room.removeAllListeners(); } catch (e) {}
+  try { await S.room.disconnect(); } catch (e) {}
+  S.root.querySelectorAll('video').forEach(v => { try { v.srcObject = null; v.pause(); } catch (e) {} });
+  lvFinish();
+  if (S.host) { try { const r = await lvToken({ streamId: S.id, action: 'end' }); } catch (e) { db.rpc('end_live', { sid: S.id }).then(() => {}, () => {}); } }
+  else db.rpc('live_leave', { sid: S.id }).then(() => {}, () => {});
+  if (message) toast(message);
+  if (!$('home').hidden) loadLive();
+}
+
+// ---------- watching ----------
+async function openLiveViewer(row){
+  if (L || $('livePage')) return;
+  if (row.host_id === me) return toast('This is your own live. It ends if you close it.');
+  const root = lvPage('Live: ' + row.title); const gate = el('div'); gate.className = 'livewait'; gate.textContent = 'Joining…'; root.append(gate);
+  const x0 = lvBtn('close', 'Close', 'livex0', () => lvFinish()); root.append(x0);
+  let LK, tk;
+  try { LK = await loadLivekit(); tk = await lvToken({ streamId: row.id }); }
+  catch (e) { lvFinish(); toast(e.message); return loadLive(); }
+  if (!$('livePage')) return;                 // closed while joining
+  root.replaceChildren();
+  const room = new LK.Room({ adaptiveStream: true, dynacast: true });
+  L = { id: row.id, host: false, room, root, timers: [], ch: null, gen: sessionGen, ended: false };
+  const stage = el('div'); stage.className = 'livestage'; root.append(stage);
+  const wait = el('div'); wait.className = 'livewait'; wait.textContent = 'Waiting for the host…'; root.append(wait);
+  const addC = lvChat(root);
+  const info = el('div'); info.className = 'liveinfo'; info.append(el('strong', row.host_name), el('small', row.title)); root.append(info);
+  const top = el('div'); top.className = 'livetop'; const pill = el('span', 'LIVE'); pill.className = 'livepill'; const cnt = el('span'); cnt.className = 'livecnt'; cnt.innerHTML = svgi(LV_ICON.eye); const n = el('b', String(row.viewer_count || 0)); cnt.append(n);
+  const w = el('div'); w.className = 'livewho'; w.append(face(row.host_name, row.host_id), pill, cnt); const x = lvBtn('close', 'Leave', '', () => lvClose()); top.append(w, x); root.append(top);
+  const poor = el('div'); poor.className = 'livepoor'; poor.hidden = true; root.append(poor);
+  const unmute = el('button', 'Tap to turn sound on'); unmute.type = 'button'; unmute.className = 'liveunmute'; unmute.hidden = true; unmute.onclick = () => room.startAudio().then(() => { unmute.hidden = true; }, () => {}); root.append(unmute);
+  room.on(LK.RoomEvent.TrackSubscribed, track => { if (track.kind === 'video' || track.kind === 'audio') { const e = track.attach(); if (track.kind === 'video') { e.className = 'livevid'; e.setAttribute('playsinline', ''); stage.replaceChildren(e); wait.hidden = true; } else { e.hidden = true; stage.append(e); } } });
+  room.on(LK.RoomEvent.TrackUnsubscribed, track => { track.detach().forEach(e => e.remove()); if (track.kind === 'video' && !document.hidden) wait.hidden = false; });
+  room.on(LK.RoomEvent.AudioPlaybackStatusChanged, () => { unmute.hidden = room.canPlaybackAudio; });
+  room.on(LK.RoomEvent.Disconnected, () => { if (L && L.room === room && !L.ended) lvClose('This broadcast has ended'); });
+  room.on(LK.RoomEvent.ConnectionQualityChanged, (q, p) => { if (p && p.isLocal) { poor.hidden = !(q === LK.ConnectionQuality.Poor || q === LK.ConnectionQuality.Lost); poor.textContent = 'Poor connection'; } });
+  room.on(LK.RoomEvent.Reconnecting, () => { poor.hidden = false; poor.textContent = 'Reconnecting…'; });
+  room.on(LK.RoomEvent.Reconnected, () => { poor.hidden = true; });
+  room.on(LK.RoomEvent.DataReceived, () => lvHeart(root));
+  try { await room.connect(tk.url, tk.token); }
+  catch (e) { await lvClose(); toast('Could not connect to the live. Try again.'); return; }
+  if (L === null || L.room !== room) return;
+  unmute.hidden = room.canPlaybackAudio;
+  // action bar: chat, hearts, share, report
+  const bar = el('form'); bar.className = 'livebar'; bar.autocomplete = 'off';
+  const inp = el('input'); inp.maxLength = 200; inp.placeholder = 'Say something…'; inp.setAttribute('aria-label', 'Chat message'); inp.enterKeyHint = 'send';
+  const sendB = el('button'); sendB.type = 'submit'; sendB.className = 'lvb'; sendB.setAttribute('aria-label', 'Send'); sendB.innerHTML = svgi(ICON.send);
+  const enc = new TextEncoder(); let lastH = 0;
+  const hb = lvBtn('heartf', 'Send a heart', 'heart', () => { const now = Date.now(); if (now - lastH < 200) return; lastH = now; lvHeart(root); try { room.localParticipant.publishData(enc.encode('h'), { reliable: false }); } catch (e) {} });
+  const sb = lvBtn('share', 'Share', '', async () => { const text = row.host_name + ' is live on CampusPlug: ' + row.title, link = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'CampusPlug Live', text, url: link }); else { await navigator.clipboard.writeText(text + ' ' + link); toast('Link copied.'); } } catch (e) {} });
+  const rb = lvBtn('flag', 'Report', '', async () => { const why = (prompt('What is wrong with this broadcast?') || '').trim(); if (!why) return; if (why.length < 3) return toast('Please give a little more detail.'); const r = await db.rpc('report_user', { target: row.host_id, why: ('Live: ' + row.title + ' — ' + why).slice(0, 300) }); toast(r.error ? 'Could not send the report. Try again.' : 'Report sent. Thank you.'); });
+  bar.append(inp, sendB, hb, sb, rb); root.append(bar);
+  bar.onsubmit = async e => {
+    e.preventDefault(); const text = inp.value.trim(); if (!text || sendB.disabled) return; sendB.disabled = true;
+    const r = await db.from('live_comments').insert({ stream_id: row.id, user_id: me, text }); sendB.disabled = false;
+    if (r.error) toast(/Slow down/i.test(r.error.message) ? 'Slow down a little.' : /row-level security|permission/i.test(r.error.message) ? 'This broadcast has ended.' : 'Could not send. Try again.'); else inp.value = '';
+  };
+  lvComments(L, addC);
+  const S = L, beat = async () => {
+    if (L !== S) return; const r = await db.rpc('live_ping', { sid: row.id }); if (L !== S) return;
+    if (r.data && r.data.live === false) return lvClose('This broadcast has ended');
+    if (r.data && typeof r.data.viewers === 'number') n.textContent = String(r.data.viewers);
+  };
+  S.timers.push(setInterval(beat, 20000)); beat();
+  // phone in the background: stop receiving video and sound, resume when back
+  S.onVis = () => { const on = !document.hidden; try { room.remoteParticipants.forEach(p => p.trackPublications.forEach(pub => pub.setSubscribed(on))); } catch (e) {} if (on) { wait.hidden = !!stage.querySelector('video'); beat(); } };
+  document.addEventListener('visibilitychange', S.onVis);
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') x.click(); }); x.focus({ preventScroll: true });
+}
+
+// ---------- Home feed: live cards ----------
+function liveReset(){ clearInterval(lvRowT); lvRowT = 0; lvRowRun++; const r = $('liveRow'); if (r) { r.hidden = true; r.replaceChildren(); } if (L) lvClose(); else lvFinish(); }
+async function loadLive(){
+  const box = $('liveRow'); if (!box || !me) return; const run = ++lvRowRun, gen = sessionGen;
+  if (!lvRowT) lvRowT = setInterval(() => { if (!document.hidden && !$('home').hidden && !L) loadLive(); }, 45000);
+  const r = await db.rpc('live_list'); if (run !== lvRowRun || gen !== sessionGen) return;
+  const rows = r.error || !Array.isArray(r.data) ? [] : r.data;
+  if (!rows.length) { box.hidden = true; box.replaceChildren(); return; }
+  box.replaceChildren(...rows.map(s => {
+    const b = el('button'); b.type = 'button'; b.className = 'livecard'; b.setAttribute('aria-label', s.host_name + ' is live: ' + s.title + '. Watch');
+    const bg = el('span'); bg.className = 'lcbg'; if (s.avatar_path) { const im = picture(s.avatar_path, ''); im.setAttribute('aria-hidden', 'true'); bg.append(im); } else bg.append(face(s.host_name, s.host_id));
+    const pill = el('span', 'LIVE'); pill.className = 'livepill pulse'; const v = el('span'); v.className = 'lcv'; v.innerHTML = svgi(LV_ICON.eye); v.append(el('b', String(s.viewer_count || 0)));
+    const nm = el('strong', s.host_name), tt = el('small', s.title);
+    b.append(bg, pill, v, nm, tt); b.onclick = () => openLiveViewer(s); return b;
+  }));
+  box.hidden = false;
+}
+
 async function loadPostReports(){
   const { data, error } = await db.from('post_reports').select('id, reason, posts(id, body, author)').order('created_at').limit(20);
   if (error) return say(error.message);
@@ -3300,6 +3608,7 @@ async function loadPostReports(){
 
 
 const ICON = {
+  live:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/>',
   vx:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>', vo:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
   pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   bars:'<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
