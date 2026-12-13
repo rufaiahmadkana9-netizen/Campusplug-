@@ -778,6 +778,19 @@ button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)
 .mgrid.g1 .vwrap video{aspect-ratio:auto;min-height:200px;object-fit:contain}
 .vwrap .vmute{position:absolute;right:8px;bottom:8px;width:36px;min-height:36px;margin:0;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;box-shadow:none;display:grid;place-items:center}
 .vwrap .vmute svg{width:18px;height:18px}
+
+/* ===== Round 3: audience + mentions ===== */
+.aud{display:flex;align-items:center;gap:8px;margin:8px 0 0;min-height:44px;padding:0 12px;border-radius:12px;background:var(--bg-surface);color:var(--text-primary)}
+.aud #pAudIc{display:inline-flex;color:var(--accent)}.aud #pAudIc svg{width:18px;height:18px}
+.aud select{flex:1;min-width:0;min-height:44px;border:0;background:transparent;color:var(--text-primary);font-size:16px;padding:0}
+.audh{margin:6px 2px 0;font-size:13px;color:var(--soft)}.audh[hidden]{display:none}
+.psug{display:flex;flex-direction:column;margin-top:6px;border-radius:12px;background:var(--bg-surface);overflow:hidden}.psug[hidden]{display:none}
+.psug button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 12px;color:var(--text-primary);font-size:15px;cursor:pointer}.psug button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.psug button+button{border-top:1px solid var(--line,rgba(128,128,128,.2))}
+.psug small{color:var(--soft)}
+.audb{display:inline-flex;align-items:center;gap:5px;margin:2px 0 4px;font-size:12px;color:var(--soft)}.audb[hidden]{display:none}.audb svg{width:13px;height:13px}
+.mn.on{all:unset;display:inline;font:inherit;color:var(--accent);cursor:pointer}.mn.on:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.mn.on:hover{text-decoration:underline}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -879,7 +892,9 @@ button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)
 <div id="pSheet" role="dialog" aria-modal="true" aria-labelledby="pTitle" hidden><div class="scrim"></div>
 <form id="postForm" class="cpanel" novalidate><div class="grab" aria-hidden="true"></div><h3 id="pTitle">New post</h3>
 <label for="pWhere" class="vh">Post to</label><select id="pWhere"></select>
+<div class="aud"><span id="pAudIc" aria-hidden="true"></span><label for="pAud" class="vh">Who can see this</label><select id="pAud"><option value="everyone">Everyone</option><option value="following">Accounts you follow</option><option value="mentioned">Only accounts you mention</option><option value="community">Community members</option></select></div><p id="pAudHint" class="audh" aria-live="polite" hidden></p>
 <div class="fl"><textarea id="pBody" rows="4" maxlength="500" placeholder=" "></textarea><label for="pBody">What’s on your mind?</label><span class="cnt" id="pCnt" hidden aria-live="polite"></span></div>
+<div id="pSug" class="psug" role="listbox" aria-label="Suggested students" hidden></div>
 <div id="pPoll" hidden></div><div id="pMedia" class="pmedia" hidden></div>
 <div id="pProg" class="pprog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Upload progress" hidden><div class="bar"><i></i></div><small></small></div>
 <div id="pTools" class="ptools"><button type="button" id="pAdd" class="tx" aria-label="Add photos or video"></button><span id="pHint" aria-live="polite"></span></div><input type="file" id="pFile" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden>
@@ -1909,7 +1924,7 @@ async function loadNotes(){
   body.replaceChildren(...(data.length ? data.map(n => {
     const row = el('div'); row.className = 'note' + (n.read_at ? '' : ' new');
     const open = el('button'); open.type = 'button';
-    const said = n.kind === 'like' ? ' liked your post' : n.kind === 'comment' ? ' commented on your post' : n.kind === 'follow' ? ' followed you' : n.kind === 'new_post' ? ' posted: “' + n.snippet + '”' : ' replied to a post';
+    const said = n.kind === 'like' ? ' liked your post' : n.kind === 'comment' ? ' commented on your post' : n.kind === 'follow' ? ' followed you' : n.kind === 'mention' ? ' mentioned you in a post' : n.kind === 'new_post' ? ' posted: “' + n.snippet + '”' : ' replied to a post';
     const line = el('span', n.actor_name + said); line.className = 'nline';
     const meta = el('small', (n.kind === 'new_post' || n.kind === 'follow' ? '' : '“' + n.snippet + '” · ') + (n.community_name ? n.community_name + ' · ' : '') + when(n.created_at));
     const av = face(n.actor_name, n.actor); av.classList.add('nav'); const txt = el('span'); txt.className = 'ntxt'; txt.append(line, meta);
@@ -2504,7 +2519,7 @@ sheetKeys($('pSheet'), closePost); swipeClose($('pSheet').querySelector('.grab')
 $('pBody').oninput = () => { const n = $('pBody').value.length; $('pCnt').textContent = (500 - n) + ' left'; $('pCnt').hidden = n < 400; };
 $('postForm').onsubmit = async e => {
   e.preventDefault(); const btn = $('pPost'); if (btn.disabled) return;
-  if (cMode === 'poll' || cFiles.length) return richSubmit();
+  if (cMode === 'poll' || cFiles.length || $('pAud').value !== 'everyone') return richSubmit();
   const body = $('pBody').value.trim(); if (!body) { $('pErr').textContent = 'Write something first.'; return; }
   btn.disabled = true; btn.textContent = 'Posting…'; $('pErr').textContent = '';
   const where = $('pWhere').value;
@@ -2655,13 +2670,13 @@ function engagement(p){
 const statStore = new Map(), viewSeen = new Set(), statQ = new Set(), viewQ = new Set(); let statTimer = 0, viewTimer = 0;
 function stat(id){
   let s = statStore.get(id);
-  if (!s) { s = { views: 0, bookmarks: 0, bookmarked: false, handle: '', known: false, busy: false, want: false, last: 0, subs: new Set() }; statStore.set(id, s); }
+  if (!s) { s = { views: 0, bookmarks: 0, bookmarked: false, handle: '', audience: 'everyone', known: false, busy: false, want: false, last: 0, subs: new Set() }; statStore.set(id, s); }
   return s;
 }
 const statPaint = s => s.subs.forEach(f => f());
 function statApply(r){
   const s = stat(Number(r.post_id !== undefined ? r.post_id : r.id));
-  s.views = Number(r.views) || 0; s.bookmarks = Number(r.bookmarks) || 0; s.handle = r.handle || ''; s.known = true;
+  s.views = Number(r.views) || 0; s.bookmarks = Number(r.bookmarks) || 0; s.handle = r.handle || ''; s.audience = r.audience || 'everyone'; s.known = true;
   if (!s.busy) s.bookmarked = !!r.bookmarked;
   statPaint(s);
 }
@@ -2769,18 +2784,18 @@ function postCard(g, p, ctx){
   const menu = postMenu(p);
   const more = iconButton('ab more', 'More actions', 'more', () => { menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', String(!menu.hidden)); });
   const head = el('div'); head.className = 'ph'; head.append(who, more);
-  const body = el('p', p.body); body.className = 'body'; body.tabIndex = 0; body.setAttribute('role', 'link'); body.setAttribute('aria-label', 'Open post by ' + p.author_name);
+  const body = mentionP(p.body, ctx === 'home' ? { label: 'Back to home', go: openHome } : { label: 'Back to community', go: () => openGroup(g.id) }); body.className = 'body'; body.tabIndex = 0; body.setAttribute('role', 'link'); body.setAttribute('aria-label', 'Open post by ' + p.author_name);
   const open = focus => openPostPage(p.id, ctx, focus);
   body.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); open(); } };
   c.onclick = e => { if (e.target.closest('button,a,input,textarea,.pmenu,.pa,.face')) return; const sel = getSelection(); if (sel && String(sel)) return; open(); };
-  const eng = engagement(p), s = stat(p.id);
-  const acts = engagementBar(p, eng, { onReply: () => open(true), onDraw: () => { hd.textContent = s.handle ? '@' + s.handle : ''; } });
+  const eng = engagement(p), s = stat(p.id), ab = el('div'); ab.className = 'audb'; ab.hidden = true;
+  const acts = engagementBar(p, eng, { onReply: () => open(true), onDraw: () => { hd.textContent = s.handle ? '@' + s.handle : ''; audPaint(ab, s.audience); } });
   const un1 = eng.watch(() => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) return un1(); acts.draw(); });
   const sub = () => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) { s.subs.delete(sub); return; } acts.draw(); };
   s.subs.add(sub);
   c.openThread = () => {};
   if (ctx === 'home' && p.reposted_by_name) { const rl = el('div'); rl.className = 'rpline'; rl.innerHTML = svgi(ICON.repeat); rl.append(el('span', (p.reposted_by === me ? 'You' : p.reposted_by_name) + ' reposted')); main.append(rl); }
-  main.append(head);
+  main.append(head, ab);
   if (ctx === 'home' && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = e => { e.stopPropagation(); openGroup(p.community_id, undefined, openHome); }; main.append(ct); }
   main.append(body, extrasHost(p.id, true), acts, menu);
   c.append(face(p.author_name, p.author), main);
@@ -2841,11 +2856,12 @@ async function openPostPage(id, from, focus, keep){
   const menu = postMenu(p, () => closePostPage());
   const more = iconButton('ab more', 'More actions', 'more', () => { menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', String(!menu.hidden)); });
   const head = el('div'); head.className = 'pdh'; const fc = face(p.author_name, p.author); fc.classList.add('big'); head.append(fc, names, more);
-  const body = el('p', p.body); body.className = 'pdbody';
+  const body = mentionP(p.body, { label: 'Back to post', go: () => openPostPage(id, from, false, true) }); body.className = 'pdbody';
+  const abp = el('div'); abp.className = 'audb'; abp.hidden = true;
   const meta = el('div'); meta.className = 'pdmeta';
   const counts = el('div'); counts.className = 'pdcounts';
   const bar = engagementBar(p, eng, { onReply: () => inp.focus(), onDraw: () => {
-    handle.textContent = s.handle ? '@' + s.handle : '';
+    handle.textContent = s.handle ? '@' + s.handle : ''; audPaint(abp, s.audience);
     meta.textContent = when(p.created_at) + (s.known ? ' · ' + fnum(s.views) + (s.views === 1 ? ' view' : ' views') : '');
     const parts = [[eng.reposts, 'Repost'], [eng.likes, 'Like'], [s.bookmarks, 'Bookmark']].filter(x => x[0] > 0).map(x => { const b = el('span'); b.append(Object.assign(el('strong', fnum(x[0])), {}), ' ' + x[1] + (x[0] === 1 ? '' : 's')); return b; });
     counts.replaceChildren(...parts); counts.hidden = !parts.length;
@@ -2905,7 +2921,7 @@ async function openPostPage(id, from, focus, keep){
     inp.value = ''; say(''); setReply(null); await loadTree();
   };
   page.replaceChildren(top, Object.assign(el('div'), { className: 'pd' }), comp);
-  const pd = page.querySelector('.pd'); pd.append(head, menu, body, extrasHost(id), meta, counts, bar, thread); extrasLoad([id]);
+  const pd = page.querySelector('.pd'); pd.append(head, menu, body, abp, extrasHost(id), meta, counts, bar, thread); extrasLoad([id]);
   dressFaces(page); loadTree(); viewMark(id, null);
   if (focus) setTimeout(() => inp.focus({ preventScroll: true }), 50);
 }
@@ -3045,7 +3061,7 @@ function openCreateMenu(opener){
 // ---- the composer ----
 let cMode = 'post', cFiles = [];
 const C_MAX_VIDEO = 45 * 1024 * 1024;
-function cReset(){ cFiles.forEach(f => URL.revokeObjectURL(f.url)); cFiles = []; cMode = 'post'; if ($('pProg')) $('pProg').hidden = true; }
+function cReset(){ cFiles.forEach(f => URL.revokeObjectURL(f.url)); cFiles = []; cMode = 'post'; if ($('pProg')) $('pProg').hidden = true; audReset(); }
 function setComposerMode(mode){
   cReset(); cMode = mode;
   $('pTitle').textContent = mode === 'poll' ? 'New poll' : 'New post';
@@ -3127,7 +3143,9 @@ function xhrUpload(path, blob, onBytes){
 const imgSize = blob => new Promise(r => { const u = URL.createObjectURL(blob), i = new Image(); i.onload = () => { URL.revokeObjectURL(u); r([i.naturalWidth, i.naturalHeight]); }; i.onerror = () => { URL.revokeObjectURL(u); r([0, 0]); }; i.src = u; });
 async function richSubmit(){
   const btn = $('pPost'), err = $('pErr'), body = $('pBody').value.trim();
-  if (!body) { err.textContent = cMode === 'poll' ? 'Ask a question first.' : 'Add a caption first.'; return; }
+  if (!body) { err.textContent = cMode === 'poll' ? 'Ask a question first.' : cFiles.length ? 'Add a caption first.' : 'Write something first.'; return; }
+  const aud = $('pAud') ? $('pAud').value : 'everyone';
+  if (aud === 'mentioned' && !/(?:^|[^A-Za-z0-9_])@[A-Za-z0-9_]{2,30}/.test(body)) { err.textContent = 'Mention at least one student with @username.'; return; }
   let opts = null, hours = null;
   if (cMode === 'poll') {
     opts = [...document.querySelectorAll('#pPoll .popt input')].map(i => i.value.trim()).filter(Boolean);
@@ -3158,19 +3176,111 @@ async function richSubmit(){
       }
       txt.textContent = 'Posting…';
     }
-    const r = await db.rpc('create_rich_post', { c: cid, post_body: body, media, poll_options: opts, poll_hours: hours });
+    const r = await db.rpc('create_rich_post', { c: cid, post_body: body, media, poll_options: opts, poll_hours: hours, ...(aud !== 'everyone' ? { post_audience: aud } : {}) });
     if (r.error) throw r.error;
   } catch (e) {
     if (uploaded.length) db.storage.from('post-media').remove(uploaded);
     btn.disabled = false; btn.textContent = 'Post'; prog.hidden = true;
     const m = e && e.message || 'Something went wrong.';
-    err.textContent = /create_rich_post|schema cache/i.test(m) ? 'Photos, video and polls are not switched on yet. Run rich_posts.sql in Supabase.' : /bucket not found|Bucket/i.test(m) ? 'Photo storage is not set up yet. Run rich_posts.sql in Supabase.' : m;
+    err.textContent = aud !== 'everyone' && /create_rich_post|schema cache|post_audience|audience/i.test(m) && !/Mention at least|Choose a community|Invalid audience/i.test(m) ? 'Audience options are not switched on yet. Run audience.sql in Supabase.' : /create_rich_post|schema cache/i.test(m) ? 'Photos, video and polls are not switched on yet. Run rich_posts.sql in Supabase.' : /bucket not found|Bucket/i.test(m) ? 'Photo storage is not set up yet. Run rich_posts.sql in Supabase.' : m;
     return;
   }
   btn.disabled = false; btn.textContent = 'Post'; closePost(); say('Posted.'); await loadGroups(); refreshHome();
 }
 $('pAdd').onclick = () => $('pFile').click();
 $('pFile').onchange = e => { const fs = [...e.target.files]; e.target.value = ''; addFiles(fs); };
+
+
+// ===== Round 3: who can see a post, and @mentions =====
+const AUD_ICON = {
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  atsign:'<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+  people:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  lockc:'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+};
+const AUD = {
+  everyone: { label: 'Everyone', chip: '', icon: 'globe', hint: '' },
+  following: { label: 'Accounts you follow', chip: 'Followed accounts only', icon: 'people', hint: 'Only students you follow can see this post.' },
+  mentioned: { label: 'Only accounts you mention', chip: 'Mentioned accounts only', icon: 'atsign', hint: 'Only the students you @mention can see this post. Add at least one @username.' },
+  community: { label: 'Community members', chip: 'Community only', icon: 'lockc', hint: 'Only members of this community can see this post.' }
+};
+// A small label on posts that are not public. The database decides who can open them; this only explains it.
+function audPaint(node, aud){
+  const a = AUD[aud]; if (!a || aud === 'everyone') { node.hidden = true; node.replaceChildren(); return; }
+  if (node.dataset.aud === aud) { node.hidden = false; return; }
+  node.dataset.aud = aud; node.innerHTML = svgi(AUD_ICON[a.icon]); node.append(el('span', a.chip)); node.hidden = false;
+}
+function audSync(){
+  const a = $('pAud'), w = $('pWhere'); if (!a) return;
+  const camp = !w || w.value === 'campus', oc = a.querySelector('option[value=community]');
+  oc.disabled = camp; oc.textContent = camp ? 'Community members (pick a community above)' : AUD.community.label;
+  if (camp && a.value === 'community') a.value = 'everyone';
+  const x = AUD[a.value] || AUD.everyone;
+  $('pAudIc').innerHTML = svgi(AUD_ICON[x.icon]); $('pAudHint').textContent = x.hint; $('pAudHint').hidden = !x.hint;
+}
+function audReset(){ if (!$('pAud')) return; $('pAud').value = 'everyone'; audSync(); sugHide(); }
+$('pAud').onchange = audSync; $('pWhere').addEventListener('change', audSync);
+
+// @username suggestions while typing in the composer (uses the same student search as the Search screen)
+let sugSeq = 0, sugT = 0;
+function sugHide(){ clearTimeout(sugT); sugSeq++; const b = $('pSug'); if (b) { b.hidden = true; b.replaceChildren(); } }
+$('pBody').addEventListener('input', () => {
+  clearTimeout(sugT); if ($('pErr').textContent && /^(Mention at least|Write something)/.test($('pErr').textContent)) $('pErr').textContent = '';
+  const t = $('pBody'), pos = t.selectionStart == null ? t.value.length : t.selectionStart;
+  const m = t.value.slice(0, pos).match(/(?:^|[^A-Za-z0-9_])@([A-Za-z0-9_]{1,30})$/);
+  if (!m) return sugHide();
+  const q = m[1], my = ++sugSeq;
+  sugT = setTimeout(async () => {
+    const r = await db.rpc('search_students', { q });
+    if (my !== sugSeq) return;
+    const rows = r.error || !Array.isArray(r.data) ? [] : r.data.filter(x => x.handle && x.id !== me).slice(0, 5);
+    const box = $('pSug'); if (!rows.length) return sugHide();
+    box.replaceChildren(...rows.map(x => {
+      const b = el('button'); b.type = 'button'; b.setAttribute('role', 'option'); b.append(el('strong', x.full_name), el('small', '@' + x.handle));
+      b.onpointerdown = e => e.preventDefault();
+      b.onclick = () => {
+        const p2 = t.selectionStart == null ? t.value.length : t.selectionStart, before = t.value.slice(0, p2).replace(/@[A-Za-z0-9_]{1,30}$/, '@' + x.handle + ' ');
+        t.value = before + t.value.slice(p2); t.focus(); t.setSelectionRange(before.length, before.length); sugHide(); t.dispatchEvent(new Event('input'));
+      };
+      return b;
+    }));
+    box.hidden = false;
+  }, 220);
+});
+
+// @handles inside a post become links to that student's profile, but only when the student really exists on this campus.
+const mnCache = new Map(), mnWait = new Map(); let mnT = 0, mnOff = false, mnGen = -1;
+function mentionP(text, ret){
+  const p = el('p'), re = /(^|[^A-Za-z0-9_])@([A-Za-z0-9_]{2,30})/g; text = String(text || ''); let last = 0, m;
+  while ((m = re.exec(text))) {
+    const at = m.index + m[1].length; p.append(text.slice(last, at));
+    const h = m[2].toLowerCase(), sp = el('span', '@' + m[2]); sp.className = 'mn'; p.append(sp); last = at + 1 + m[2].length; mnWant(h, sp, ret);
+  }
+  p.append(text.slice(last)); return p;
+}
+function mnLink(sp, row, ret){
+  if (!sp.parentNode) return;
+  const b = el('button', sp.textContent); b.type = 'button'; b.className = 'mn on'; b.setAttribute('aria-label', 'Open profile of ' + row.full_name);
+  b.onclick = e => { e.stopPropagation(); backTo = ret || { label: 'Back', go: openHome }; openProfile(row.id); };
+  sp.replaceWith(b);
+}
+function mnWant(h, sp, ret){
+  if (mnGen !== sessionGen) { mnCache.clear(); mnWait.clear(); mnOff = false; mnGen = sessionGen; }
+  if (mnCache.has(h)) { const row = mnCache.get(h); if (row) mnLink(sp, row, ret); return; }
+  if (mnOff) return;
+  if (!mnWait.has(h)) mnWait.set(h, []); mnWait.get(h).push([sp, ret]);
+  clearTimeout(mnT); mnT = setTimeout(mnFlush, 60);
+}
+async function mnFlush(){
+  const names = [...mnWait.keys()].slice(0, 40), batch = new Map(); names.forEach(n => { batch.set(n, mnWait.get(n)); mnWait.delete(n); });
+  if (!names.length) return; const gen = sessionGen;
+  const r = await db.rpc('resolve_handles', { names });
+  if (gen !== sessionGen) return;
+  if (r.error || !Array.isArray(r.data)) { if (r.error && /resolve_handles|schema cache|function/i.test(r.error.message || '')) mnOff = true; return; }
+  const got = new Map(r.data.map(x => [String(x.handle).toLowerCase(), x]));
+  batch.forEach((list, n) => { const row = got.get(n) || null; mnCache.set(n, row); if (row) list.forEach(([sp, ret]) => mnLink(sp, row, ret)); });
+  if (mnWait.size) { clearTimeout(mnT); mnT = setTimeout(mnFlush, 60); }
+}
 
 async function loadPostReports(){
   const { data, error } = await db.from('post_reports').select('id, reason, posts(id, body, author)').order('created_at').limit(20);
