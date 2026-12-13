@@ -3335,6 +3335,32 @@ const LV_ICON = {
   heartf:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z" fill="currentColor"/>'
 };
 const LV_MAX_MIN = 120, LV_WARN_AT = 0.8;
+// Phone-friendly capture: portrait, modest size and 24 frames a second keeps the phone cool and the data use low.
+// (To trade quality for heat, change these numbers. 720 x 1280 is the next step up.)
+const LV_RES = { width: 540, height: 960, frameRate: 24 };
+function lvHostRoom(LK, facing){
+  return new LK.Room({
+    adaptiveStream: true, dynacast: true,
+    videoCaptureDefaults: { facingMode: facing, resolution: LV_RES },
+    audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    publishDefaults: { videoCodec: 'h264', simulcast: true, videoEncoding: { maxBitrate: 1000000, maxFramerate: 24 } }
+  });
+}
+// Switching between the front and back camera by picking the other real camera (more reliable on iPhone than only changing facingMode).
+// Resolves to true when the camera now in use is the front one (so the picture should be mirrored).
+async function lvFlip(LK, room){
+  const pub = room.localParticipant.getTrackPublication(LK.Track.Source.Camera), tr = pub && pub.track;
+  if (!tr) throw new Error('no camera');
+  const get = () => (tr.mediaStreamTrack && tr.mediaStreamTrack.getSettings ? tr.mediaStreamTrack.getSettings() : {}) || {};
+  const st = get(), devs = await LK.Room.getLocalDevices('videoinput'), lab = d => (d.label || '').toLowerCase();
+  const isBack = d => /back|rear|environment/.test(lab(d)), isFront = d => /front|user|facetime/.test(lab(d)), odd = d => /ultra|tele|dual|triple/.test(lab(d)) ? 1 : 0;
+  const cur = devs.find(d => d.deviceId === st.deviceId), wantBack = cur ? !isBack(cur) : st.facingMode !== 'environment';
+  const pick = devs.filter(d => wantBack ? isBack(d) : isFront(d)).sort((a, b) => odd(a) - odd(b));
+  const target = pick[0] || devs.find(d => d.deviceId !== st.deviceId);
+  if (target) { try { await room.switchActiveDevice('videoinput', target.deviceId); } catch (e) { await tr.restartTrack({ facingMode: wantBack ? 'environment' : 'user' }); } }
+  else await tr.restartTrack({ facingMode: wantBack ? 'environment' : 'user' });
+  const now = get(); return now.facingMode ? now.facingMode === 'user' : !wantBack;
+}
 let lvP = null, L = null, lvRowT = 0, lvRowRun = 0;
 function loadLivekit(){
   if (window.LivekitClient) return Promise.resolve(window.LivekitClient);
@@ -3440,7 +3466,7 @@ function lvTop(root, onClose){
 
 // ---------- the broadcast ----------
 async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing){
-  const room = new LK.Room({ adaptiveStream: true, dynacast: true });
+  const room = lvHostRoom(LK, facing);
   try { await room.connect(tk.url, tk.token); } catch (e) { throw new Error('Could not connect to the live. Check your connection and try again.'); }
   let curFace = facing;
   root.replaceChildren(); root.setAttribute('aria-label', 'You are live');
@@ -3451,8 +3477,9 @@ async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing){
   t.f.title = title; const poor = el('div'); poor.className = 'livepoor'; poor.hidden = true; root.append(poor);
   const ctl = el('div'); ctl.className = 'livectl';
   const mb = lvBtn('mic', 'Mute microphone', '', async () => { mic = !mic; try { await room.localParticipant.setMicrophoneEnabled(mic); } catch (e) { mic = !mic; toast('Could not change the microphone.'); } lvSet(mb, mic ? 'mic' : 'micoff', mic ? 'Mute microphone' : 'Unmute microphone', mic); });
-  const cb = lvBtn('cam', 'Turn camera off', '', async () => { cam = !cam; try { await room.localParticipant.setCameraEnabled(cam, { facingMode: curFace }); } catch (e) { cam = !cam; toast('Could not change the camera.'); } vid.style.visibility = cam ? '' : 'hidden'; lvSet(cb, cam ? 'cam' : 'camoff', cam ? 'Turn camera off' : 'Turn camera on', cam); });
-  const fb = lvBtn('flip', 'Flip camera', '', async () => { const next = curFace === 'user' ? 'environment' : 'user'; try { const pub = room.localParticipant.getTrackPublication(LK.Track.Source.Camera); if (pub && pub.track) await pub.track.restartTrack({ facingMode: next }); curFace = next; vid.classList.toggle('mirror', next === 'user'); } catch (e) { toast('Could not flip the camera.'); } });
+  const cb = lvBtn('cam', 'Turn camera off', '', async () => { cam = !cam; try { await room.localParticipant.setCameraEnabled(cam, { facingMode: curFace, resolution: LV_RES }); } catch (e) { cam = !cam; toast('Could not change the camera.'); } vid.style.visibility = cam ? '' : 'hidden'; lvSet(cb, cam ? 'cam' : 'camoff', cam ? 'Turn camera off' : 'Turn camera on', cam); });
+  let flipping = false;
+  const fb = lvBtn('flip', 'Flip camera', '', async () => { if (flipping) return; flipping = true; try { const front = await lvFlip(LK, room); curFace = front ? 'user' : 'environment'; vid.classList.toggle('mirror', front); } catch (e) { toast('Could not flip the camera.'); } flipping = false; });
   lvSet(mb, mic ? 'mic' : 'micoff', 'Mute microphone', mic); lvSet(cb, cam ? 'cam' : 'camoff', 'Turn camera off', cam);
   ctl.append(mb, cb, fb); root.append(ctl);
   room.on(LK.RoomEvent.Disconnected, () => { if (L && L.room === room && !L.ended) lvClose('The connection was lost, so your live ended.'); });
@@ -3463,8 +3490,12 @@ async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing){
   room.on(LK.RoomEvent.ParticipantConnected, () => { t.n.textContent = String(room.remoteParticipants.size); });
   room.on(LK.RoomEvent.ParticipantDisconnected, () => { t.n.textContent = String(room.remoteParticipants.size); });
   try {
-    await room.localParticipant.setMicrophoneEnabled(mic);
-    await room.localParticipant.setCameraEnabled(cam, { facingMode: facing });
+    // Camera and microphone are requested together. On iPhone, asking for them one after the other silences the first one.
+    if (typeof room.localParticipant.enableCameraAndMicrophone === 'function') await room.localParticipant.enableCameraAndMicrophone();
+    else { await room.localParticipant.setMicrophoneEnabled(true); await room.localParticipant.setCameraEnabled(true, { facingMode: facing, resolution: LV_RES }); }
+    if (!mic) await room.localParticipant.setMicrophoneEnabled(false);
+    if (!cam) await room.localParticipant.setCameraEnabled(false);
+    try { room.startAudio().catch(() => {}); } catch (e) {}
     const pub = room.localParticipant.getTrackPublication(LK.Track.Source.Camera); if (pub && pub.track) pub.track.attach(vid);
     vid.classList.toggle('mirror', facing === 'user'); vid.style.visibility = cam ? '' : 'hidden'; vid.play().catch(() => {});
   } catch (e) { const m = e && e.name === 'NotAllowedError' ? 'Camera or microphone permission was lost.' : 'Could not start the camera.'; await lvClose(m); throw new Error(m); }
@@ -3482,7 +3513,7 @@ async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing){
     if (L.warned) { t.timer.hidden = false; const s = Math.floor(left / 1000); t.timer.textContent = 'Ends in ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
   };
   L.timers.push(setInterval(beat, 20000), setInterval(tick, 1000)); beat(); tick();
-  L.onHide = () => { if (!document.hidden) return; toast('Keep this screen open. Your live pauses when the app is in the background.'); };
+  L.onHide = () => { const pub = room.localParticipant.getTrackPublication(LK.Track.Source.Camera), tr = pub && pub.track; if (!tr || !cam) return; (document.hidden ? tr.mute() : tr.unmute()).catch(() => {}); };
   document.addEventListener('visibilitychange', L.onHide);
   L.onKey = e => { if (e.key === 'Escape') t.x.click(); }; root.addEventListener('keydown', L.onKey); t.x.focus({ preventScroll: true });
 }
@@ -3525,7 +3556,7 @@ async function openLiveViewer(row){
   root.replaceChildren();
   const room = new LK.Room({ adaptiveStream: true, dynacast: true });
   L = { id: row.id, host: false, room, root, timers: [], ch: null, gen: sessionGen, ended: false };
-  const stage = el('div'); stage.className = 'livestage'; root.append(stage);
+  const stage = el('div'); stage.className = 'livestage'; root.append(stage); const audioBox = el('div'); audioBox.hidden = true; root.append(audioBox);
   const wait = el('div'); wait.className = 'livewait'; wait.textContent = 'Waiting for the host…'; root.append(wait);
   const addC = lvChat(root);
   const info = el('div'); info.className = 'liveinfo'; info.append(el('strong', row.host_name), el('small', row.title)); root.append(info);
@@ -3533,7 +3564,7 @@ async function openLiveViewer(row){
   const w = el('div'); w.className = 'livewho'; w.append(face(row.host_name, row.host_id), pill, cnt); const x = lvBtn('close', 'Leave', '', () => lvClose()); top.append(w, x); root.append(top);
   const poor = el('div'); poor.className = 'livepoor'; poor.hidden = true; root.append(poor);
   const unmute = el('button', 'Tap to turn sound on'); unmute.type = 'button'; unmute.className = 'liveunmute'; unmute.hidden = true; unmute.onclick = () => room.startAudio().then(() => { unmute.hidden = true; }, () => {}); root.append(unmute);
-  room.on(LK.RoomEvent.TrackSubscribed, track => { if (track.kind === 'video' || track.kind === 'audio') { const e = track.attach(); if (track.kind === 'video') { e.className = 'livevid'; e.setAttribute('playsinline', ''); stage.replaceChildren(e); wait.hidden = true; } else { e.hidden = true; stage.append(e); } } });
+  room.on(LK.RoomEvent.TrackSubscribed, track => { if (track.kind === 'video' || track.kind === 'audio') { const e = track.attach(); if (track.kind === 'video') { e.className = 'livevid'; e.setAttribute('playsinline', ''); stage.replaceChildren(e); wait.hidden = true; } else { audioBox.append(e); } } });
   room.on(LK.RoomEvent.TrackUnsubscribed, track => { track.detach().forEach(e => e.remove()); if (track.kind === 'video' && !document.hidden) wait.hidden = false; });
   room.on(LK.RoomEvent.AudioPlaybackStatusChanged, () => { unmute.hidden = room.canPlaybackAudio; });
   room.on(LK.RoomEvent.Disconnected, () => { if (L && L.room === room && !L.ended) lvClose('This broadcast has ended'); });
@@ -3545,6 +3576,7 @@ async function openLiveViewer(row){
   catch (e) { await lvClose(); toast('Could not connect to the live. Try again.'); return; }
   if (L === null || L.room !== room) return;
   unmute.hidden = room.canPlaybackAudio;
+  root.addEventListener('pointerdown', () => { if (!room.canPlaybackAudio) room.startAudio().then(() => { unmute.hidden = true; }, () => {}); }, { passive: true });
   // action bar: chat, hearts, share, report
   const bar = el('form'); bar.className = 'livebar'; bar.autocomplete = 'off';
   const inp = el('input'); inp.maxLength = 200; inp.placeholder = 'Say something…'; inp.setAttribute('aria-label', 'Chat message'); inp.enterKeyHint = 'send';
