@@ -688,7 +688,8 @@ html[data-glass=performance] .profile-sticky-header.scrolled{-webkit-backdrop-fi
 .profile-sticky-header.scrolled .hs-search{display:none}
 .profile-sticky-header button.pfollow{min-height:32px;margin:0;padding:0 14px;font-size:14px}
 .profile-sticky-header .header-right-actions{gap:8px;align-items:center}
-</style></head><body class="intro">
+.note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
+.note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
 <linearGradient id="lgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
@@ -1406,30 +1407,29 @@ async function messagePerson(person, d, btn){
   try {
     await refreshChats(); const chat = chatRows.find(c => c.other === person);
     if (chat) return await openThread(chat.id);
-    const item = d.listings.find(l => !l.sold && l.seller === person) || d.listings.find(l => l.seller === person);
-    if (!item) return toast(d.who.full_name + ' has no listings yet. Chats start from a listing.');
-    const r = await db.rpc('start_chat', { listing: item.id });
-    if (r.error) return toast(r.error.message);
+    const r = await db.rpc('start_direct_chat', { person });
+    if (r.error) return toast(/start_direct_chat/.test(r.error.message) && /function|schema cache/i.test(r.error.message) ? 'Messaging from profiles is not switched on yet. Run direct_messages.sql in Supabase.' : r.error.message);
     await openThread(r.data);
   } finally { btn.disabled = false; }
 }
 const BELL_OPTS = [['none', 'None'], ['posts', 'All posts'], ['replies', 'All posts and replies'], ['live', 'Live videos']];
-function bellGet(p){ try { return localStorage.getItem('cp-bell-' + p) || 'none'; } catch (e) { return 'none'; } }
-function openBellSheet(person, name, opener){
+const bellCache = new Map();
+async function bellGet(p){ const r = await db.from('follow_alerts').select('pref').eq('following', p).maybeSingle(); if (r.error) throw r.error; const v = r.data ? r.data.pref : 'none'; bellCache.set(p, v); return v; }
+async function openBellSheet(person, name, opener){
   closeUserMenu();
+  let cur; try { cur = await bellGet(person); } catch (e) { return toast(/follow_alerts|schema cache/i.test(e.message || '') ? 'Post alerts are not switched on yet. Run post_alerts.sql in Supabase.' : (e.message || 'Could not load alerts.')); }
   const root = el('div'); root.className = 'asheet'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Post alerts for ' + name); root._opener = opener;
   const scrim = el('div'); scrim.className = 'scrim'; scrim.onclick = closeUserMenu;
   const panel = el('div'); panel.className = 'panel';
   const grab = el('div'); grab.className = 'grab'; grab.setAttribute('aria-hidden', 'true');
   const head = el('p', 'Post alerts for ' + name); head.className = 'ahead';
-  const cur = bellGet(person);
   const items = BELL_OPTS.map(([k, label]) => {
     const b = el('button'); b.type = 'button'; b.className = 'aitem'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(k === cur));
     b.append(el('span', label)); const tick = el('span'); tick.className = 'atick'; tick.innerHTML = k === cur ? svgi('<path d="M20 6 9 17l-5-5"/>') : ''; b.append(tick);
-    b.onclick = () => { try { localStorage.setItem('cp-bell-' + person, k); } catch (e) {} closeUserMenu(); toast(k === 'none' ? 'Alerts off for ' + name + '.' : 'Saved: ' + label.toLowerCase() + '.'); };
+    b.onclick = async () => { closeUserMenu(); const r = await db.rpc('set_follow_alert', { target: person, choice: k }); if (r.error) return toast(r.error.message); bellCache.set(person, k); toast(k === 'none' ? 'Alerts off for ' + name + '.' : k === 'live' ? 'Saved. Live videos are not available yet.' : 'You will be notified of ' + label.toLowerCase() + ' from ' + name + '.'); };
     return b;
   });
-  const note = el('p', 'Saved on this phone. Push alerts for new posts are not switched on yet.'); note.className = 'anote';
+  const note = el('p', 'Alerts appear in your Notifications tab. Live videos are not available yet.'); note.className = 'anote';
   panel.append(grab, head, ...items, note); root.append(scrim, panel); document.body.append(root); umSheet = root;
   sheetKeys(root, closeUserMenu); swipeClose(grab, closeUserMenu); (items.find(b => b.getAttribute('aria-checked') === 'true') || items[0]).focus({ preventScroll: true });
 }
@@ -1780,7 +1780,7 @@ function listTime(t){
 }
 function drawChats(){
   const words = $('chatSearch').value.trim().toLowerCase();
-  const rows = chatRows.filter(c => (c.other_name + ' ' + c.title + ' ' + (c.last_body || '')).toLowerCase().includes(words));
+  const rows = chatRows.filter(c => (c.other_name + ' ' + (c.title || '') + ' ' + (c.last_body || '')).toLowerCase().includes(words));
   $('chatList').replaceChildren(...(rows.length ? rows.map(c => {
     const row = el('button'); row.type = 'button'; row.className = 'chat'; row.onclick = () => openThread(c.id);
     const name = el('span'); name.className = 'cname'; name.append(el('strong', c.other_name));
@@ -1793,7 +1793,7 @@ function drawChats(){
     row.addEventListener('pointerdown', () => prefetchChat(c.id), { passive:true }); row.addEventListener('mouseenter', () => prefetchChat(c.id));
     row.append(face(c.other_name, c.other), main, side);
     return row;
-  }) : [words ? emptyState('chat', 'No chats match.') : emptyState('chat', 'No chats yet. Open a listing and tap Contact seller.', 'Browse marketplace', goTab('market'))]));
+  }) : [words ? emptyState('chat', 'No chats match.') : emptyState('chat', 'No chats yet. Tap Contact seller on a listing, or Message on a profile.', 'Browse marketplace', goTab('market'))]));
   dressFaces($('chatList'));
 }
 async function openChats(){ tab('chats'); show('chats'); scrollTo(0, 0); const error = await refreshChats(); if (error) say(error.message); }
@@ -1813,14 +1813,19 @@ async function loadNotes(){
   body.replaceChildren(...(data.length ? data.map(n => {
     const row = el('div'); row.className = 'note' + (n.read_at ? '' : ' new');
     const open = el('button'); open.type = 'button';
-    open.append(el('span', n.actor_name + (n.kind === 'like' ? ' liked your post' : ' commented on your post')), el('small', '“' + n.snippet + '” · ' + n.community_name + ' · ' + when(n.created_at)));
+    const said = n.kind === 'like' ? ' liked your post' : n.kind === 'comment' ? ' commented on your post' : n.kind === 'new_post' ? ' posted: “' + n.snippet + '”' : ' replied to a post';
+    const line = el('span', n.actor_name + said); line.className = 'nline';
+    const meta = el('small', (n.kind === 'new_post' ? '' : '“' + n.snippet + '” · ') + n.community_name + ' · ' + when(n.created_at));
+    const av = face(n.actor_name, n.actor); av.classList.add('nav'); const txt = el('span'); txt.className = 'ntxt'; txt.append(line, meta);
+    open.append(av, txt);
     open.onclick = async () => {
       if (!n.read_at) { await db.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id); refreshNotes(); }
       await loadGroups(); openGroup(n.community_id, n.post_id, openNotes);
     };
     const x = button('×', async () => { const d = await db.from('notifications').delete().eq('id', n.id); if (d.error) return say(d.error.message); loadNotes(); refreshNotes(); }); x.className = 'x'; x.setAttribute('aria-label', 'Dismiss notification');
     row.append(open, x); return row;
-  }) : [emptyState('bell', 'No notifications yet. Likes and comments on your posts will show here.', 'Go to Home', goTab('home'))]));
+  }) : [emptyState('bell', 'No notifications yet. Likes, comments and new posts from people you follow will show here.', 'Go to Home', goTab('home'))]));
+  dressFaces(body);
 }
 async function openNotes(){
   tab('notes'); lastTab = 'notes'; say(''); show('notesPage'); scrollTo(0, 0);
@@ -1862,8 +1867,8 @@ async function openThread(id, draft){
   db.from('about').select('avatar_path').eq('id', chat.other).maybeSingle().then(({ data }) => {
     if (data && data.avatar_path && face.isConnected) { const pic = picture(data.avatar_path, ''); pic.className = 'face'; face.replaceWith(pic); }
   });
-  const img = picture(chat.photo_path, ''); img.onerror = () => img.remove();
-  $('threadHead').replaceChildren(img, el('span', chat.title));
+  const img = picture(chat.photo_path || '', ''); img.onerror = () => img.remove();
+  $('threadHead').replaceChildren(img, el('span', chat.title)); $('threadHead').style.display = chat.title ? '' : 'none';
   $('text').value = chat.last_body ? '' : (draft || ''); typed();
   const cached = msgCache.get(id);
   if (cached) await loadMessages({ data: cached }, true); else $('bubbles').replaceChildren();
