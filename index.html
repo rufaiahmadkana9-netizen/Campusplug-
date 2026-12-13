@@ -688,6 +688,55 @@ html[data-glass=performance] .profile-sticky-header.scrolled{-webkit-backdrop-fi
 .profile-sticky-header.scrolled .hs-search{display:none}
 .profile-sticky-header button.pfollow{min-height:32px;margin:0;padding:0 14px;font-size:14px}
 .profile-sticky-header .header-right-actions{gap:8px;align-items:center}
+
+/* ===== round 1: post card, engagement bar, detail page ===== */
+.post .ph{align-items:flex-start;justify-content:space-between;gap:8px}
+.phl{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.phl .nm{flex:0 1 auto;min-width:0}.phl .ago,.phl .vtick{flex:none}
+.hdl{color:var(--soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.hdl:empty{display:none}
+button.ab.more{width:32px;min-width:32px;min-height:32px;padding:0;margin:-4px -6px 0 auto;justify-content:center;color:var(--soft)}
+.post .pa,.pd .pa{max-width:100%;margin-left:-10px;margin-right:-6px}
+span.ab.views{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:40px;padding:0 10px;color:var(--soft);font-size:13px;font-weight:500}
+span.ab.views .i{width:18px;height:18px}
+button.ab.like[aria-pressed=true],button.ab.bm[aria-pressed=true]{color:var(--link)}
+button.ab.like[aria-pressed=true] .i,button.ab.bm[aria-pressed=true] .i{fill:currentColor}
+.post .body[role=link]{cursor:pointer}
+.post{cursor:default}
+body.inpost header{display:none}body.inpost main{padding-top:0;padding-bottom:0}
+#postPage,#bookmarksPage{margin:0 -16px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#postPage:not([hidden]){display:flex;flex-direction:column;min-height:100dvh}
+#bookmarksPage article.post{margin:0;padding:12px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+.pdtop{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;min-height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border-bottom:1px solid var(--line)}
+.pdtop h2{margin:0;padding:0;font-size:20px;font-weight:800}
+.pdtop .round0{margin:0}
+.pd{flex:1;padding:12px 16px 16px}
+.pdh{display:flex;align-items:flex-start;gap:12px}
+.face.big{width:48px;height:48px;font-size:19px}
+.pdnames{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.pdn1{display:flex;align-items:center;gap:6px;min-width:0}
+.pdn1 .nm{flex:0 1 auto;min-width:0}
+.pdbody{margin:12px 0;font-size:20px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.pdmeta{padding:12px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:14px}
+.pdcounts{display:flex;flex-wrap:wrap;gap:18px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--soft);font-size:14px}.pdcounts strong{color:var(--ink)}
+.pd .pa.big{padding:2px 0;border-bottom:1px solid var(--line);margin-right:-10px}
+.tcs{margin-top:2px}.tcnone{color:var(--soft);margin:16px 0}
+.tc{padding-top:12px}
+.tcrow{display:flex;gap:10px}.tcrow .face{width:32px;height:32px;font-size:13px}
+.tcmain{flex:1;min-width:0}.tcmain .ph{min-height:0}
+.tcn{font-size:15px;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcbody{margin:2px 0 0;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.tcacts{display:flex;gap:18px}
+.tkids{margin-left:15px;padding-left:25px;border-left:2px solid var(--line)}
+.tkids.flat{margin-left:0;padding-left:0;border-left:0}
+.pdcomp{position:sticky;bottom:0;margin-top:auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--glass);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);border-top:1px solid var(--line)}
+.rchip{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px;color:var(--soft);font-size:13px}
+.rchip .x{width:32px;min-height:32px;margin:0;padding:0;background:none;box-shadow:none;color:var(--soft)}
+:root{--pillbg:#0F1419;--pillfg:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pillbg:#EDF5F1;--pillfg:#0C1511}}
+:root[data-theme="dark"]{--pillbg:#EDF5F1;--pillfg:#0C1511}
+button.fpill{width:auto;min-height:28px;margin:0 0 0 4px;padding:0 14px;border:1px solid var(--pillbg);border-radius:999px;background:var(--pillbg);color:var(--pillfg);font-size:14px;font-weight:700;box-shadow:none;flex:none}
+button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -799,6 +848,8 @@ html[data-glass=performance] .profile-sticky-header.scrolled{-webkit-backdrop-fi
 <p id="gErr" class="err" role="alert"></p>
 <div class="sact"><button type="button" class="tx" id="gCancel">Cancel</button><button type="submit" class="gbtn" id="gCreate">Create community</button></div></form></div>
 <section id="group" hidden></section>
+<section id="postPage" hidden></section>
+<section id="bookmarksPage" hidden></section>
 <section id="settings" hidden></section>
 <div id="notes" hidden role="dialog" aria-label="Notifications"></div>
 <section id="soon" hidden><h2 id="soonTitle"></h2><div id="soonBody"></div></section>
@@ -913,16 +964,16 @@ addEventListener('resize', () => requestAnimationFrame(moveLens));
 addEventListener('orientationchange', () => setTimeout(moveLens, 250));
 if (window.ResizeObserver) new ResizeObserver(() => moveLens()).observe($('tabs'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
-function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
+function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden; if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
-  $('tabs').hidden = !nav || id === 'thread'; document.body.classList.toggle('hasnav', nav);
+  $('tabs').hidden = !nav || id === 'thread' || id === 'postPage'; document.body.classList.toggle('inpost', id === 'postPage'); if (id !== 'postPage' && id !== 'detail') navReset(); document.body.classList.toggle('hasnav', nav);
   document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav; $('postFab').hidden = id !== 'home' || !nav; closeDrawer(true); document.body.classList.toggle('inprof', id === 'detail' && !!document.querySelector('#detail .prof'));
   if (id === 'market') { document.querySelector('header').classList.remove('tuck'); syncHeader(); }
   if (id === 'market') tab('market');
   if (id !== 'thread') current = null; requestAnimationFrame(moveLens); }
 // Everything cached for one student is dropped on logout or when another account signs in.
 function resetSession(){
-  sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); ptCache.clear(); ptState.person = null; msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear();
+  sessionGen++; profileRun++; profileCache.clear(); profileInflight.clear(); ptCache.clear(); ptState.person = null; msgCache.clear(); msgPending.clear(); avatarCache.clear(); engStore.clear(); statStore.clear(); viewSeen.clear(); statQ.clear(); viewQ.clear(); postPrev = null; navReset();
   homeSeen.clear(); closeSearch(true); sCache.clear(); fstore.clear(); mineFollowing = null; closeStories(true); clearStoryCaches(); storyRows = []; storyRun++; leaveRoom(); meName = null; me = null; isAdmin = false; current = null; drawn = null;
 }
 async function route(){
@@ -939,6 +990,7 @@ async function route(){
   if (approved) { me = session.user.id; loadAvatar(); listen(); refreshChats(); refreshNotes(); warmProfile();
     if (location.hash === '#market') { show('market'); return loadListings(); }
     if (location.hash === '#chats') { lastTab = 'chats'; return openChats(); }
+    { const m = location.hash.match(/^#\/(post|profile)\/([0-9a-fA-F-]+)$/); if (m) { lastTab = 'home'; await openHome(); return m[1] === 'post' ? openPostPage(m[2], 'home') : openProfile(m[2]); } }
     lastTab = 'home'; return openHome(); }
   $('statusTitle').textContent = { pending:'Your ID is being reviewed.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
   show('done');
@@ -960,7 +1012,7 @@ $('signupForm').onsubmit = e => {
   if ($('newPassword').value !== $('again').value) return say('The two passwords do not match.');
   signIn(e, x => db.auth.signUp(x), { email: $('newEmail').value, password: $('newPassword').value });
 };
-addEventListener('hashchange', () => { say(''); route(); });
+addEventListener('hashchange', () => { if (Date.now() - navPopAt < 250 || (navDepth > 0 && /^#\/(post|profile)\//.test(location.hash))) return; say(''); route(); });
 $('verifyForm').onsubmit = async e => {
   e.preventDefault(); say('Uploading...');
   const btn = e.submitter; btn.disabled = true;
@@ -1813,14 +1865,15 @@ async function loadNotes(){
   body.replaceChildren(...(data.length ? data.map(n => {
     const row = el('div'); row.className = 'note' + (n.read_at ? '' : ' new');
     const open = el('button'); open.type = 'button';
-    const said = n.kind === 'like' ? ' liked your post' : n.kind === 'comment' ? ' commented on your post' : n.kind === 'new_post' ? ' posted: “' + n.snippet + '”' : ' replied to a post';
+    const said = n.kind === 'like' ? ' liked your post' : n.kind === 'comment' ? ' commented on your post' : n.kind === 'follow' ? ' followed you' : n.kind === 'new_post' ? ' posted: “' + n.snippet + '”' : ' replied to a post';
     const line = el('span', n.actor_name + said); line.className = 'nline';
-    const meta = el('small', (n.kind === 'new_post' ? '' : '“' + n.snippet + '” · ') + n.community_name + ' · ' + when(n.created_at));
+    const meta = el('small', (n.kind === 'new_post' || n.kind === 'follow' ? '' : '“' + n.snippet + '” · ') + (n.community_name ? n.community_name + ' · ' : '') + when(n.created_at));
     const av = face(n.actor_name, n.actor); av.classList.add('nav'); const txt = el('span'); txt.className = 'ntxt'; txt.append(line, meta);
     open.append(av, txt);
     open.onclick = async () => {
       if (!n.read_at) { await db.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id); refreshNotes(); }
-      await loadGroups(); openGroup(n.community_id, n.post_id, openNotes);
+      if (n.kind === 'follow') return goProfile(n.actor, { label: 'Back to notifications', go: openNotes });
+      openPostPage(n.post_id, 'notes');
     };
     const x = button('×', async () => { const d = await db.from('notifications').delete().eq('id', n.id); if (d.error) return say(d.error.message); loadNotes(); refreshNotes(); }); x.className = 'x'; x.setAttribute('aria-label', 'Dismiss notification');
     row.append(open, x); return row;
@@ -2552,81 +2605,281 @@ function engagement(p){
   }
   return e;
 }
+// ===== Round 1: post card, engagement bar, bookmarks, views, post detail, nested replies, routing =====
+// One shared record per post for the numbers the feed RPCs do not carry (views, bookmarks, @handle).
+const statStore = new Map(), viewSeen = new Set(), statQ = new Set(), viewQ = new Set(); let statTimer = 0, viewTimer = 0;
+function stat(id){
+  let s = statStore.get(id);
+  if (!s) { s = { views: 0, bookmarks: 0, bookmarked: false, handle: '', known: false, busy: false, want: false, last: 0, subs: new Set() }; statStore.set(id, s); }
+  return s;
+}
+const statPaint = s => s.subs.forEach(f => f());
+function statApply(r){
+  const s = stat(Number(r.post_id !== undefined ? r.post_id : r.id));
+  s.views = Number(r.views) || 0; s.bookmarks = Number(r.bookmarks) || 0; s.handle = r.handle || ''; s.known = true;
+  if (!s.busy) s.bookmarked = !!r.bookmarked;
+  statPaint(s);
+}
+function statWant(id){ if (stat(id).known || statQ.has(id)) return; statQ.add(id); clearTimeout(statTimer); statTimer = setTimeout(() => statFlush(), 60); }
+async function statFlush(ids){
+  ids = ids || [...statQ]; statQ.clear(); const gen = sessionGen;
+  for (let i = 0; i < ids.length; i += 60) {
+    const r = await db.rpc('post_stats', { ids: ids.slice(i, i + 60) });
+    if (gen !== sessionGen) return; if (r.error || !Array.isArray(r.data)) continue; r.data.forEach(statApply);
+  }
+}
+const bmMissing = e => e && (e.code === 'PGRST205' || e.code === '42P01' || /bookmarks/.test(e.message || '') && /schema cache|does not exist/i.test(e.message || ''));
+function bmToggle(id){
+  const s = stat(id), t = Date.now(); if (t - s.last < 300) return; s.last = t;
+  s.bookmarked = !s.bookmarked; s.bookmarks = Math.max(0, s.bookmarks + (s.bookmarked ? 1 : -1)); s.want = s.bookmarked; statPaint(s); bmSync(id);
+}
+async function bmSync(id){
+  const s = stat(id); if (s.busy) return; s.busy = true;
+  try {
+    for (;;) {
+      const target = s.want;
+      const r = target ? await db.from('bookmarks').insert({ post_id: id }) : await db.from('bookmarks').delete().eq('post_id', id);
+      if (r.error && r.error.code !== '23505') {
+        if (s.want === target) { s.bookmarked = !target; s.bookmarks = Math.max(0, s.bookmarks + (target ? -1 : 1)); s.want = s.bookmarked; statPaint(s); }
+        toast(bmMissing(r.error) ? 'Bookmarks are not switched on yet. Run engagement.sql in Supabase.' : 'Could not update that bookmark. Please try again.'); break;
+      }
+      if (s.want !== target) continue; break;
+    }
+  } finally { s.busy = false; }
+}
+// A post counts as viewed once at least half of it has been on screen for a second. The server keeps one view per student per post per day.
+function viewMark(id, node){
+  if (viewSeen.has(id)) return; viewSeen.add(id); if (viewObs && node) viewObs.unobserve(node);
+  viewQ.add(id); clearTimeout(viewTimer); viewTimer = setTimeout(viewFlush, 2000);
+}
+async function viewFlush(){
+  const ids = [...viewQ]; viewQ.clear(); if (!ids.length) return; const gen = sessionGen;
+  const r = await db.rpc('record_views', { ids }); if (gen !== sessionGen || r.error) return; statFlush(ids);
+}
+const viewObs = 'IntersectionObserver' in window ? new IntersectionObserver(list => {
+  for (const en of list) {
+    const n = en.target, ok = en.isIntersecting && (en.intersectionRatio >= .5 || en.intersectionRect.height >= innerHeight * .5);
+    clearTimeout(n._vt); if (ok) n._vt = setTimeout(() => viewMark(Number(n.dataset.post), n), 1000);
+  }
+}, { threshold: [0, .25, .5, .75, 1] }) : null;
+
+function postMenu(p, gone){
+  const menu = el('div'); menu.className = 'pmenu'; menu.hidden = true;
+  if (p.author === me) {
+    const d = el('button', 'Delete post'); d.type = 'button'; d.className = 'tx danger';
+    d.onclick = async () => {
+      if (!confirm('Delete this post?')) return;
+      const r = await db.from('posts').delete().eq('id', p.id).select(); if (r.error) return say(r.error.message);
+      document.querySelectorAll('article.post[data-post="' + p.id + '"]').forEach(x => x.remove()); if (gone) gone();
+    }; menu.append(d);
+  } else {
+    const r0 = el('button', 'Report post'); r0.type = 'button'; r0.className = 'tx';
+    r0.onclick = async () => {
+      const reason = (prompt('What is wrong with this post?') || '').trim();
+      if (!reason) return; if (reason.length < 3) return say('Please give a little more detail.');
+      const r = await db.from('post_reports').insert({ post_id: p.id, reason: reason.slice(0, 300) });
+      alert(!r.error ? 'Thank you. An admin will review it.' : r.error.code === '23505' ? 'You already reported this post.' : r.error.message);
+    }; menu.append(r0);
+  }
+  return menu;
+}
+const postLink = id => location.origin + location.pathname + '#/post/' + id;
+async function sharePost(p){
+  const text = p.body.slice(0, 200) + ' — ' + p.author_name + ' on CampusPlug', data = { title: 'CampusPlug', text, url: postLink(p.id) };
+  if (navigator.share) { try { await navigator.share(data); } catch {} return; }
+  try { await navigator.clipboard.writeText(text + ' ' + data.url); say('Copied. You can paste it anywhere.'); } catch { say('Sharing is not available in this browser.'); }
+}
+// The six icons, in one place, so the feed card and the detail page always match.
+function engagementBar(p, eng, opts){
+  const s = stat(p.id); let count = Number(p.comments) || 0;
+  const reply = iconButton('ab reply', 'Reply', 'reply', opts.onReply, count);
+  const repost = iconButton('ab repost', 'Repost', 'repeat', () => eng.toggle('repost'), eng.reposts);
+  const like = iconButton('ab like', 'Like', 'heart', () => eng.toggle('like'), eng.likes);
+  const views = el('span'); views.className = 'ab views'; views.append(icon('bars'), el('span', '')); views.setAttribute('role', 'img');
+  const bm = iconButton('ab bm', 'Bookmark', 'bookmark', () => bmToggle(p.id), 0);
+  const share = iconButton('ab share', 'Share', 'share', () => sharePost(p));
+  const bar = el('div'); bar.className = 'pa'; bar.append(reply, repost, like, views, bm, share);
+  const draw = () => {
+    like.setAttribute('aria-pressed', String(eng.liked)); like.lastChild.textContent = eng.likes > 0 ? String(eng.likes) : ''; like.setAttribute('aria-label', eng.liked ? 'Unlike' : 'Like');
+    repost.setAttribute('aria-pressed', String(eng.reposted)); repost.lastChild.textContent = eng.reposts > 0 ? String(eng.reposts) : ''; repost.setAttribute('aria-label', eng.reposted ? 'Undo repost' : 'Repost');
+    reply.lastChild.textContent = count > 0 ? String(count) : '';
+    bm.setAttribute('aria-pressed', String(s.bookmarked)); bm.setAttribute('aria-label', s.bookmarked ? 'Remove bookmark' : 'Bookmark'); bm.lastChild.textContent = s.bookmarks > 0 ? String(s.bookmarks) : '';
+    views.lastChild.textContent = s.known && s.views > 0 ? kfmt(s.views) : ''; views.setAttribute('aria-label', (s.known ? s.views : 0) + ' views');
+    if (opts.onDraw) opts.onDraw();
+  };
+  bar.setCount = n => { count = n; draw(); };
+  bar.draw = draw; draw(); return bar;
+}
 function postCard(g, p, ctx){
   const c = el('article'); c.className = 'post'; c.dataset.post = p.id;
   const main = el('div'); main.className = 'main';
-  const nm = el('button', p.author_name); nm.type = 'button'; nm.className = 'nm';
-  nm.addEventListener('pointerdown', () => { if (p.author && !profileCache.has(p.author)) fetchProfile(p.author).catch(() => {}); }, { passive: true });
-  nm.onclick = () => { backTo = ctx === 'profile' ? { label: 'Back to profile', go: profBack } : ctx === 'home' ? { label: 'Back to home', go: openHome } : { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
+  const goProfile = () => { backTo = ctx === 'home' ? { label: 'Back to home', go: openHome } : { label: 'Back to community', go: () => openGroup(g.id) }; openProfile(p.author); };
+  const nm = el('button', p.author_name); nm.type = 'button'; nm.className = 'nm'; nm.onclick = e => { e.stopPropagation(); goProfile(); };
+  const hd = el('span'); hd.className = 'hdl';
   const stamp = el('span', '· ' + ago(p.created_at)); stamp.className = 'ago'; stamp.title = when(p.created_at);
-  const head = el('div'); head.className = 'ph'; head.append(nm, ...(p.verified ? [tickEl()] : []), stamp);
-  const body = el('p', p.body); body.className = 'body';
-  let count = Number(p.comments);
-  const talk = el('div'); talk.className = 'thread'; talk.hidden = true; let loaded = false;
-  const eng = engagement(p);
-  const like = iconButton('ab like', 'Like', 'heart', () => eng.toggle('like'), eng.likes);
-  const repost = iconButton('ab repost', 'Repost', 'repeat', () => eng.toggle('repost'), eng.reposts);
-  const unsub = eng.watch(() => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) return unsub(); draw(); });
-  const reply = iconButton('ab reply', 'Replies', 'reply', async () => {
-    talk.hidden = !talk.hidden; reply.setAttribute('aria-expanded', String(!talk.hidden));
-    if (!talk.hidden && !loaded) { loaded = true; await thread(); }
-  }, count);
-  const share = iconButton('ab share', 'Share', 'share', async () => {
-    const text = p.body.slice(0, 200) + ' — ' + p.author_name + ' on CampusPlug', data = { title: 'CampusPlug', text, url: location.origin + location.pathname };
-    if (navigator.share) { try { await navigator.share(data); } catch {} return; }
-    try { await navigator.clipboard.writeText(text + ' ' + data.url); say('Copied. You can paste it anywhere.'); } catch { say('Sharing is not available in this browser.'); }
-  });
-  const menu = el('div'); menu.className = 'pmenu'; menu.hidden = true;
-  if (p.author === me) { const d = el('button', 'Delete post'); d.type = 'button'; d.className = 'tx danger'; d.onclick = async () => {
-    if (!confirm('Delete this post?')) return;
-    const r = await db.from('posts').delete().eq('id', p.id).select(); if (r.error) return say(r.error.message); c.remove(); }; menu.append(d); }
-  else { const r0 = el('button', 'Report post'); r0.type = 'button'; r0.className = 'tx'; r0.onclick = async () => {
-    const reason = (prompt('What is wrong with this post?') || '').trim();
-    if (!reason) return; if (reason.length < 3) return say('Please give a little more detail.');
-    const r = await db.from('post_reports').insert({ post_id: p.id, reason: reason.slice(0, 300) });
-    alert(!r.error ? 'Thank you. An admin will review it.' : r.error.code === '23505' ? 'You already reported this post.' : r.error.message); }; menu.append(r0); }
+  const who = el('div'); who.className = 'phl'; who.append(nm, ...(p.verified ? [tickEl()] : []), hd, stamp);
+  const menu = postMenu(p);
   const more = iconButton('ab more', 'More actions', 'more', () => { menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', String(!menu.hidden)); });
-  const acts = el('div'); acts.className = 'pa'; acts.append(reply, repost, like, share, more);
-  const draw = () => {
-    like.setAttribute('aria-pressed', String(eng.liked)); like.lastChild.textContent = eng.likes > 0 ? String(eng.likes) : ''; like.setAttribute('aria-label', eng.liked ? 'Unlike' : 'Like');
-    reply.lastChild.textContent = count > 0 ? String(count) : '';
-    repost.setAttribute('aria-pressed', String(eng.reposted)); repost.lastChild.textContent = eng.reposts > 0 ? String(eng.reposts) : ''; repost.setAttribute('aria-label', eng.reposted ? 'Undo repost' : 'Repost');
-  };
-  async function thread(){
-    const { data, error } = await db.rpc('post_thread', { p: p.id });
-    if (error) return say(error.message);
-    count = data.length; draw();
-    const list = data.map(k => {
-      const d = el('div'); d.className = 'cm';
-      const h = el('div'); h.className = 'ph'; const who = el('strong', k.author_name); const a = el('span', '· ' + ago(k.created_at)); a.className = 'ago'; h.append(who, a);
-      d.append(h, el('p', k.body));
-      if (k.author === me) { const x = el('button', 'Delete'); x.type = 'button'; x.className = 'tx'; x.onclick = async () => { const r = await db.from('post_comments').delete().eq('id', k.id); if (r.error) return say(r.error.message); thread(); }; d.append(x); }
-      return d;
-    });
-    const parts = list.length ? list : [Object.assign(el('p', 'No replies yet.'), { style: 'color:var(--soft);margin:4px 0' })];
-    {
-      const f = el('form'); f.className = 'cform'; const inp = el('input'); inp.maxLength = 300; inp.required = true; inp.placeholder = 'Post your reply'; inp.setAttribute('aria-label', 'Reply');
-      const send = iconButton('', 'Send reply', 'send', () => {}); send.type = 'submit'; send.onclick = null; f.append(inp, send);
-      f.onsubmit = async e => {
-        e.preventDefault(); if (send.disabled || !inp.value.trim()) return; send.disabled = true;
-        const r = await db.from('post_comments').insert({ post_id: p.id, body: inp.value.trim() });
-        send.disabled = false; if (r.error) return say(r.error.message); say(''); thread();
-      };
-      parts.push(f);
-    }
-    talk.replaceChildren(...parts);
-  }
-  c.openThread = () => { if (talk.hidden) reply.click(); };
-  draw();
-  if (ctx === 'home' || ctx === 'profile') {
-    if (p.reposted_by_name) { const rl = el('div'); rl.className = 'rpline'; rl.innerHTML = svgi(ICON.repeat); rl.append(el('span', (p.reposted_by === me ? 'You' : p.reposted_by_name) + ' reposted')); main.append(rl); }
-  }
+  const head = el('div'); head.className = 'ph'; head.append(who, more);
+  const body = el('p', p.body); body.className = 'body'; body.tabIndex = 0; body.setAttribute('role', 'link'); body.setAttribute('aria-label', 'Open post by ' + p.author_name);
+  const open = focus => openPostPage(p.id, ctx, focus);
+  body.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); open(); } };
+  c.onclick = e => { if (e.target.closest('button,a,input,textarea,.pmenu,.pa,.face')) return; const sel = getSelection(); if (sel && String(sel)) return; open(); };
+  const eng = engagement(p), s = stat(p.id);
+  const acts = engagementBar(p, eng, { onReply: () => open(true), onDraw: () => { hd.textContent = s.handle ? '@' + s.handle : ''; } });
+  const un1 = eng.watch(() => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) return un1(); acts.draw(); });
+  const sub = () => { if (c.isConnected) c.dataset.seen = '1'; else if (c.dataset.seen) { s.subs.delete(sub); return; } acts.draw(); };
+  s.subs.add(sub);
+  c.openThread = () => {};
+  if (ctx === 'home' && p.reposted_by_name) { const rl = el('div'); rl.className = 'rpline'; rl.innerHTML = svgi(ICON.repeat); rl.append(el('span', (p.reposted_by === me ? 'You' : p.reposted_by_name) + ' reposted')); main.append(rl); }
   main.append(head);
-  if ((ctx === 'home' || ctx === 'profile') && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = () => openGroup(p.community_id, undefined, ctx === 'profile' ? profBack : openHome); main.append(ct); }
-  main.append(body, acts, menu, talk);
+  if (ctx === 'home' && p.community_name && p.community_name.trim().toLowerCase() !== 'campus feed') { const ct = el('button', 'in ' + p.community_name); ct.type = 'button'; ct.className = 'ctag'; ct.onclick = e => { e.stopPropagation(); openGroup(p.community_id, undefined, openHome); }; main.append(ct); }
+  main.append(body, acts, menu);
   c.append(face(p.author_name, p.author), main);
+  statWant(p.id); if (viewObs) viewObs.observe(c);
   return c;
 }
+
+// ---- tiny router: only the two screens that can be linked to. Everything else keeps working as before. ----
+let navDepth = 0, navBack = null, navPopAt = 0, postPrev = null, postRun = 0;
+function navPush(hash, back){
+  navBack = back;
+  if (location.hash === hash) return;
+  try { history.pushState({ cp: 1 }, '', hash); navDepth++; } catch (e) {}
+}
+function navReset(){ if (navDepth || /^#\/(post|profile)\//.test(location.hash)) { navDepth = 0; navBack = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }
+addEventListener('popstate', () => { navPopAt = Date.now(); if (navDepth > 0) { navDepth--; const b = navBack; navBack = null; if (b) b(true); } });
+function goProfile(person, ret){
+  backTo = ret || { label: 'Back', go: openNotes };
+  navPush('#/profile/' + person, () => { if (ret && ret.go) ret.go(); else openNotes(); });
+  openProfile(person);
+}
+const SECTIONS = ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','bookmarksPage'];
+function closePostPage(fromPop){
+  postRun++;
+  const pr = postPrev || { sec: 'home', y: 0 }; postPrev = null;
+  if (!fromPop && navDepth > 0) { navBack = null; history.back(); }
+  else navDepth = 0;
+  show(pr.sec); scrollTo(0, pr.y || 0);
+  if (pr.sec === 'home' && !$('homeFeed').children.length) openHome();
+}
+async function openPostPage(id, from, focus, keep){
+  id = Number(id); if (!id) return; say('');
+  const cur = SECTIONS.find(s => !$(s).hidden);
+  if (!keep || !postPrev) { if (cur) postPrev = { sec: cur, y: scrollY }; else if (!postPrev) postPrev = { sec: 'home', y: 0 }; }
+  const run = ++postRun, page = $('postPage');
+  navPush('#/post/' + id, closePostPage); show('postPage'); scrollTo(0, 0);
+  const back = button('', () => closePostPage(), true); back.className = 'round0 pdback'; back.setAttribute('aria-label', 'Back'); back.innerHTML = svgi(ICON.back);
+  const top = el('div'); top.className = 'pdtop'; top.append(back, el('h2', 'Post'));
+  const sk = el('div'); sk.className = 'post sk-post'; sk.innerHTML = '<i class="sk"></i><div><i class="sk"></i><i class="sk"></i></div>';
+  page.replaceChildren(top, sk);
+  const r = await db.rpc('post_one', { p: id });
+  if (run !== postRun) return;
+  if (r.error) { const miss = /post_one|schema cache/i.test(r.error.message); return page.replaceChildren(top, emptyState('note', miss ? 'Posts are not switched on yet. Run engagement.sql in Supabase.' : 'Could not load this post. ' + r.error.message)); }
+  const row = Array.isArray(r.data) ? r.data[0] : r.data;
+  if (!row) return page.replaceChildren(top, emptyState('note', 'This post is no longer available.', 'Go to Home', () => { closePostPage(); }));
+  statApply({ ...row, post_id: row.id });
+  const p = { ...row, comments: row.comments }, eng = engagement(p), s = stat(p.id);
+  // header: avatar, name + tick + follow pill, @handle, three-dot at the far right
+  const nm = el('button', p.author_name); nm.type = 'button'; nm.className = 'nm';
+  nm.onclick = () => { backTo = { label: 'Back to post', go: () => openPostPage(id, from, false, true) }; openProfile(p.author); };
+  const line1 = el('div'); line1.className = 'pdn1'; line1.append(nm, ...(p.verified ? [tickEl()] : []));
+  if (p.author !== me) {
+    const fb = followButton(p.author, p.author_name, 'fpill'); line1.append(fb);
+    if (!fget(p.author).known) db.rpc('profile_social', { person: p.author }).then(x => { if (x.data && x.data[0]) fseed(p.author, x.data[0]); });
+  }
+  const handle = el('span', p.handle ? '@' + p.handle : ''); handle.className = 'hdl';
+  const names = el('div'); names.className = 'pdnames'; names.append(line1, handle);
+  const menu = postMenu(p, () => closePostPage());
+  const more = iconButton('ab more', 'More actions', 'more', () => { menu.hidden = !menu.hidden; more.setAttribute('aria-expanded', String(!menu.hidden)); });
+  const head = el('div'); head.className = 'pdh'; const fc = face(p.author_name, p.author); fc.classList.add('big'); head.append(fc, names, more);
+  const body = el('p', p.body); body.className = 'pdbody';
+  const meta = el('div'); meta.className = 'pdmeta';
+  const counts = el('div'); counts.className = 'pdcounts';
+  const bar = engagementBar(p, eng, { onReply: () => inp.focus(), onDraw: () => {
+    handle.textContent = s.handle ? '@' + s.handle : '';
+    meta.textContent = when(p.created_at) + (s.known ? ' · ' + fnum(s.views) + (s.views === 1 ? ' view' : ' views') : '');
+    const parts = [[eng.reposts, 'Repost'], [eng.likes, 'Like'], [s.bookmarks, 'Bookmark']].filter(x => x[0] > 0).map(x => { const b = el('span'); b.append(Object.assign(el('strong', fnum(x[0])), {}), ' ' + x[1] + (x[0] === 1 ? '' : 's')); return b; });
+    counts.replaceChildren(...parts); counts.hidden = !parts.length;
+  } });
+  bar.classList.add('big');
+  const sub = () => { if (page.contains(bar)) bar.draw(); else { s.subs.delete(sub); un(); } }; s.subs.add(sub); const un = eng.watch(sub);
+  // thread + composer
+  const thread = el('div'); thread.className = 'tcs';
+  let replyTo = null, total = Number(p.comments) || 0;
+  const chip = el('div'); chip.className = 'rchip'; chip.hidden = true;
+  const chipTxt = el('span'); const chipX = button('×', () => setReply(null)); chipX.type = 'button'; chipX.className = 'x'; chipX.setAttribute('aria-label', 'Cancel reply'); chip.append(chipTxt, chipX);
+  const form = el('form'); form.className = 'cform'; const inp = el('input'); inp.maxLength = 300; inp.required = true; inp.placeholder = 'Post your reply'; inp.setAttribute('aria-label', 'Reply'); inp.autocomplete = 'off';
+  const send = iconButton('', 'Send reply', 'send', () => {}); send.type = 'submit'; send.onclick = null; form.append(inp, send);
+  const comp = el('div'); comp.className = 'pdcomp'; comp.append(chip, form);
+  function setReply(k){ replyTo = k; chip.hidden = !k; if (k) { chipTxt.textContent = 'Replying to ' + k.author_name; inp.placeholder = 'Reply to ' + k.author_name; inp.focus(); } else inp.placeholder = 'Post your reply'; }
+  function node(k, kids, depth){
+    const d = el('div'); d.className = 'tc';
+    const row = el('div'); row.className = 'tcrow';
+    const hh = el('div'); hh.className = 'ph'; const who = el('strong', k.author_name); who.className = 'tcn';
+    const hl = el('span', k.handle ? '@' + k.handle : ''); hl.className = 'hdl'; const a = el('span', '· ' + ago(k.created_at)); a.className = 'ago';
+    const wl = el('div'); wl.className = 'phl'; wl.append(who, ...(k.verified ? [tickEl()] : []), hl, a); hh.append(wl);
+    const col = el('div'); col.className = 'tcmain'; col.append(hh);
+    const txt = el('p', k.body); txt.className = 'tcbody';
+    const acts = el('div'); acts.className = 'tcacts';
+    const rb = el('button', 'Reply'); rb.type = 'button'; rb.className = 'tx'; rb.onclick = () => setReply(k);
+    acts.append(rb);
+    if (k.author === me) {
+      const x = el('button', 'Delete'); x.type = 'button'; x.className = 'tx';
+      x.onclick = async () => {
+        if (!confirm((kids.get(k.id) || []).length ? 'Delete this reply and the replies under it?' : 'Delete this reply?')) return;
+        const dr = await db.from('post_comments').delete().eq('id', k.id); if (dr.error) return say(dr.error.message); loadTree();
+      }; acts.append(x);
+    }
+    col.append(txt, acts);
+    const av = face(k.author_name, k.author); row.append(av, col); d.append(row);
+    const ch = kids.get(k.id) || [];
+    if (ch.length) { const w = el('div'); w.className = 'tkids' + (depth >= 2 ? ' flat' : ''); ch.forEach(c2 => w.append(node(c2, kids, depth + 1))); d.append(w); }
+    return d;
+  }
+  async function loadTree(){
+    let r2 = await db.rpc('post_thread_tree', { p: id });
+    if (r2.error && /post_thread_tree|schema cache/i.test(r2.error.message)) { r2 = await db.rpc('post_thread', { p: id }); if (r2.data) r2.data = r2.data.map(k => ({ ...k, parent_id: null })); }
+    if (run !== postRun) return;
+    if (r2.error) return thread.replaceChildren(el('p', r2.error.message));
+    const data = r2.data || [], ids = new Set(data.map(k => k.id)), kids = new Map();
+    for (const k of data) { const key = k.parent_id && ids.has(k.parent_id) ? k.parent_id : 0; if (!kids.has(key)) kids.set(key, []); kids.get(key).push(k); }
+    total = data.length; bar.setCount(total);
+    thread.replaceChildren(...((kids.get(0) || []).map(k => node(k, kids, 0))));
+    if (!data.length) thread.append(Object.assign(el('p', 'No replies yet. Be the first.'), { className: 'tcnone' }));
+    dressFaces(thread);
+  }
+  form.onsubmit = async e => {
+    e.preventDefault(); const text = inp.value.trim(); if (send.disabled || !text) return; send.disabled = true;
+    const row2 = { post_id: id, body: text }; if (replyTo) row2.parent_id = replyTo.id;
+    const w = await db.from('post_comments').insert(row2); send.disabled = false;
+    if (w.error) return say(/parent_id|schema cache/i.test(w.error.message) ? 'Replies to replies need one database update. Run engagement.sql in Supabase.' : w.error.message);
+    inp.value = ''; say(''); setReply(null); await loadTree();
+  };
+  page.replaceChildren(top, Object.assign(el('div'), { className: 'pd' }), comp);
+  const pd = page.querySelector('.pd'); pd.append(head, menu, body, meta, counts, bar, thread);
+  dressFaces(page); loadTree(); viewMark(id, null);
+  if (focus) setTimeout(() => inp.focus({ preventScroll: true }), 50);
+}
+
+// ---- Bookmarks list ----
+async function openBookmarks(){
+  say(''); show('bookmarksPage'); scrollTo(0, 0); navReset();
+  const page = $('bookmarksPage'), list = el('div'); list.id = 'bmList';
+  const back = button('', () => openHome(), true); back.className = 'round0'; back.setAttribute('aria-label', 'Back'); back.innerHTML = svgi(ICON.back);
+  const top = el('div'); top.className = 'pdtop'; top.append(back, el('h2', 'Bookmarks'));
+  page.replaceChildren(top, list); await loadBookmarks(list, null);
+}
+async function loadBookmarks(list, before){
+  const r = await db.rpc('my_bookmarks', { before });
+  if (r.error) return list.append(emptyState('bookmark', /my_bookmarks|schema cache/i.test(r.error.message) ? 'Bookmarks are not switched on yet. Run engagement.sql in Supabase.' : r.error.message));
+  list.querySelector('.more')?.remove(); const rows = r.data || [];
+  if (!rows.length && !before) return list.append(emptyState('bookmark', 'No bookmarks yet. Tap the bookmark icon on a post to keep it here.'));
+  for (const p of rows) { const s = stat(p.id); if (!s.known) s.bookmarked = true; list.append(postCard({ id: p.community_id, name: p.community_name }, p, 'home')); }
+  if (rows.length === 20) { const m = el('button', 'Load more'); m.type = 'button'; m.className = 'li more'; m.style.justifyContent = 'center'; m.onclick = () => loadBookmarks(list, rows[19].saved_at); list.append(m); }
+  dressFaces(list);
+}
+
 async function loadPostReports(){
   const { data, error } = await db.from('post_reports').select('id, reason, posts(id, body, author)').order('created_at').limit(20);
   if (error) return say(error.message);
@@ -2645,6 +2898,7 @@ async function loadPostReports(){
 
 
 const ICON = {
+  bars:'<line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/>',
   menu:'<path d="M4 6h16M4 12h16M4 18h16"/>', plus:'<path d="M5 12h14M12 5v14"/>', cal:'<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>', msgc:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>', dots:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   gear:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>', ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>', flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22V15"/>',
   img:'<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', vid:'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
@@ -2770,7 +3024,8 @@ function fillDrawer(){
   if (!cached) fetchProfile(me).then(d => { if (d && document.body.classList.contains('drawer-open') && d.who) paint(d.who.full_name, d.social && d.social.handle); }).catch(() => {});
   $('drawerLinks').replaceChildren(
     drawerRow('users', 'Communities', () => openGroups('mine')),
-    drawerRow('bookmark', 'Saved items', () => $('savedBtn').click()),
+    drawerRow('bookmark', 'Bookmarks', () => openBookmarks()),
+    drawerRow('bag', 'Saved items', () => $('savedBtn').click()),
     drawerRow('gear', 'Settings', () => { say(''); openSettings(); }),
     ...(isAdmin ? [drawerRow('shield', 'Admin', () => $('adminBtn').click())] : []),
     drawerRow('lock', 'Privacy notice', () => $('privacyBtn').click()),
