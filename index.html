@@ -832,6 +832,32 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 
 /* remote pictures are never mirrored; only the host's own selfie preview is */
 .livestage video,.livestage .livevid{transform:none !important}
+/* ===== Live v2: X-style layout ===== */
+.livetiles{position:absolute;inset:0;display:flex;flex-direction:column;background:#000}
+.lvtile{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#000}
+.livetiles.split .lvtile+.lvtile{border-top:2px solid #000}
+.lvtile .livevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lvtile.remote .livevid{transform:none !important}
+.lvname{display:none;position:absolute;left:10px;z-index:1;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;font-weight:600;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.livetiles.split .lvname{display:inline-block}.livetiles.split .lvtile:first-child .lvname{bottom:8px}.livetiles.split .lvtile:last-child .lvname{top:8px}
+.lvright{display:flex;align-items:center;gap:8px;flex:none}.lvright .lvb{width:40px;height:40px}.lvright .lvb svg{width:20px;height:20px}
+.lvnm{font-size:14px;max-width:32vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 3px rgba(0,0,0,.6)}.lvnm:empty{display:none}
+.livewho img.face{width:34px;height:34px;object-fit:cover;border-radius:50%;flex:none}
+.lvdock{position:absolute;z-index:3;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:10px;padding:90px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.85) 0,rgba(0,0,0,.55) 50%,rgba(0,0,0,0) 100%);pointer-events:none}
+.lvdock>*{pointer-events:auto}
+.lvdock .livechat{position:static;left:auto;right:auto;bottom:auto;max-height:30vh;margin-right:52px;pointer-events:none}
+.lvdock .livebar{position:static;padding:0;background:none}
+.lvdock .livectl{position:static;gap:16px}
+.lvinput{position:relative;flex:1;min-width:0;display:flex}.lvinput input{padding-right:46px}
+.lvinput .lvb.send{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:38px;height:38px;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.lvb.on{background:var(--accent,#1d9bf0);color:#fff}.lvb[hidden]{display:none}
+.lvcoctl{display:flex;justify-content:center;gap:14px}.lvcoctl[hidden]{display:none}
+.lvcohost{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(30,30,30,.62);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14)}.lvcohost[hidden]{display:none}
+.lvcohost .face{width:38px;height:38px;flex:none;font-size:16px;object-fit:cover;border-radius:50%}
+.lvctx{flex:1;min-width:0;font-size:14px;line-height:1.25;overflow-wrap:anywhere}.lvctx small{display:block;opacity:.7;font-size:12px}
+.lvcb{all:unset;box-sizing:border-box;min-height:36px;padding:0 14px;border-radius:18px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;background:rgba(255,255,255,.18);color:#fff;flex:none}
+.lvcb.go{background:#fff;color:#111}.lvcb:disabled{opacity:.5;cursor:default}.lvcb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.liveinfo{top:calc(58px + env(safe-area-inset-top))}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3335,12 +3361,14 @@ const LV_ICON = {
   camoff:'<path d="M10.7 5H12a2 2 0 0 1 2 2v1.3M16 16v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="m22 8-6 4 6 4V8z"/><line x1="2" x2="22" y1="2" y2="22"/>',
   flip:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
+  userminus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/>',
   heartf:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z" fill="currentColor"/>'
 };
 const LV_MAX_MIN = 120, LV_WARN_AT = 0.8;
-// Phone-friendly capture: portrait, modest size and 24 frames a second keeps the phone cool and the data use low.
-// (To trade quality for heat, change these numbers. 720 x 1280 is the next step up.)
-const LV_RES = { width: 540, height: 960, frameRate: 24 };
+// Phone capture: portrait 720p at 24 frames a second (h264 uses the phone's video chip, which keeps heat down).
+// (If a phone gets too warm, lower these numbers, for example 540 x 960.)
+const LV_RES = { width: 720, height: 1280, frameRate: 24 };
 function lvHostRoom(LK, facing){
   return new LK.Room({
     adaptiveStream: true, dynacast: true,
@@ -3427,7 +3455,7 @@ async function openLiveSetup(){
   const go = el('button', 'Go Live'); go.type = 'button'; go.className = 'livego'; go.disabled = true;
   row.append(mb, cb, fb);
   panel.append(title, aud, row, msg, go);
-  root.append(vid, top, panel);
+  root.append(vid, top, panel); lvFit(vid);
   function stop(){ if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } vid.srcObject = null; }
   async function start(){
     stop(); msg.textContent = '';
@@ -3445,6 +3473,7 @@ async function openLiveSetup(){
   go.onclick = async () => {
     const t = title.value.trim(); if (!t) { msg.textContent = 'Give your live a title first.'; title.focus(); return; }
     if (busy) return; busy = true; go.disabled = true; go.textContent = 'Starting…'; msg.textContent = '';
+    const au = lvAudioUnlock();      // unlocked inside this tap so the host can hear a co-host later
     let sid = null;
     try {
       const LK = await loadLivekit();
@@ -3453,8 +3482,9 @@ async function openLiveSetup(){
       sid = s.data;
       const tk = await lvToken({ streamId: sid });
       stop();
-      await lvBroadcast(root, LK, sid, tk, t, mic, cam, face);
+      await lvBroadcast(root, LK, sid, tk, t, mic, cam, face, au);
     } catch (e) {
+      try { au.pause(); au.removeAttribute('src'); } catch (e2) {}
       if (sid) { db.rpc('end_live', { sid }).then(() => {}, () => {}); }
       busy = false; go.textContent = 'Go Live'; msg.textContent = e.message || 'Could not go live.'; if ($('livePage') === root && !stream) start(); else go.disabled = false;
     }
@@ -3464,9 +3494,38 @@ async function openLiveSetup(){
   start();
 }
 
+// ---------- picture fit: stops faces being cut off ("zoomed in") ----------
+// The picture fills its box (cover) unless that would crop a lot (a sideways or very wide feed), then the whole picture is shown (contain).
+// It re-checks when the video reports its real size and whenever the box changes size (rotation, split screen).
+function lvFit(v){
+  const run = () => {
+    const box = v.parentElement, w = v.videoWidth, h = v.videoHeight; if (!box || !w || !h || !box.clientWidth || !box.clientHeight) return;
+    const r = box.clientWidth / box.clientHeight, s = w / h, split = !!box.closest('.livetiles.split');
+    v.style.objectFit = split || Math.max(r / s, s / r) <= 1.3 ? 'cover' : 'contain';
+    v.style.objectPosition = split ? '50% 28%' : '50% 50%';
+  };
+  v._fit = run; v.addEventListener('loadedmetadata', run); v.addEventListener('resize', run);
+  try { if (window.ResizeObserver && v.parentElement) new ResizeObserver(run).observe(v.parentElement); } catch (e) {}
+  run();
+}
+// The video area: one picture, or two (host on top, co-host below) when a co-host is on.
+function lvTiles(root, hostId){
+  const box = el('div'); box.className = 'livetiles'; root.append(box); const map = new Map();
+  const lay = () => { const h = map.get(hostId); if (h && box.firstChild !== h) box.prepend(h); box.classList.toggle('split', map.size > 1); map.forEach(t => { const v = t.querySelector('video'); if (v && v._fit) v._fit(); }); };
+  const api = {
+    box, has: id => map.has(id),
+    set(id, v, label, mine){
+      api.drop(id); const t = el('div'); t.className = 'lvtile ' + (mine ? 'mine' : 'remote'); v.classList.add('livevid'); const nm = el('span', label || 'Student'); nm.className = 'lvname';
+      t.append(v, nm); box.append(t); map.set(id, t); lvFit(v); lay();
+    },
+    drop(id){ const t = map.get(id); if (!t) return; t.querySelectorAll('video').forEach(v => { try { v.pause(); v.srcObject = null; } catch (e) {} }); t.remove(); map.delete(id); lay(); }
+  };
+  return api;
+}
+
 // ---------- shared pieces ----------
-function lvChat(root){
-  const ul = el('ul'); ul.className = 'livechat'; ul.setAttribute('aria-live', 'polite'); ul.setAttribute('aria-label', 'Live chat'); root.append(ul);
+function lvChat(parent){
+  const ul = el('ul'); ul.className = 'livechat'; ul.setAttribute('aria-live', 'polite'); ul.setAttribute('aria-label', 'Live chat'); parent.append(ul);
   return c => { if (!c || !c.id || ul.querySelector('[data-id="' + c.id + '"]')) return; const li = el('li'); li.dataset.id = c.id; li.append(el('strong', c.user_name || 'Student'), document.createTextNode(' ' + c.text)); ul.append(li); while (ul.children.length > 40) ul.firstChild.remove(); ul.scrollTop = ul.scrollHeight; };
 }
 function lvHeart(root){
@@ -3474,40 +3533,92 @@ function lvHeart(root){
   const h = el('span'); h.className = 'lvheart'; h.innerHTML = svgi(LV_ICON.heartf); h.style.setProperty('--dx', Math.round((Math.random() - .5) * 90) + 'px'); h.style.right = (18 + Math.round(Math.random() * 22)) + 'px';
   h.addEventListener('animationend', () => h.remove()); root.append(h); if (calm()) setTimeout(() => h.remove(), 600);
 }
-function lvTop(root, onClose){
+// Top bar: avatar (+ name), red LIVE pill, viewer count on the left; glass buttons on the right.
+function lvTop(root, onClose, name, uid, extra){
   const top = el('div'); top.className = 'livetop';
-  const who = el('div'); who.className = 'livewho'; const f = face(meName || 'You', me); const pill = el('span', 'LIVE'); pill.className = 'livepill';
+  const who = el('div'); who.className = 'livewho'; const f = face(name || 'You', uid), nm = el('strong', name || ''); nm.className = 'lvnm'; const pill = el('span', 'LIVE'); pill.className = 'livepill';
   const cnt = el('span'); cnt.className = 'livecnt'; cnt.innerHTML = svgi(LV_ICON.eye); const n = el('b', '0'); cnt.append(n); cnt.setAttribute('aria-label', 'Viewers');
   const timer = el('span'); timer.className = 'livetimer'; timer.hidden = true;
-  who.append(f, pill, cnt, timer); const x = lvBtn('close', 'Close', '', onClose); top.append(who, x); root.append(top);
+  who.append(f, nm, pill, cnt, timer); const rt = el('div'); rt.className = 'lvright'; const x = lvBtn('close', 'Close', '', onClose); rt.append(...(extra || []), x); top.append(who, rt); root.append(top);
+  dressFaces(top).catch(() => {});
   return { who, f, n, timer, x };
 }
+const lvEnc = new TextEncoder(), lvDec = new TextDecoder();
+// Small private messages over the live connection (no database). Only to one person.
+function lvSend(room, id, o){ try { Promise.resolve(room.localParticipant.publishData(lvEnc.encode(JSON.stringify(o)), { reliable: true, destinationIdentities: [id] })).catch(() => {}); } catch (e) {} }
+function lvDock(root){ const d = el('div'); d.className = 'lvdock'; root.append(d); return d; }
 
 // ---------- the broadcast ----------
-async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing){
+async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing, au){
   const room = lvHostRoom(LK, facing);
   try { await room.connect(tk.url, tk.token); } catch (e) { throw new Error('Could not connect to the live. Check your connection and try again.'); }
+  try { await myName(); } catch (e) {}
   let curFace = facing;
   root.replaceChildren(); root.setAttribute('aria-label', 'You are live');
-  const vid = el('video'); vid.className = 'livevid'; vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.autoplay = true; lvMirror(vid, facing === 'user');
-  const addC = (() => { root.append(vid); return lvChat(root); })();
-  L = { id: sid, host: true, room, root, timers: [], ch: null, gen: sessionGen, ended: false, endsAt: new Date(tk.ends_at).getTime(), warned: false };
-  const t = lvTop(root, () => { if (confirm('End your live broadcast?')) lvClose('You ended your live.'); });
+  const tiles = lvTiles(root, me);
+  const vid = el('video'); vid.muted = true; vid.playsInline = true; vid.setAttribute('playsinline', ''); vid.autoplay = true; lvMirror(vid, facing === 'user'); tiles.set(me, vid, 'You', true);
+  L = { id: sid, host: true, room, root, timers: [], ch: null, gen: sessionGen, ended: false, endsAt: new Date(tk.ends_at).getTime(), warned: false, au };
+  const audioBox = el('div'); audioBox.hidden = true; audioBox.append(au); root.append(audioBox);
+  const t = lvTop(root, () => { if (confirm('End your live broadcast?')) lvClose('You ended your live.'); }, '', me);
   t.f.title = title; const poor = el('div'); poor.className = 'livepoor'; poor.hidden = true; root.append(poor);
+  const dock = lvDock(root), banner = el('div'); banner.className = 'lvcohost'; banner.hidden = true; banner.setAttribute('role', 'group'); banner.setAttribute('aria-label', 'Request to join'); dock.append(banner);
+  const addC = lvChat(dock);
   const ctl = el('div'); ctl.className = 'livectl';
   const mb = lvBtn('mic', 'Mute microphone', '', async () => { mic = !mic; try { await room.localParticipant.setMicrophoneEnabled(mic); } catch (e) { mic = !mic; toast('Could not change the microphone.'); } lvSet(mb, mic ? 'mic' : 'micoff', mic ? 'Mute microphone' : 'Unmute microphone', mic); });
   const cb = lvBtn('cam', 'Turn camera off', '', async () => { cam = !cam; try { await room.localParticipant.setCameraEnabled(cam, { facingMode: curFace, resolution: LV_RES }); } catch (e) { cam = !cam; toast('Could not change the camera.'); } vid.style.visibility = cam ? '' : 'hidden'; lvSet(cb, cam ? 'cam' : 'camoff', cam ? 'Turn camera off' : 'Turn camera on', cam); });
   let flipping = false;
   const fb = lvBtn('flip', 'Flip camera', '', async () => { if (flipping) return; flipping = true; try { const front = await lvFlip(LK, room); curFace = front ? 'user' : 'environment'; lvMirror(vid, front); } catch (e) { toast('Could not flip the camera.'); } flipping = false; });
+  const rmB = lvBtn('userminus', 'Remove co-host', '', () => removeCo()); rmB.hidden = true;
   lvSet(mb, mic ? 'mic' : 'micoff', 'Mute microphone', mic); lvSet(cb, cam ? 'cam' : 'camoff', 'Turn camera off', cam);
-  ctl.append(mb, cb, fb); root.append(ctl);
+  ctl.append(mb, cb, fb, rmB); dock.append(ctl);
+
+  // --- co-host requests (all over the live connection) ---
+  const q = []; let co = null, working = false;
+  const paint = () => {
+    banner.replaceChildren(); const r = q[0]; banner.hidden = !r; if (!r) return;
+    const f = face(r.name, r.id), tx = el('div'); tx.className = 'lvctx'; tx.append(el('strong', r.name), document.createTextNode(' wants to join')); if (q.length > 1) tx.append(el('small', '+' + (q.length - 1) + ' more waiting'));
+    const no = el('button', 'Decline'); no.type = 'button'; no.className = 'lvcb'; no.onclick = decline;
+    const yes = el('button', 'Accept'); yes.type = 'button'; yes.className = 'lvcb go'; yes.disabled = working; yes.onclick = accept;
+    banner.append(f, tx, no, yes); dressFaces(banner).catch(() => {});
+  };
+  const decline = () => { const r = q.shift(); if (r) lvSend(room, r.id, { t: 'dec' }); paint(); };
+  const accept = async () => {
+    const r = q[0]; if (!r || working) return; working = true; paint();
+    try { await lvToken({ streamId: sid, action: 'promote', target: r.id }); }
+    catch (e) { working = false; if (q[0] === r) q.shift(); paint(); toast(e.message || 'Could not add the co-host.'); return; }
+    working = false; if (!L || L.room !== room) return;
+    const i = q.indexOf(r); if (i >= 0) q.splice(i, 1);
+    co = { id: r.id, name: r.name }; rmB.hidden = false;
+    lvSend(room, r.id, { t: 'acc' }); q.splice(0).forEach(o => lvSend(room, o.id, { t: 'dec', why: 'busy' })); paint();
+  };
+  const dropCo = (id, tellFn) => { if (!co || co.id !== id) return; const c = co; co = null; rmB.hidden = true; tiles.drop(c.id); if (tellFn) tellFn(c); lvToken({ streamId: sid, action: 'demote', target: c.id }).catch(() => {}); };
+  const removeCo = () => dropCo(co && co.id, c => lvSend(room, c.id, { t: 'rm' }));
+  const forget = id => { const i = q.findIndex(o => o.id === id); if (i >= 0) { q.splice(i, 1); paint(); } };
+
   room.on(LK.RoomEvent.Disconnected, () => { if (L && L.room === room && !L.ended) lvClose('The connection was lost, so your live ended.'); });
-  room.on(LK.RoomEvent.ConnectionQualityChanged, (q, p) => { if (p && p.isLocal) { poor.hidden = !(q === LK.ConnectionQuality.Poor || q === LK.ConnectionQuality.Lost); poor.textContent = 'Poor connection'; } });
+  room.on(LK.RoomEvent.ConnectionQualityChanged, (qq, p) => { if (p && p.isLocal) { poor.hidden = !(qq === LK.ConnectionQuality.Poor || qq === LK.ConnectionQuality.Lost); poor.textContent = 'Poor connection'; } });
   room.on(LK.RoomEvent.Reconnecting, () => { poor.hidden = false; poor.textContent = 'Reconnecting…'; });
   room.on(LK.RoomEvent.Reconnected, () => { poor.hidden = true; });
-  room.on(LK.RoomEvent.DataReceived, () => lvHeart(root));
+  room.on(LK.RoomEvent.DataReceived, (payload, p) => {
+    if (!p) return; let s = ''; try { s = lvDec.decode(payload); } catch (e) { return; }
+    if (s === 'h') return lvHeart(root);
+    let m; try { m = JSON.parse(s); } catch (e) { return; } if (!m || typeof m.t !== 'string') return;
+    if (m.t === 'req') {
+      if (co && co.id === p.identity) return;
+      if (co || q.length >= 5) return lvSend(room, p.identity, { t: 'dec', why: 'busy' });
+      if (q.some(o => o.id === p.identity)) return;
+      q.push({ id: p.identity, name: (p.name || 'A student').slice(0, 60) }); paint();
+    } else if (m.t === 'cancel') forget(p.identity);
+    else if (m.t === 'left') dropCo(p.identity);
+  });
+  room.on(LK.RoomEvent.TrackSubscribed, (track, pub, p) => {
+    if (!co || !p || p.identity !== co.id) return;             // only the co-host the host accepted can be seen or heard
+    if (track.kind === 'video') { const e = track.attach(); e.setAttribute('playsinline', ''); e.muted = true; tiles.set(p.identity, e, p.name || co.name, false); }
+    else if (track.kind === 'audio') { const a = track.attach(au); a.muted = false; a.volume = 1; a.play().catch(() => {}); }
+  });
+  room.on(LK.RoomEvent.TrackUnsubscribed, (track, pub, p) => { track.detach().forEach(e => { if (e !== au) e.remove(); }); if (track.kind === 'video' && p) tiles.drop(p.identity); });
   room.on(LK.RoomEvent.ParticipantConnected, () => { t.n.textContent = String(room.remoteParticipants.size); });
-  room.on(LK.RoomEvent.ParticipantDisconnected, () => { t.n.textContent = String(room.remoteParticipants.size); });
+  room.on(LK.RoomEvent.ParticipantDisconnected, p => { t.n.textContent = String(room.remoteParticipants.size); if (p) { forget(p.identity); dropCo(p.identity); } });
   try {
     // Camera and microphone are requested together. On iPhone, asking for them one after the other silences the first one.
     if (typeof room.localParticipant.enableCameraAndMicrophone === 'function') await room.localParticipant.enableCameraAndMicrophone();
@@ -3549,12 +3660,13 @@ function lvComments(S, add){
 // ---------- closing (always cleans up camera, listeners and the connection) ----------
 async function lvClose(message){
   const S = L; if (!S || S.ended) return; S.ended = true; L = null;
+  if (S.cleanup) { try { S.cleanup(); } catch (e) {} }
   S.timers.forEach(clearInterval); if (S.onHide) document.removeEventListener('visibilitychange', S.onHide); if (S.onVis) document.removeEventListener('visibilitychange', S.onVis);
   try { if (S.ch) db.removeChannel(S.ch); } catch (e) {}
-  try { if (S.host) S.room.localParticipant.trackPublications.forEach(p => { if (p.track) p.track.stop(); }); } catch (e) {}
+  try { S.room.localParticipant.trackPublications.forEach(p => { if (p.track) p.track.stop(); }); } catch (e) {}
   try { S.room.removeAllListeners(); } catch (e) {}
   try { await S.room.disconnect(); } catch (e) {}
-  if (S.au) { try { S.au.pause(); S.au.srcObject = null; S.au.removeAttribute('src'); } catch (e) {} }
+  [S.au, S.au2].forEach(a => { if (a) { try { a.pause(); a.srcObject = null; a.removeAttribute('src'); } catch (e) {} } });
   S.root.querySelectorAll('video').forEach(v => { try { v.srcObject = null; v.pause(); } catch (e) {} });
   lvFinish();
   if (S.host) { try { const r = await lvToken({ streamId: S.id, action: 'end' }); } catch (e) { db.rpc('end_live', { sid: S.id }).then(() => {}, () => {}); } }
@@ -3567,7 +3679,7 @@ async function lvClose(message){
 async function openLiveViewer(row){
   if (L || $('livePage')) return;
   if (row.host_id === me) return toast('This is your own live. It ends if you close it.');
-  const au = lvAudioUnlock();
+  const au = lvAudioUnlock(), au2 = lvAudioUnlock();      // both speakers are unlocked inside the tap (host voice, and a co-host's voice later)
   const root = lvPage('Live: ' + row.title); const gate = el('div'); gate.className = 'livewait'; gate.textContent = 'Joining…'; root.append(gate);
   const x0 = lvBtn('close', 'Close', 'livex0', () => lvFinish()); root.append(x0);
   let LK, tk;
@@ -3575,38 +3687,92 @@ async function openLiveViewer(row){
   catch (e) { lvFinish(); toast(e.message); return loadLive(); }
   if (!$('livePage')) return;                 // closed while joining
   root.replaceChildren();
-  const room = new LK.Room({ adaptiveStream: true, dynacast: true });
-  L = { id: row.id, host: false, room, root, timers: [], ch: null, gen: sessionGen, ended: false, au };
-  const stage = el('div'); stage.className = 'livestage'; root.append(stage); const audioBox = el('div'); audioBox.hidden = true; audioBox.append(au); root.append(audioBox);
+  const room = lvHostRoom(LK, 'user');        // same settings as the host, used only if this student is made a co-host
+  L = { id: row.id, host: false, room, root, timers: [], ch: null, gen: sessionGen, ended: false, au, au2 };
+  const tiles = lvTiles(root, row.host_id); const audioBox = el('div'); audioBox.hidden = true; audioBox.append(au, au2); root.append(audioBox);
   const wait = el('div'); wait.className = 'livewait'; wait.textContent = 'Waiting for the host…'; root.append(wait);
-  const addC = lvChat(root);
-  const info = el('div'); info.className = 'liveinfo'; info.append(el('strong', row.host_name), el('small', row.title)); root.append(info);
-  const top = el('div'); top.className = 'livetop'; const pill = el('span', 'LIVE'); pill.className = 'livepill'; const cnt = el('span'); cnt.className = 'livecnt'; cnt.innerHTML = svgi(LV_ICON.eye); const n = el('b', String(row.viewer_count || 0)); cnt.append(n);
-  const w = el('div'); w.className = 'livewho'; w.append(face(row.host_name, row.host_id), pill, cnt); const x = lvBtn('close', 'Leave', '', () => lvClose()); top.append(w, x); root.append(top);
+  const info = el('div'); info.className = 'liveinfo'; info.append(el('small', row.title)); root.append(info);
+  const rb = lvBtn('flag', 'Report', '', async () => { const why = (prompt('What is wrong with this broadcast?') || '').trim(); if (!why) return; if (why.length < 3) return toast('Please give a little more detail.'); const r = await db.rpc('report_user', { target: row.host_id, why: ('Live: ' + row.title + ' — ' + why).slice(0, 300) }); toast(r.error ? 'Could not send the report. Try again.' : 'Report sent. Thank you.'); });
+  const top = lvTop(root, () => lvClose(), row.host_name, row.host_id, [rb]); top.x.setAttribute('aria-label', 'Leave'); top.n.textContent = String(row.viewer_count || 0);
   const poor = el('div'); poor.className = 'livepoor'; poor.hidden = true; root.append(poor);
   const unmute = el('button', 'Tap to turn sound on'); unmute.type = 'button'; unmute.className = 'liveunmute'; unmute.hidden = true; unmute.onclick = () => room.startAudio().then(() => { unmute.hidden = true; }, () => {}); root.append(unmute);
-  room.on(LK.RoomEvent.TrackSubscribed, track => { if (track.kind === 'video' || track.kind === 'audio') { if (track.kind === 'video') { const e = track.attach(); e.className = 'livevid'; e.setAttribute('playsinline', ''); e.muted = true; stage.replaceChildren(e); wait.hidden = true; } else { const a = track.attach(au); a.muted = false; a.volume = 1; a.play().catch(() => {}); } } });
-  room.on(LK.RoomEvent.TrackUnsubscribed, track => { track.detach().forEach(e => { if (e !== au) e.remove(); }); if (track.kind === 'video' && !document.hidden) wait.hidden = false; });
+
+  // co-host state: idle -> pending (asked, waiting) -> live (accepted, on camera)
+  let st = 'idle', pendT = 0, reqB = null, coCtl = null, coVid = null, cFront = true;
+  const sendHost = o => lvSend(room, row.host_id, o);
+  const paintReq = () => { if (!reqB) return; reqB.classList.toggle('on', st === 'pending'); reqB.hidden = st === 'live'; reqB.setAttribute('aria-label', st === 'pending' ? 'Cancel request to join' : 'Request to join'); reqB.setAttribute('aria-pressed', String(st === 'pending')); coCtl.hidden = st !== 'live'; };
+  const stopCo = tellHost => {
+    clearTimeout(pendT); const was = st === 'live'; st = 'idle';
+    try { const lp = room.localParticipant; [...lp.trackPublications.values()].forEach(pub => { if (pub.track) { try { lp.unpublishTrack(pub.track, true); } catch (e) {} } }); } catch (e) {}
+    tiles.drop(me); coVid = null;
+    if (tellHost && was) { sendHost({ t: 'left' }); lvToken({ streamId: row.id, action: 'demote', target: me }).catch(() => {}); }
+    paintReq();
+  };
+  const startCo = async () => {
+    const lp = room.localParticipant; let ok = false, err = null;
+    for (let i = 0; i < 2 && !ok; i++) {
+      try { await lp.enableCameraAndMicrophone(); ok = true; } catch (e) { err = e; if (e && e.name === 'NotAllowedError') break; await new Promise(r => setTimeout(r, 700)); }
+    }
+    if (!L || L.room !== room || st !== 'live') return;
+    if (!ok) { stopCo(true); toast(err && err.name === 'NotAllowedError' ? 'Camera or microphone is blocked. Allow them in your browser settings.' : 'Could not turn on your camera.'); return; }
+    const pub = lp.getTrackPublication(LK.Track.Source.Camera);
+    if (pub && pub.track) { const v = el('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true; pub.track.attach(v); cFront = true; lvMirror(v, true); coVid = v; tiles.set(me, v, 'You', true); v.play().catch(() => {}); }
+    cMic = true; cCam = true; lvSet(cm, 'mic', 'Mute microphone', true); lvSet(cc, 'cam', 'Turn camera off', true); toast('You are on camera with the host.');
+  };
+  let cMic = true, cCam = true;
+  const cm = lvBtn('mic', 'Mute microphone', '', async () => { cMic = !cMic; try { await room.localParticipant.setMicrophoneEnabled(cMic); } catch (e) { cMic = !cMic; toast('Could not change the microphone.'); } lvSet(cm, cMic ? 'mic' : 'micoff', cMic ? 'Mute microphone' : 'Unmute microphone', cMic); });
+  const cc = lvBtn('cam', 'Turn camera off', '', async () => { cCam = !cCam; try { await room.localParticipant.setCameraEnabled(cCam, { facingMode: cFront ? 'user' : 'environment', resolution: LV_RES }); } catch (e) { cCam = !cCam; toast('Could not change the camera.'); } if (coVid) coVid.style.visibility = cCam ? '' : 'hidden'; lvSet(cc, cCam ? 'cam' : 'camoff', cCam ? 'Turn camera off' : 'Turn camera on', cCam); });
+  let flipping = false;
+  const cf = lvBtn('flip', 'Flip camera', '', async () => { if (flipping) return; flipping = true; try { cFront = await lvFlip(LK, room); if (coVid) lvMirror(coVid, cFront); } catch (e) { toast('Could not flip the camera.'); } flipping = false; });
+  const cl = lvBtn('userminus', 'Leave co-host', '', () => { stopCo(true); toast('You left the co-host spot.'); });
+
+  room.on(LK.RoomEvent.TrackSubscribed, (track, pub, p) => {
+    if (!p) return; const isHost = p.identity === row.host_id;
+    if (track.kind === 'video') { const e = track.attach(); e.setAttribute('playsinline', ''); e.muted = true; tiles.set(p.identity, e, isHost ? row.host_name : (p.name || 'Co-host'), false); if (isHost) wait.hidden = true; }
+    else if (track.kind === 'audio') { const a = track.attach(isHost ? au : au2); a.muted = false; a.volume = 1; a.play().catch(() => {}); }
+  });
+  room.on(LK.RoomEvent.TrackUnsubscribed, (track, pub, p) => { track.detach().forEach(e => { if (e !== au && e !== au2) e.remove(); }); if (track.kind === 'video' && p) { tiles.drop(p.identity); if (p.identity === row.host_id && !document.hidden) wait.hidden = false; } });
+  room.on(LK.RoomEvent.ParticipantDisconnected, p => { if (p && p.identity !== row.host_id) tiles.drop(p.identity); });
   room.on(LK.RoomEvent.AudioPlaybackStatusChanged, () => { unmute.hidden = room.canPlaybackAudio; });
   room.on(LK.RoomEvent.Disconnected, () => { if (L && L.room === room && !L.ended) lvClose('This broadcast has ended'); });
-  room.on(LK.RoomEvent.ConnectionQualityChanged, (q, p) => { if (p && p.isLocal) { poor.hidden = !(q === LK.ConnectionQuality.Poor || q === LK.ConnectionQuality.Lost); poor.textContent = 'Poor connection'; } });
+  room.on(LK.RoomEvent.ConnectionQualityChanged, (qq, p) => { if (p && p.isLocal) { poor.hidden = !(qq === LK.ConnectionQuality.Poor || qq === LK.ConnectionQuality.Lost); poor.textContent = 'Poor connection'; } });
   room.on(LK.RoomEvent.Reconnecting, () => { poor.hidden = false; poor.textContent = 'Reconnecting…'; });
   room.on(LK.RoomEvent.Reconnected, () => { poor.hidden = true; });
-  room.on(LK.RoomEvent.DataReceived, () => lvHeart(root));
+  room.on(LK.RoomEvent.ParticipantPermissionsChanged, (prev, p) => { if (p && p.isLocal && st === 'live' && p.permissions && !p.permissions.canPublish) { stopCo(false); toast('Your co-host spot ended.'); } });
+  room.on(LK.RoomEvent.DataReceived, (payload, p) => {
+    let s = ''; try { s = lvDec.decode(payload); } catch (e) { return; }
+    if (s === 'h') return lvHeart(root);
+    if (!p || p.identity !== row.host_id) return;            // answers only count when they come from the host
+    let m; try { m = JSON.parse(s); } catch (e) { return; } if (!m || typeof m.t !== 'string') return;
+    if (m.t === 'acc') {
+      if (st === 'pending') { clearTimeout(pendT); st = 'live'; paintReq(); startCo(); }
+      else if (st === 'idle') { sendHost({ t: 'left' }); lvToken({ streamId: row.id, action: 'demote', target: me }).catch(() => {}); }   // accepted after we cancelled: give the spot back
+    } else if (m.t === 'dec' && st === 'pending') { clearTimeout(pendT); st = 'idle'; paintReq(); toast(m.why === 'busy' ? 'The host already has a co-host on.' : 'The host declined your request.'); }
+    else if (m.t === 'rm' && st === 'live') { stopCo(false); toast('The host ended your co-host spot.'); }
+  });
   try { await room.connect(tk.url, tk.token); }
   catch (e) { await lvClose(); toast('Could not connect to the live. Try again.'); return; }
   if (L === null || L.room !== room) return;
   unmute.hidden = room.canPlaybackAudio;
-  root.addEventListener('pointerdown', () => { if (!room.canPlaybackAudio) room.startAudio().then(() => { unmute.hidden = true; au.play().catch(() => {}); }, () => {}); }, { passive: true });
-  // action bar: chat, hearts, share, report
+  root.addEventListener('pointerdown', () => { if (!room.canPlaybackAudio) room.startAudio().then(() => { unmute.hidden = true; au.play().catch(() => {}); au2.play().catch(() => {}); }, () => {}); }, { passive: true });
+  // bottom: chat, then co-host controls (only while on camera), then the action bar
+  const dock = lvDock(root); const addC = lvChat(dock);
+  coCtl = el('div'); coCtl.className = 'lvcoctl'; coCtl.hidden = true; coCtl.append(cm, cc, cf, cl); dock.append(coCtl);
   const bar = el('form'); bar.className = 'livebar'; bar.autocomplete = 'off';
+  const wrap = el('div'); wrap.className = 'lvinput';
   const inp = el('input'); inp.maxLength = 200; inp.placeholder = 'Say something…'; inp.setAttribute('aria-label', 'Chat message'); inp.enterKeyHint = 'send';
-  const sendB = el('button'); sendB.type = 'submit'; sendB.className = 'lvb'; sendB.setAttribute('aria-label', 'Send'); sendB.innerHTML = svgi(ICON.send);
-  const enc = new TextEncoder(); let lastH = 0;
-  const hb = lvBtn('heartf', 'Send a heart', 'heart', () => { const now = Date.now(); if (now - lastH < 200) return; lastH = now; lvHeart(root); try { room.localParticipant.publishData(enc.encode('h'), { reliable: false }); } catch (e) {} });
+  const sendB = el('button'); sendB.type = 'submit'; sendB.className = 'lvb send'; sendB.setAttribute('aria-label', 'Send'); sendB.innerHTML = svgi(ICON.send); wrap.append(inp, sendB);
+  const enc = lvEnc; let lastH = 0;
+  const hb = lvBtn('heartf', 'Send a heart', 'heart', () => { const now = Date.now(); if (now - lastH < 200) return; lastH = now; lvHeart(root); try { Promise.resolve(room.localParticipant.publishData(enc.encode('h'), { reliable: false })).catch(() => {}); } catch (e) {} });
   const sb = lvBtn('share', 'Share', '', async () => { const text = row.host_name + ' is live on CampusPlug: ' + row.title, link = location.origin + location.pathname; try { if (navigator.share) await navigator.share({ title: 'CampusPlug Live', text, url: link }); else { await navigator.clipboard.writeText(text + ' ' + link); toast('Link copied.'); } } catch (e) {} });
-  const rb = lvBtn('flag', 'Report', '', async () => { const why = (prompt('What is wrong with this broadcast?') || '').trim(); if (!why) return; if (why.length < 3) return toast('Please give a little more detail.'); const r = await db.rpc('report_user', { target: row.host_id, why: ('Live: ' + row.title + ' — ' + why).slice(0, 300) }); toast(r.error ? 'Could not send the report. Try again.' : 'Report sent. Thank you.'); });
-  bar.append(inp, sendB, hb, sb, rb); root.append(bar);
+  reqB = lvBtn('userplus', 'Request to join', '', () => {
+    if (st === 'live') return;
+    if (st === 'pending') { clearTimeout(pendT); st = 'idle'; sendHost({ t: 'cancel' }); paintReq(); return toast('Request cancelled.'); }
+    if (!room.remoteParticipants.get(row.host_id)) return toast('The host is not connected yet. Try again in a moment.');
+    st = 'pending'; sendHost({ t: 'req' }); paintReq(); toast('Request sent. Waiting for the host.');
+    pendT = setTimeout(() => { if (st !== 'pending') return; st = 'idle'; sendHost({ t: 'cancel' }); paintReq(); toast('The host did not answer. Try again later.'); }, 60000);
+  });
+  bar.append(wrap, hb, sb, reqB); dock.append(bar); paintReq();
   bar.onsubmit = async e => {
     e.preventDefault(); const text = inp.value.trim(); if (!text || sendB.disabled) return; sendB.disabled = true;
     const r = await db.from('live_comments').insert({ stream_id: row.id, user_id: me, text }); sendB.disabled = false;
@@ -3616,13 +3782,14 @@ async function openLiveViewer(row){
   const S = L, beat = async () => {
     if (L !== S) return; const r = await db.rpc('live_ping', { sid: row.id }); if (L !== S) return;
     if (r.data && r.data.live === false) return lvClose('This broadcast has ended');
-    if (r.data && typeof r.data.viewers === 'number') n.textContent = String(r.data.viewers);
+    if (r.data && typeof r.data.viewers === 'number') top.n.textContent = String(r.data.viewers);
   };
   S.timers.push(setInterval(beat, 20000)); beat();
+  S.cleanup = () => { clearTimeout(pendT); if (st === 'live') lvToken({ streamId: row.id, action: 'demote', target: me }).catch(() => {}); };
   // phone in the background: stop receiving video and sound, resume when back
-  S.onVis = () => { const on = !document.hidden; try { room.remoteParticipants.forEach(p => p.trackPublications.forEach(pub => pub.setSubscribed(on))); } catch (e) {} if (on) { wait.hidden = !!stage.querySelector('video'); beat(); } };
+  S.onVis = () => { const on = !document.hidden; try { room.remoteParticipants.forEach(p => p.trackPublications.forEach(pub => pub.setSubscribed(on))); } catch (e) {} if (on) { wait.hidden = tiles.has(row.host_id); beat(); } };
   document.addEventListener('visibilitychange', S.onVis);
-  root.addEventListener('keydown', e => { if (e.key === 'Escape') x.click(); }); x.focus({ preventScroll: true });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape') top.x.click(); }); top.x.focus({ preventScroll: true });
 }
 
 // ---------- Home feed: live cards ----------
