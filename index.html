@@ -837,7 +837,6 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 .lvtile{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#000}
 .livetiles.split .lvtile+.lvtile{border-top:2px solid #000}
 .lvtile .livevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lvtile.remote .livevid{transform:none !important}
 .lvname{display:none;position:absolute;left:10px;z-index:1;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;font-weight:600;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .livetiles.split .lvname{display:inline-block}.livetiles.split .lvtile:first-child .lvname{bottom:8px}.livetiles.split .lvtile:last-child .lvname{top:8px}
 .lvright{display:flex;align-items:center;gap:8px;flex:none}.lvright .lvb{width:40px;height:40px}.lvright .lvb svg{width:20px;height:20px}
@@ -3359,6 +3358,7 @@ const LV_ICON = {
   micoff:'<line x1="2" x2="22" y1="2" y2="22"/><path d="M18.9 13A7 7 0 0 0 19 12v-2"/><path d="M5 10v2a7 7 0 0 0 12 5"/><path d="M15 9.3V5a3 3 0 0 0-5.7-1.3"/><path d="M9 9v3a3 3 0 0 0 5.1 2.1"/><line x1="12" x2="12" y1="19" y2="22"/>',
   cam:'<path d="m22 8-6 4 6 4V8z"/><rect width="14" height="12" x="2" y="6" rx="2"/>',
   camoff:'<path d="M10.7 5H12a2 2 0 0 1 2 2v1.3M16 16v1a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="m22 8-6 4 6 4V8z"/><line x1="2" x2="22" y1="2" y2="22"/>',
+  rotate:'<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
   flip:'<path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/>',
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
@@ -3366,15 +3366,16 @@ const LV_ICON = {
   heartf:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z" fill="currentColor"/>'
 };
 const LV_MAX_MIN = 120, LV_WARN_AT = 0.8;
-// Phone capture: portrait 720p at 24 frames a second (h264 uses the phone's video chip, which keeps heat down).
-// (If a phone gets too warm, lower these numbers, for example 540 x 960.)
-const LV_RES = { width: 720, height: 1280, frameRate: 24, aspectRatio: 9 / 16 };
+// Phone capture: portrait 540 x 960 at 20 frames a second, ONE encoded copy (h264 uses the phone's video chip).
+// Sending several copies of the video at once ("simulcast") is what made phones hot, so it is off.
+// (Quality up = hotter phone. For sharper video try 720 x 1280.)
+const LV_RES = { width: 540, height: 960, frameRate: 20, aspectRatio: 9 / 16 };
 function lvHostRoom(LK, facing){
   return new LK.Room({
     adaptiveStream: true, dynacast: true,
     videoCaptureDefaults: { facingMode: facing, resolution: LV_RES },
     audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    publishDefaults: { videoCodec: 'h264', simulcast: true, videoEncoding: { maxBitrate: 1000000, maxFramerate: 24 } }
+    publishDefaults: { videoCodec: 'h264', simulcast: false, videoEncoding: { maxBitrate: 700000, maxFramerate: 20 } }
   });
 }
 // Switching between the front and back camera by picking the other real camera (more reliable on iPhone than only changing facingMode).
@@ -3400,7 +3401,22 @@ async function lvFlip(LK, room){
   }
   return now.facingMode ? now.facingMode === 'user' : !wantBack;
 }
-function lvMirror(v, front){ v.style.setProperty('transform', front ? 'scaleX(-1)' : 'none', 'important'); }
+// Some iPhones send the camera picture sideways (a wide picture while the phone is held upright). That sideways picture is turned upright here,
+// so it fills the screen instead of looking zoomed in. The rotate button cycles 90 / 270 / 0 degrees in case the phone is held the other way.
+let lvRotPref = null;
+function lvXform(v){
+  const box = v.parentElement, w = v.videoWidth, h = v.videoHeight, bw = box ? box.clientWidth : 0, bh = box ? box.clientHeight : 0, st = v.style;
+  const deg = w > h && bh > bw ? (lvRotPref === null ? 90 : lvRotPref) : 0, mir = v._mir !== undefined ? v._mir : v.classList.contains('mirror');
+  if (deg) { st.top = '50%'; st.left = '50%'; st.right = 'auto'; st.bottom = 'auto'; st.width = bh + 'px'; st.height = bw + 'px'; st.setProperty('transform', 'translate(-50%,-50%) rotate(' + deg + 'deg)' + (mir ? ' scaleY(-1)' : ''), 'important'); }
+  else { st.top = ''; st.left = ''; st.right = ''; st.bottom = ''; st.width = ''; st.height = ''; st.setProperty('transform', mir ? 'scaleX(-1)' : 'none', 'important'); }
+}
+function lvMirror(v, front){ v._mir = front; lvXform(v); }
+function lvRotate(){
+  const vs = [...document.querySelectorAll('#livePage video')];
+  if (!vs.some(v => v.videoWidth > v.videoHeight)) return toast('The picture is already upright.');
+  const order = [90, 270, 0], cur = lvRotPref === null ? 90 : lvRotPref; lvRotPref = order[(order.indexOf(cur) + 1) % 3];
+  vs.forEach(v => { if (v._fit) v._fit(); }); toast('Picture turned.');
+}
 let lvP = null, L = null, lvRowT = 0, lvRowRun = 0, lvCtx = null;
 const LV_SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 // Called inside the tap that opens a live: phones only allow sound after a touch, so the speaker is unlocked here, before any waiting.
@@ -3464,7 +3480,7 @@ async function openLiveSetup(){
       stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: face, width: { ideal: 720 }, height: { ideal: 1280 } }, audio: true });
       if (!$('livePage')) { stop(); return; }
       stream.getAudioTracks().forEach(t => t.enabled = mic); stream.getVideoTracks().forEach(t => t.enabled = cam);
-      vid.classList.toggle('mirror', face === 'user'); vid.srcObject = stream; vid.play().catch(() => {}); go.disabled = busy;
+      vid.classList.toggle('mirror', face === 'user'); vid.srcObject = stream; if (vid._fit) vid._fit(); vid.play().catch(() => {}); go.disabled = busy;
     } catch (e) {
       go.disabled = true;
       msg.textContent = e && e.name === 'NotAllowedError' ? 'Camera and microphone are blocked. Allow them in your browser settings, then reopen this screen.' : e && e.name === 'NotFoundError' ? 'No camera or microphone was found on this device.' : 'Could not start the camera. Close other apps that use it and try again.';
@@ -3502,6 +3518,7 @@ function lvFit(v){
     const box = v.parentElement, w = v.videoWidth, h = v.videoHeight; if (!box || !w || !h || !box.clientWidth || !box.clientHeight) return;
     const split = !!box.closest('.livetiles.split');
     v.style.objectFit = 'cover';      // always full screen, no black bars
+    lvXform(v);
     v.style.objectPosition = split ? '50% 28%' : '50% 50%';
   };
   v._fit = run; v.addEventListener('loadedmetadata', run); v.addEventListener('resize', run);
@@ -3568,9 +3585,10 @@ async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing, au){
   const cb = lvBtn('cam', 'Turn camera off', '', async () => { cam = !cam; try { await room.localParticipant.setCameraEnabled(cam, { facingMode: curFace, resolution: LV_RES }); } catch (e) { cam = !cam; toast('Could not change the camera.'); } vid.style.visibility = cam ? '' : 'hidden'; lvSet(cb, cam ? 'cam' : 'camoff', cam ? 'Turn camera off' : 'Turn camera on', cam); });
   let flipping = false;
   const fb = lvBtn('flip', 'Flip camera', '', async () => { if (flipping) return; flipping = true; try { const front = await lvFlip(LK, room); curFace = front ? 'user' : 'environment'; lvMirror(vid, front); } catch (e) { toast('Could not flip the camera.'); } flipping = false; });
+  const rotB = lvBtn('rotate', 'Turn picture', '', lvRotate);
   const rmB = lvBtn('userminus', 'Remove co-host', '', () => removeCo()); rmB.hidden = true;
   lvSet(mb, mic ? 'mic' : 'micoff', 'Mute microphone', mic); lvSet(cb, cam ? 'cam' : 'camoff', 'Turn camera off', cam);
-  ctl.append(mb, cb, fb, rmB); dock.append(ctl);
+  ctl.append(mb, cb, fb, rotB, rmB); dock.append(ctl);
 
   // --- co-host requests (all over the live connection) ---
   const q = []; let co = null, working = false;
@@ -3693,7 +3711,8 @@ async function openLiveViewer(row){
   const wait = el('div'); wait.className = 'livewait'; wait.textContent = 'Waiting for the host…'; root.append(wait);
   const info = el('div'); info.className = 'liveinfo'; info.append(el('small', row.title)); root.append(info);
   const rb = lvBtn('flag', 'Report', '', async () => { const why = (prompt('What is wrong with this broadcast?') || '').trim(); if (!why) return; if (why.length < 3) return toast('Please give a little more detail.'); const r = await db.rpc('report_user', { target: row.host_id, why: ('Live: ' + row.title + ' — ' + why).slice(0, 300) }); toast(r.error ? 'Could not send the report. Try again.' : 'Report sent. Thank you.'); });
-  const top = lvTop(root, () => lvClose(), row.host_name, row.host_id, [rb]); top.x.setAttribute('aria-label', 'Leave'); top.n.textContent = String(row.viewer_count || 0);
+  const rot = lvBtn('rotate', 'Turn picture', '', lvRotate);
+  const top = lvTop(root, () => lvClose(), row.host_name, row.host_id, [rot, rb]); top.x.setAttribute('aria-label', 'Leave'); top.n.textContent = String(row.viewer_count || 0);
   const poor = el('div'); poor.className = 'livepoor'; poor.hidden = true; root.append(poor);
   const unmute = el('button', 'Tap to turn sound on'); unmute.type = 'button'; unmute.className = 'liveunmute'; unmute.hidden = true; unmute.onclick = () => room.startAudio().then(() => { unmute.hidden = true; }, () => {}); root.append(unmute);
 
