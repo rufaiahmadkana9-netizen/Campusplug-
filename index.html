@@ -857,6 +857,7 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 .lvcb{all:unset;box-sizing:border-box;min-height:36px;padding:0 14px;border-radius:18px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;background:rgba(255,255,255,.18);color:#fff;flex:none}
 .lvcb.go{background:#fff;color:#111}.lvcb:disabled{opacity:.5;cursor:default}.lvcb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .liveinfo{top:calc(58px + env(safe-area-inset-top))}
+.lvdbg{position:absolute;z-index:4;left:12px;top:calc(60px + env(safe-area-inset-top));font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:8px;pointer-events:none}.lvdbg:empty{display:none}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3403,9 +3404,10 @@ async function lvFlip(LK, room){
 }
 // Some iPhones send the camera picture sideways (a wide picture while the phone is held upright). That sideways picture is turned upright here,
 // so it fills the screen instead of looking zoomed in. The rotate button cycles 90 / 270 / 0 degrees in case the phone is held the other way.
-let lvRotPref = null;
+let lvRotPref = null; try { const r = localStorage.getItem('cp_lvrot'); if (r === '0' || r === '90' || r === '270') lvRotPref = +r; } catch (e) {}
 function lvXform(v){
   const box = v.parentElement, w = v.videoWidth, h = v.videoHeight, bw = box ? box.clientWidth : 0, bh = box ? box.clientHeight : 0, st = v.style;
+  const dbg = document.getElementById('lvDbg'); if (dbg) dbg.textContent = 'picture ' + w + 'x' + h + ' | screen ' + bw + 'x' + bh + ' | turn ' + (w > h && bh > bw ? (lvRotPref === null ? 90 : lvRotPref) : 0);
   const deg = w > h && bh > bw ? (lvRotPref === null ? 90 : lvRotPref) : 0, mir = v._mir !== undefined ? v._mir : v.classList.contains('mirror');
   if (deg) { st.top = '50%'; st.left = '50%'; st.right = 'auto'; st.bottom = 'auto'; st.width = bh + 'px'; st.height = bw + 'px'; st.setProperty('transform', 'translate(-50%,-50%) rotate(' + deg + 'deg)' + (mir ? ' scaleY(-1)' : ''), 'important'); }
   else { st.top = ''; st.left = ''; st.right = ''; st.bottom = ''; st.width = ''; st.height = ''; st.setProperty('transform', mir ? 'scaleX(-1)' : 'none', 'important'); }
@@ -3414,7 +3416,7 @@ function lvMirror(v, front){ v._mir = front; lvXform(v); }
 function lvRotate(){
   const vs = [...document.querySelectorAll('#livePage video')];
   if (!vs.some(v => v.videoWidth > v.videoHeight)) return toast('The picture is already upright.');
-  const order = [90, 270, 0], cur = lvRotPref === null ? 90 : lvRotPref; lvRotPref = order[(order.indexOf(cur) + 1) % 3];
+  const order = [90, 270, 0], cur = lvRotPref === null ? 90 : lvRotPref; lvRotPref = order[(order.indexOf(cur) + 1) % 3]; try { localStorage.setItem('cp_lvrot', String(lvRotPref)); } catch (e) {}
   vs.forEach(v => { if (v._fit) v._fit(); }); toast('Picture turned.');
 }
 let lvP = null, L = null, lvRowT = 0, lvRowRun = 0, lvCtx = null;
@@ -3468,10 +3470,11 @@ async function openLiveSetup(){
   const mb = lvBtn('mic', 'Mute microphone', '', () => { mic = !mic; if (stream) stream.getAudioTracks().forEach(t => t.enabled = mic); lvSet(mb, mic ? 'mic' : 'micoff', mic ? 'Mute microphone' : 'Unmute microphone', mic); });
   const cb = lvBtn('cam', 'Turn camera off', '', () => { cam = !cam; if (stream) stream.getVideoTracks().forEach(t => t.enabled = cam); vid.style.visibility = cam ? '' : 'hidden'; lvSet(cb, cam ? 'cam' : 'camoff', cam ? 'Turn camera off' : 'Turn camera on', cam); });
   const fb = lvBtn('flip', 'Flip camera', '', async () => { face = face === 'user' ? 'environment' : 'user'; await start(); });
+  const rb0 = lvBtn('rotate', 'Turn picture', '', lvRotate); const dbg = el('div'); dbg.id = 'lvDbg'; dbg.className = 'lvdbg';
   const go = el('button', 'Go Live'); go.type = 'button'; go.className = 'livego'; go.disabled = true;
-  row.append(mb, cb, fb);
+  row.append(mb, cb, fb, rb0);
   panel.append(title, aud, row, msg, go);
-  root.append(vid, top, panel); lvFit(vid);
+  root.append(vid, top, panel, dbg); lvFit(vid);
   function stop(){ if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } vid.srcObject = null; }
   async function start(){
     stop(); msg.textContent = '';
