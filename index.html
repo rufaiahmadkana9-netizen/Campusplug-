@@ -911,6 +911,21 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 .lvcb.go{background:#fff;color:#111}.lvcb:disabled{opacity:.5;cursor:default}.lvcb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .liveinfo{top:calc(58px + env(safe-area-inset-top))}
 .lvdbg{position:absolute;z-index:4;left:12px;top:calc(60px + env(safe-area-inset-top));font-size:11px;color:#fff;background:rgba(0,0,0,.55);padding:2px 8px;border-radius:8px;pointer-events:none}.lvdbg:empty{display:none}
+/* ===== About & Privacy sheet and the small link under the login form ===== */
+#authFoot{display:none;text-align:center;margin-top:8px;padding-bottom:env(safe-area-inset-bottom)}body.authview #authFoot{display:block}body.authview #privacyBtn{display:none}
+.text-link{all:unset;box-sizing:border-box;display:inline-block;min-height:44px;padding:12px 16px;cursor:pointer;color:var(--soft);font-size:13px;font-weight:500;line-height:20px}
+.text-link:hover{text-decoration:underline}.text-link:focus-visible{outline:2px solid var(--link);outline-offset:-2px;border-radius:10px;text-decoration:underline}
+.text-link.ulink{padding:8px 0;min-height:40px;color:var(--link);font-size:14px;font-weight:600;text-decoration:underline}
+#aSheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}#aSheet[hidden]{display:none}
+#aSheet .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.apanel{display:flex;flex-direction:column;overflow:hidden;padding:8px 0 0;max-height:90vh;max-height:90dvh}
+.ahead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 12px 10px;border-bottom:1px solid var(--border-subtle)}
+.ahead h3{margin:0;font-size:16px;font-weight:800}.ahead .aspace{width:40px;flex:none}
+.abody{overflow-y:auto;overscroll-behavior:contain;padding:18px 20px calc(24px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.abody h2{margin:22px 0 6px;font-size:20px;font-weight:800;line-height:1.25}.abody h2:first-child{margin-top:0}
+.abody p,.abody li{margin:0 0 12px;font-size:15px;line-height:1.5;color:var(--soft)}
+.abody ul{margin:0 0 12px;padding-left:20px}.abody li strong{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){#aSheet:not([hidden]) .apanel{animation:aUp .28s cubic-bezier(.16,1,.3,1)}@keyframes aUp{from{transform:translateY(100%)}to{transform:none}}}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -939,24 +954,6 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 <button>Sign up</button>
 </form>
 <a class="switch" href="#login">Already have an account? Log in</a></section>
-<section id="about" aria-labelledby="aboutH">
-<h2 id="aboutH">About CampusPlug</h2>
-<p>CampusPlug is a social platform for Nigerian university students. It puts campus life in one app: a feed, communities, private messages and a marketplace.</p>
-<h3>Who it is for</h3>
-<p>CampusPlug is for verified university students in Nigeria. Students see people and listings from their own university.</p>
-<h3>What you can do</h3>
-<ul>
-<li><strong>Campus communities:</strong> join or start a community, then post, comment and like with students at your university.</li>
-<li><strong>Social feed and stories:</strong> follow other students and share posts and stories.</li>
-<li><strong>Student marketplace:</strong> buy and sell items, food, housing and services with students on your campus.</li>
-<li><strong>Direct messaging:</strong> chat privately with other students, with photos and voice notes.</li>
-</ul>
-<h3>Verification and privacy</h3>
-<p>Every account is checked before it is approved. A student signs up, then sends their name, university and matric number, with a photo of their student ID and a selfie. CampusPlug admins review them.</p>
-<p>Only admins can see the ID photo, selfie and matric number. Other students see only the name and profile details a student chooses to share. A chat is seen by the people in it; admins can read a chat only if someone reports it.</p>
-<h3>Safety when buying and selling</h3>
-<p>See the item or apartment before you pay anyone. CampusPlug does not handle payments yet.</p>
-</section>
 <section id="verify" hidden>
 <form id="verifyForm">
 <label for="name">Full name</label><input id="name" required minlength="2" maxlength="100">
@@ -1076,6 +1073,28 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 </div>
 <button id="adminBtn" hidden>Admin: review students</button>
 <button id="privacyBtn" class="alt">Privacy notice</button>
+<div id="authFoot" class="auth-footer"><button type="button" id="aboutLink" class="text-link" aria-haspopup="dialog">About &amp; Privacy</button></div>
+<div id="aSheet" role="dialog" aria-modal="true" aria-labelledby="aSheetT" hidden><div class="scrim"></div>
+<div class="cpanel apanel"><div class="grab" aria-hidden="true"></div>
+<div class="ahead"><button type="button" id="aClose" class="round0" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><h3 id="aSheetT">About &amp; Privacy</h3><span class="aspace" aria-hidden="true"></span></div>
+<div class="abody">
+<h2>About CampusPlug</h2>
+<p>CampusPlug is a social platform for Nigerian university students. It puts campus life in one app: a feed, communities, private messages, and a marketplace.</p>
+<h2>Who it is for</h2>
+<p>CampusPlug is for verified university students in Nigeria. Students see people and listings from their own university.</p>
+<h2>What you can do</h2>
+<ul>
+<li><strong>Campus communities:</strong> join or start a community, then post, comment and like with students at your university.</li>
+<li><strong>Social feed and stories:</strong> follow other students and share posts and stories.</li>
+<li><strong>Student marketplace:</strong> buy and sell items, food, housing and services with students on your campus.</li>
+<li><strong>Direct messaging:</strong> chat privately with other students, with photos and voice notes.</li>
+</ul>
+<h2>Verification and Privacy</h2>
+<p>Every account is checked before it is approved. A student signs up, then sends their name, university, and matric number. Only CampusPlug admins see your ID and selfie. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Profile and listing photos can be opened by anyone who has their link.</p>
+<h2>Safety when buying and selling</h2>
+<p>See the item or apartment before you pay anyone. CampusPlug does not handle payments yet.</p>
+<p><button type="button" id="aFull" class="text-link ulink">Read the full privacy notice</button></p>
+</div></div></div>
 <button id="deleteBtn" class="alt" hidden>Delete my account</button>
 <button id="logout" class="alt" hidden>Log out</button>
 </main>
@@ -1086,8 +1105,8 @@ var B=document.body,$=function(i){return document.getElementById(i)},s=$('splash
 window.cpSplashOut=function(){if(!s||s.classList.contains('out'))return;s.classList.add('out');setTimeout(function(){s.hidden=true},450)};
 setTimeout(window.cpSplashOut,800);   // the logo never waits for the network
 var tok=false,hint=null;try{for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i))){tok=true;break}}hint=JSON.parse(localStorage.getItem('cp-hint')||'null')}catch(e){}
-if(tok){var ab=$('about'),rm=$('robotsMeta');if(ab)ab.hidden=true;if(rm)rm.content='noindex, nofollow'}
-if(!tok){$('auth').hidden=false;B.classList.remove('intro')}
+if(tok){var rm=$('robotsMeta');if(rm)rm.content='noindex, nofollow'}
+if(!tok){$('auth').hidden=false;B.classList.remove('intro');B.classList.add('authview')}
 else if(!(hint&&hint.ok===false)){   // probably signed in: show the app shell now, route() corrects it if wrong
   B.classList.remove('intro');B.classList.add('hasnav');$('home').hidden=false;$('tabs').hidden=false;
   var f=$('homeFeed'),h='';for(var n=0;n<3;n++)h+='<div class="post sk-post" aria-hidden="true"><i class="sk"></i><div><i class="sk"></i><i class="sk"></i></div></div>';f.innerHTML=h;
@@ -1164,7 +1183,7 @@ addEventListener('orientationchange', () => setTimeout(moveLens, 250));
 if (window.ResizeObserver) new ResizeObserver(() => moveLens()).observe($('tabs'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
 function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden;
-  { const pub = id === 'auth' || id === 'signup', ab = $('about'), rm = $('robotsMeta'); if (ab) ab.hidden = !pub; if (rm) rm.content = pub ? 'index, follow' : 'noindex, nofollow'; } if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
+  { const pub = id === 'auth' || id === 'signup', rm = $('robotsMeta'); document.body.classList.toggle('authview', pub); if (rm) rm.content = pub ? 'index, follow' : 'noindex, nofollow'; } if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread' || id === 'postPage'; document.body.classList.toggle('inpost', id === 'postPage'); if (id !== 'postPage' && id !== 'detail') navReset(); document.body.classList.toggle('hasnav', nav);
   document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav; $('postFab').hidden = id !== 'home' || !nav; closeDrawer(true); document.body.classList.toggle('inprof', id === 'detail' && !!document.querySelector('#detail .prof'));
@@ -3904,6 +3923,16 @@ async function loadLive(){
   }));
   box.hidden = false;
 }
+
+// ---------- About & Privacy sheet (opened from the small link under the login form) ----------
+(() => {
+  const sh = $('aSheet'), link = $('aboutLink'); if (!sh || !link) return;
+  const close = () => { sh.hidden = true; link.focus({ preventScroll: true }); };
+  link.onclick = () => { sh.hidden = false; sh.querySelector('.abody').scrollTop = 0; $('aClose').focus({ preventScroll: true }); };
+  $('aClose').onclick = close; sh.querySelector('.scrim').onclick = close;
+  sheetKeys(sh, close); swipeClose(sh.querySelector('.grab'), close);
+  $('aFull').onclick = () => { sh.hidden = true; $('privacyBtn').click(); };
+})();
 
 async function loadPostReports(){
   const { data, error } = await db.from('post_reports').select('id, reason, posts(id, body, author)').order('created_at').limit(20);
