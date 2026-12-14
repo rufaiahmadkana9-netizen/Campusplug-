@@ -1,0 +1,9 @@
+# CampusPlug
+# The app is a single page: every screen lives at the same address (screens inside the app are chosen with #, which crawlers never request).
+# Private screens (chats, settings, admin, profiles, notifications) are protected by sign-in and by <meta name="robots" content="noindex, nofollow">.
+# Note: search engines only read robots.txt from the domain root. On GitHub Pages project sites this file is not read from /Campusplug-/,
+# so the meta tag and sign-in are what protect private screens. This file is kept for a future custom domain.
+User-agent: *
+Allow: /Campusplug-/
+
+Sitemap: https://rufaiahmadkana9-netizen.github.io/Campusplug-/sitemap.xml
