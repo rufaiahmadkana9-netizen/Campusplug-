@@ -937,6 +937,27 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 .livepg .lvb{background:rgba(0,0,0,.45)}.livepg .lvb.off{background:rgba(255,255,255,.92)}.livepg .lvb.on{background:var(--accent,#1d9bf0)}
 .livepg .lvcohost{background:rgba(0,0,0,.6)}.livepg .lvname{background:rgba(0,0,0,.5)}
 .livepg .livepanel input,.livepg .livepanel select,.livepg .livebar input,.livepg .lvinput input{background:rgba(0,0,0,.45)}
+
+/* ---- gifts ---- */
+.lvgifts{position:absolute;z-index:3;left:12px;bottom:calc(150px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none;max-width:78vw}
+.lvgift{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-size:14px;line-height:1.2;animation:lvgin .35s ease-out both,lvgout .5s ease-in 2.7s forwards;will-change:transform,opacity}
+.lvgift b{font-weight:700}.lvgemo{font-size:28px;line-height:1}
+.lvgift.big{padding:8px 18px 8px 10px;font-size:16px;background:rgba(120,70,0,.62);animation:lvgin .35s ease-out both,lvgpop 1.2s ease-in-out .35s 2,lvgout .5s ease-in 3.7s forwards}.lvgift.big .lvgemo{font-size:44px}
+@keyframes lvgin{from{opacity:0;transform:translateX(-30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes lvgout{to{opacity:0;transform:translateY(-14px)}}
+@keyframes lvgpop{50%{transform:scale(1.08)}}
+.lvgscrim{position:absolute;inset:0;z-index:8;background:rgba(0,0,0,.5)}
+.lvgsheet{position:absolute;z-index:9;left:0;right:0;bottom:0;max-height:75%;overflow:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:rgba(20,20,22,.97);color:#fff}
+.lvggrab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto 10px}
+.lvghead{display:flex;align-items:center;gap:10px;margin-bottom:12px}.lvghead h2{flex:1;margin:0;font-size:18px;font-weight:700}
+.lvgbal{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:600}
+.lvgx{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(255,255,255,.14)}.lvgx svg{width:20px;height:20px}.lvgx:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lvggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px}
+.lvgitem{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;min-height:92px;border-radius:14px;background:rgba(255,255,255,.1);cursor:pointer;text-align:center}
+.lvgitem:focus-visible{outline:2px solid #fff;outline-offset:2px}.lvgitem.dim{opacity:.45}.lvgitem.sent{background:rgba(34,197,94,.45)}.lvgi{font-size:32px;line-height:1.1}.lvgn{font-size:13px;font-weight:600}.lvgp{font-size:12px;opacity:.85}
+.lvgnote{margin:12px 0 0;font-size:13px;opacity:.8;text-align:center}
+.lvgtest{all:unset;box-sizing:border-box;display:block;margin:10px auto 0;min-height:44px;padding:0 20px;line-height:44px;border-radius:22px;background:#fff;color:#111;font-weight:700;font-size:15px;cursor:pointer}.lvgtest[hidden]{display:none}.lvgtest:disabled{opacity:.5}.lvgtest:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lvgift,.lvgift.big{animation:lvgout .5s ease-in 2.7s forwards}}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3466,6 +3487,7 @@ const LV_ICON = {
   eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   userplus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>',
   userminus:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
   heartf:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z" fill="currentColor"/>'
 };
 const LV_MAX_MIN = 120, LV_WARN_AT = 0.8;
@@ -3757,7 +3779,7 @@ async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing, au){
     lvMirror(vid, facing === 'user'); vid.style.visibility = cam ? '' : 'hidden'; vid.play().catch(() => {});
     if (pub && pub.track) { const z = await lvPortrait(pub.track, facing); if (z && z.w > z.h) toast('This phone is sending a wide picture (' + z.w + 'x' + z.h + '), so it may look zoomed in.'); }
   } catch (e) { const m = e && e.name === 'NotAllowedError' ? 'Camera or microphone permission was lost.' : 'Could not start the camera.'; await lvClose(m); throw new Error(m); }
-  lvComments(L, addC);
+  lvComments(L, addC); lvGiftsOn(L, root);
   const beat = async () => {
     if (!L || L.ended) return; const gen = L.gen;
     const r = await db.rpc('live_ping', { sid }); if (!L || gen !== L.gen) return;
@@ -3791,6 +3813,7 @@ async function lvClose(message){
   if (S.cleanup) { try { S.cleanup(); } catch (e) {} }
   S.timers.forEach(clearInterval); if (S.onHide) document.removeEventListener('visibilitychange', S.onHide); if (S.onVis) document.removeEventListener('visibilitychange', S.onVis);
   try { if (S.ch) db.removeChannel(S.ch); } catch (e) {}
+  try { if (S.gch) db.removeChannel(S.gch); } catch (e) {}
   try { S.room.localParticipant.trackPublications.forEach(p => { if (p.track) p.track.stop(); }); } catch (e) {}
   try { S.room.removeAllListeners(); } catch (e) {}
   try { await S.room.disconnect(); } catch (e) {}
@@ -3890,7 +3913,7 @@ async function openLiveViewer(row){
   coCtl = el('div'); coCtl.className = 'lvcoctl'; coCtl.hidden = true; coCtl.append(cm, cc, cf, cl); dock.append(coCtl);
   const bar = el('form'); bar.className = 'livebar'; bar.autocomplete = 'off';
   const wrap = el('div'); wrap.className = 'lvinput';
-  const inp = el('input'); inp.maxLength = 200; inp.placeholder = 'Say something…'; inp.setAttribute('aria-label', 'Chat message'); inp.enterKeyHint = 'send';
+  const inp = el('input'); inp.maxLength = 200; inp.placeholder = 'Comment…'; inp.setAttribute('aria-label', 'Chat message'); inp.enterKeyHint = 'send';
   const sendB = el('button'); sendB.type = 'submit'; sendB.className = 'lvb send'; sendB.setAttribute('aria-label', 'Send'); sendB.innerHTML = svgi(ICON.send); wrap.append(inp, sendB);
   const enc = lvEnc; let lastH = 0;
   const hb = lvBtn('heartf', 'Send a heart', 'heart', () => { const now = Date.now(); if (now - lastH < 200) return; lastH = now; lvHeart(root); try { Promise.resolve(room.localParticipant.publishData(enc.encode('h'), { reliable: false })).catch(() => {}); } catch (e) {} });
@@ -3906,13 +3929,14 @@ async function openLiveViewer(row){
     st = 'pending'; sendHost({ t: 'req' }); paintReq(); toast('Request sent. Waiting for the host.');
     pendT = setTimeout(() => { if (st !== 'pending') return; st = 'idle'; sendHost({ t: 'cancel' }); paintReq(); toast('The host did not answer. Try again later.'); }, 60000);
   });
-  bar.append(wrap, hb, sb, reqB); dock.append(bar); paintReq();
+  const gb = lvBtn('gift', 'Send a gift', '', () => { if (L && L.id === row.id) lvGiftSheet(L); });
+  bar.append(wrap, hb, gb, sb, reqB); dock.append(bar); paintReq();
   bar.onsubmit = async e => {
     e.preventDefault(); const text = inp.value.trim(); if (!text || sendB.disabled) return; sendB.disabled = true;
     const r = await db.from('live_comments').insert({ stream_id: row.id, user_id: me, text }); sendB.disabled = false;
     if (r.error) toast(/Slow down/i.test(r.error.message) ? 'Slow down a little.' : /row-level security|permission/i.test(r.error.message) ? 'This broadcast has ended.' : 'Could not send. Try again.'); else inp.value = '';
   };
-  lvComments(L, addC);
+  lvComments(L, addC); lvGiftsOn(L, root);
   const S = L, beat = async () => {
     if (L !== S) return; const r = await db.rpc('live_ping', { sid: row.id }); if (L !== S) return;
     if (r.data && r.data.live === false) return lvClose('This broadcast has ended');
@@ -3942,6 +3966,119 @@ async function loadLive(){
     b.append(bg, pill, v, nm, tt); b.onclick = () => openLiveViewer(s); return b;
   }));
   box.hidden = false;
+}
+
+// ---------- Live gifts and coins (TEST MODE until payments are connected) ----------
+// All prices, balances and the host's share are decided by the database (cp_send_gift). The phone only asks.
+const LV_GIFT_EMO = { rose: '🌹', heart: '❤️', fire: '🔥', diamond: '💎', crown: '👑', trophy: '🏆', celebration: '🎉' };
+let lvGiftCat = null, lvGiftCfg = null, lvGiftAt = 0;
+function lvGiftErr(e){
+  const m = (e && e.message) || '';
+  if (/cp_send_gift|cp_my_wallet|cp_claim_test|cp_gift_catalogue|cp_platform_config|schema cache|does not exist/i.test(m)) return 'Gifts are not switched on yet. Run monetisation_phase1.sql in Supabase.';
+  if (/Not enough coins/i.test(m)) return 'Not enough coins.';
+  if (/ended/i.test(m)) return 'This broadcast has ended.';
+  if (/Slow down/i.test(m)) return 'Slow down a little.';
+  if (/switched off/i.test(m)) return m;
+  if (/yourself/i.test(m)) return 'You cannot gift yourself.';
+  return 'Could not send the gift. Try again.';
+}
+async function lvGiftData(){
+  if (lvGiftCat && Date.now() - lvGiftAt < 300000) return { cat: lvGiftCat, cfg: lvGiftCfg };
+  const [c, k] = await Promise.all([
+    db.from('cp_gift_catalogue').select('slug,name,coin_price,animation_key,category').eq('is_active', true).order('sort_order'),
+    db.from('cp_platform_config').select('key,value').in('key', ['test_mode', 'gifts_enabled'])
+  ]);
+  if (c.error) throw c.error;
+  const cfg = {}; (k.data || []).forEach(r => { cfg[r.key] = r.value; });
+  lvGiftCat = c.data || []; lvGiftCfg = cfg; lvGiftAt = Date.now();
+  return { cat: lvGiftCat, cfg };
+}
+
+// The floating "Ann sent Rose" animation. Plain CSS transforms (light on the phone); names are put in as text, never as HTML.
+function lvGiftFly(root, ev){
+  if (!root || !root.isConnected || !ev) return;
+  let lane = root.querySelector('.lvgifts');
+  if (!lane) { lane = el('div'); lane.className = 'lvgifts'; lane.setAttribute('aria-live', 'polite'); root.append(lane); }
+  while (lane.children.length >= 4) lane.firstChild.remove();
+  const big = Number(ev.coins) >= 100, b = el('div'); b.className = 'lvgift' + (big ? ' big' : '');
+  const e = el('span', LV_GIFT_EMO[ev.gift_slug] || '🎁'); e.className = 'lvgemo'; e.setAttribute('aria-hidden', 'true');
+  const t = el('span'); t.className = 'lvgtxt'; t.append(el('b', ev.sender_name || 'Someone'), document.createTextNode(' sent ' + (ev.gift_name || 'a gift')));
+  b.append(e, t); lane.append(b); setTimeout(() => b.remove(), big ? 4200 : 3200);
+}
+// Everyone in the live (host included) sees gifts the moment they are sent. A separate channel, so chat is never affected.
+function lvGiftsOn(S, root){
+  try {
+    S.gch = db.channel('gifts-' + S.id)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'cp_gift_events', filter: 'stream_id=eq.' + S.id }, p => { if (L === S && p.new) lvGiftFly(root, p.new); })
+      .subscribe();
+  } catch (e) {}
+}
+
+async function lvGiftSheet(S){
+  const root = S.root; if (!root || root.querySelector('.lvgsheet')) return;
+  const scrim = el('div'); scrim.className = 'lvgscrim';
+  const sh = el('div'); sh.className = 'lvgsheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'Send a gift');
+  const grab = el('div'); grab.className = 'lvggrab'; grab.setAttribute('aria-hidden', 'true');
+  const head = el('div'); head.className = 'lvghead';
+  const h = el('h2', 'Send a gift'); const bal = el('span', ''); bal.className = 'lvgbal'; bal.setAttribute('aria-live', 'polite');
+  const x = el('button'); x.type = 'button'; x.className = 'lvgx'; x.setAttribute('aria-label', 'Close'); x.innerHTML = svgi(ICON.close || '<path d="M18 6 6 18M6 6l12 12"/>');
+  head.append(h, bal, x);
+  const grid = el('div'); grid.className = 'lvggrid';
+  const note = el('p'); note.className = 'lvgnote'; const test = el('button'); test.type = 'button'; test.className = 'lvgtest'; test.hidden = true;
+  sh.append(grab, head, grid, note, test); root.append(scrim, sh);
+  const close = () => { scrim.remove(); sh.remove(); };
+  scrim.onclick = close; x.onclick = close; sheetKeys(sh, close);
+  sh.addEventListener('keydown', e => { if (e.key === 'Escape') e.stopPropagation(); });   // Escape closes only the sheet, never the whole live
+  swipeClose(grab, close); x.focus({ preventScroll: true });
+  const gone = () => !sh.isConnected || L !== S;
+  let balance = null, busy = false; const keys = {};
+  const setBal = n => { balance = n; bal.textContent = '🪙 ' + n; bal.setAttribute('aria-label', n + ' coins'); paint(); };
+  grid.textContent = 'Loading…';
+  let data;
+  try {
+    const [d, w] = await Promise.all([lvGiftData(), db.rpc('cp_my_wallet')]);
+    if (w.error) throw w.error; data = d; balance = Number(w.data) || 0;
+  } catch (e) { if (gone()) return; grid.textContent = lvGiftErr(e); return; }
+  if (gone()) return;
+  const cfg = data.cfg || {}, testMode = cfg.test_mode === true, on = cfg.gifts_enabled !== false;
+  bal.textContent = '🪙 ' + balance; bal.setAttribute('aria-label', balance + ' coins');
+  note.textContent = !on ? 'Gifts are switched off right now.' : testMode ? 'Test mode: coins are free and no real money is used.' : 'Coins cannot be bought yet.';
+  test.hidden = !testMode; test.textContent = 'Get free test coins';
+  const btns = [];
+  grid.textContent = '';
+  data.cat.forEach(g => {
+    const b = el('button'); b.type = 'button'; b.className = 'lvgitem'; b.setAttribute('aria-label', g.name + ', ' + g.coin_price + ' coins');
+    const em = el('span', LV_GIFT_EMO[g.slug] || '🎁'); em.className = 'lvgi'; em.setAttribute('aria-hidden', 'true');
+    const nm = el('span', g.name); nm.className = 'lvgn'; const pr = el('span', g.coin_price + ' coins'); pr.className = 'lvgp';
+    b.append(em, nm, pr); b._g = g; btns.push(b); grid.append(b);
+    b.onclick = async () => {
+      if (busy || !on) return;
+      if (balance < g.coin_price) { toast('Not enough coins.'); if (!test.hidden) test.focus(); return; }
+      busy = true; paint();
+      const key = keys[g.slug] || (keys[g.slug] = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)));
+      let r; try { r = await db.rpc('cp_send_gift', { p_stream: S.id, p_slug: g.slug, p_key: key }); } catch (e) { r = { error: { message: 'network' } }; }
+      busy = false;
+      if (r.error) {
+        // A dropped connection keeps the same key, so a retry can never charge twice. A real refusal starts fresh.
+        if (r.error.code || /Not enough|ended|Slow|switched|yourself|Bad request/i.test(r.error.message || '')) delete keys[g.slug];
+        toast(lvGiftErr(r.error)); if (!gone()) paint(); return;
+      }
+      delete keys[g.slug];
+      const nb = r.data && r.data.balance; if (typeof nb === 'number' || typeof nb === 'string') balance = Number(nb);
+      if (gone()) return; bal.textContent = '🪙 ' + balance; paint(); b.classList.add('sent'); setTimeout(() => b.classList.remove('sent'), 900);
+    };
+  });
+  function paint(){ btns.forEach(b => { const poor = balance !== null && balance < b._g.coin_price; b.classList.toggle('dim', poor || !on); b.setAttribute('aria-disabled', String(poor || !on)); b.disabled = busy; }); test.disabled = busy; }
+  paint();
+  test.onclick = async () => {
+    if (busy) return; busy = true; paint();
+    let r; try { r = await db.rpc('cp_claim_test_coins'); } catch (e) { r = { error: { message: 'network' } }; }
+    busy = false; if (gone()) return; paint();
+    if (r.error) return toast(lvGiftErr(r.error));
+    const d = r.data || {};
+    if (d.status === 'granted') { setBal(Number(d.balance)); toast('+' + d.coins + ' test coins'); }
+    else { if (d.balance !== undefined) setBal(Number(d.balance)); const t = d.next_at ? new Date(d.next_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : 'later'; toast('You already took today\'s test coins. Next: ' + t + '.'); }
+  };
 }
 
 // ---------- About & Privacy sheet (opened from the small link under the login form) ----------
