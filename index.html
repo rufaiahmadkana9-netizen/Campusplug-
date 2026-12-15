@@ -857,7 +857,7 @@ button.fpill.on{background:transparent;color:var(--ink);border-color:var(--soft)
 .livepill.pulse{animation:lvpulse 1.6s ease-in-out infinite}@keyframes lvpulse{50%{opacity:.6}}
 .livepg{position:fixed;inset:0;z-index:65;background:#000;color:#fff;overflow:hidden;font-family:inherit}
 body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(safe-area-inset-top))}
-.livevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}.livevid.mirror{transform:scaleX(-1)}
+.livevid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}.livevid.mirror{transform:scaleX(-1)}
 .livestage{position:absolute;inset:0}
 .livewait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:rgba(255,255,255,.8);text-align:center;padding:24px}.livewait[hidden]{display:none}
 .livetop{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0))}
@@ -888,7 +888,7 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 /* ===== Live v2: X-style layout ===== */
 .livetiles{position:absolute;inset:0;display:flex;flex-direction:column;background:#000}
 .lvtile{position:relative;flex:1 1 0;min-height:0;overflow:hidden;background:#000}
-.lvtile .livevid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lvtile .livevid{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .lvname{display:none;position:absolute;left:10px;z-index:1;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;font-weight:600;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .livetiles.split .lvname{display:inline-block}.livetiles.split .lvtile:first-child .lvname{bottom:8px}.livetiles.split .lvtile:last-child .lvname{top:8px}
 .lvright{display:flex;align-items:center;gap:8px;flex:none}.lvright .lvb{width:40px;height:40px}.lvright .lvb svg{width:20px;height:20px}
@@ -930,8 +930,13 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 .livetiles .lvtile.co .lvname{display:none}
 .lvbadge{position:absolute;z-index:1;left:50%;bottom:6px;transform:translateX(-50%);padding:2px 8px;border-radius:999px;background:#16a34a;color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
 /* Everyone else's picture is never mirrored; every picture fills the screen */
-.lvtile.remote .livevid{transform:none !important;object-fit:cover !important}
+.lvtile.remote .livevid{transform:none !important;-webkit-transform:none !important;object-fit:contain !important}
 .livetiles{height:100%;min-height:100dvh}
+/* No blur effects over live video (they make phones hot and cut video quality): plain dark see-through scrims instead */
+.livepg,.livepg *{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.livepg .lvb{background:rgba(0,0,0,.45)}.livepg .lvb.off{background:rgba(255,255,255,.92)}.livepg .lvb.on{background:var(--accent,#1d9bf0)}
+.livepg .lvcohost{background:rgba(0,0,0,.6)}.livepg .lvname{background:rgba(0,0,0,.5)}
+.livepg .livepanel input,.livepg .livepanel select,.livepg .livebar input,.livepg .lvinput input{background:rgba(0,0,0,.45)}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -3464,16 +3469,17 @@ const LV_ICON = {
   heartf:'<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z" fill="currentColor"/>'
 };
 const LV_MAX_MIN = 120, LV_WARN_AT = 0.8;
-// Phone capture: tall (portrait) 720 x 1280 at 24 frames a second, ONE encoded copy (h264 uses the phone's video chip).
+// Phone capture: tall (portrait) 720 x 1280 at 30 frames a second, ONE encoded copy (h264 uses the phone's video chip).
 // Sending several copies of the video at once ("simulcast") is what made phones hot, so it is off.
 // (If a phone still gets too warm, lower these numbers, for example 540 x 960.)
-const LV_RES = { width: 720, height: 1280, frameRate: 24, aspectRatio: 9 / 16 };
-function lvHostRoom(LK, facing){
+const LV_RES = { width: 720, height: 1280, frameRate: 30, aspectRatio: 9 / 16 };
+// viewer = true for a student who watches: their screen never drops to a blurry copy of the picture.
+function lvHostRoom(LK, facing, viewer){
   return new LK.Room({
-    adaptiveStream: true, dynacast: true,
+    adaptiveStream: !viewer, dynacast: true,
     videoCaptureDefaults: { facingMode: facing, resolution: LV_RES },
     audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    publishDefaults: { videoCodec: 'h264', simulcast: false, videoEncoding: { maxBitrate: 1200000, maxFramerate: 24 } }
+    publishDefaults: { videoCodec: 'h264', simulcast: false, degradationPreference: 'maintain-resolution', videoEncoding: { maxBitrate: 1800000, maxFramerate: 30 } }
   });
 }
 // Switching between the front and back camera by picking the other real camera (more reliable on iPhone than only changing facingMode).
@@ -3485,6 +3491,7 @@ async function lvFlip(LK, room){
   const before = get(), wantBack = before.facingMode ? before.facingMode !== 'environment' : true, next = wantBack ? 'environment' : 'user';
   // 1) restart the same track with the other facing mode. The portrait size is passed again, otherwise the camera falls back to a sideways default.
   try { await tr.restartTrack({ facingMode: next, resolution: LV_RES }); } catch (e) {}
+  try { await lvTall(tr.mediaStreamTrack); } catch (e) {}
   let now = get();
   const changed = () => (now.deviceId && before.deviceId && now.deviceId !== before.deviceId) || (now.facingMode && before.facingMode && now.facingMode !== before.facingMode);
   // 2) if the phone ignored that, pick the other real camera by name and restart the track on it
@@ -3494,7 +3501,9 @@ async function lvFlip(LK, room){
     const pick = devs.filter(d => wantBack ? isBack(d) : isFront(d)).sort((a, b) => odd(a) - odd(b));
     const target = pick[0] || devs.find(d => d.deviceId !== before.deviceId);
     if (!target) throw new Error('only one camera');
-    await tr.restartTrack({ deviceId: { exact: target.deviceId }, resolution: LV_RES }); now = get();
+    await tr.restartTrack({ deviceId: { exact: target.deviceId }, resolution: LV_RES });
+    try { await lvTall(tr.mediaStreamTrack); } catch (e) {}
+    now = get();
     if (!changed() && now.deviceId !== target.deviceId) throw new Error('camera did not change');
   }
   return now.facingMode ? now.facingMode === 'user' : !wantBack;
@@ -3618,8 +3627,8 @@ async function openLiveSetup(){
 }
 
 // ---------- picture fit ----------
-// Every picture fills its box (full screen, no black bars, never stretched). A tall (portrait) camera picture shows whole at 1x.
-function lvFit(v){ v.style.objectFit = 'cover'; v.style.objectPosition = 'center'; v._fit = () => {}; }
+// Every picture is shown WHOLE (never cropped, never stretched), centred on black. A tall camera picture fills the height; on a very tall phone there are thin black side bars.
+function lvFit(v){ v.style.objectFit = 'contain'; v.style.objectPosition = 'center'; v._fit = () => {}; }
 // The video area: the host's picture fills the screen; a co-host shows in a small rounded box (picture-in-picture) with a green CO-HOST badge.
 function lvTiles(root, hostId){
   const box = el('div'); box.className = 'livetiles'; root.append(box); const map = new Map();
@@ -3664,6 +3673,7 @@ function lvDock(root){ const d = el('div'); d.className = 'lvdock'; root.append(
 async function lvBroadcast(root, LK, sid, tk, title, mic, cam, facing, au){
   const room = lvHostRoom(LK, facing);
   try { await room.connect(tk.url, tk.token); } catch (e) { throw new Error('Could not connect to the live. Check your connection and try again.'); }
+  try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('portrait').catch(() => {}); } catch (e) {}   // keep the phone upright while live (where the browser allows it)
   try { await myName(); } catch (e) {}
   let curFace = facing;
   root.replaceChildren(); root.setAttribute('aria-label', 'You are live');
@@ -3786,6 +3796,7 @@ async function lvClose(message){
   try { await S.room.disconnect(); } catch (e) {}
   [S.au, S.au2].forEach(a => { if (a) { try { a.pause(); a.srcObject = null; a.removeAttribute('src'); } catch (e) {} } });
   S.root.querySelectorAll('video').forEach(v => { try { v.srcObject = null; v.pause(); } catch (e) {} });
+  try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
   lvFinish();
   if (S.host) { try { const r = await lvToken({ streamId: S.id, action: 'end' }); } catch (e) { db.rpc('end_live', { sid: S.id }).then(() => {}, () => {}); } }
   else db.rpc('live_leave', { sid: S.id }).then(() => {}, () => {});
@@ -3805,7 +3816,7 @@ async function openLiveViewer(row){
   catch (e) { lvFinish(); toast(e.message); return loadLive(); }
   if (!$('livePage')) return;                 // closed while joining
   root.replaceChildren();
-  const room = lvHostRoom(LK, 'user');        // same settings as the host, used only if this student is made a co-host
+  const room = lvHostRoom(LK, 'user', true);        // same settings as the host, used only if this student is made a co-host
   L = { id: row.id, host: false, room, root, timers: [], ch: null, gen: sessionGen, ended: false, au, au2 };
   const tiles = lvTiles(root, row.host_id); const audioBox = el('div'); audioBox.hidden = true; audioBox.append(au, au2); root.append(audioBox);
   const wait = el('div'); wait.className = 'livewait'; wait.textContent = 'Waiting for the host…'; root.append(wait);
@@ -3846,6 +3857,7 @@ async function openLiveViewer(row){
 
   room.on(LK.RoomEvent.TrackSubscribed, (track, pub, p) => {
     if (!p) return; const isHost = p.identity === row.host_id;
+    try { if (pub && pub.setVideoQuality) pub.setVideoQuality(LK.VideoQuality.HIGH); } catch (e) {}
     if (track.kind === 'video') { const e = track.attach(); e.setAttribute('playsinline', ''); e.muted = true; tiles.set(p.identity, e, isHost ? row.host_name : (p.name || 'Co-host'), false); if (isHost) wait.hidden = true; }
     else if (track.kind === 'audio') { const a = track.attach(isHost ? au : au2); a.muted = false; a.volume = 1; a.play().catch(() => {}); }
   });
