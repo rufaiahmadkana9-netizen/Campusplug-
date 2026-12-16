@@ -1046,6 +1046,16 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <button>Sign up</button>
 </form>
 <a class="switch" href="#login">Already have an account? Log in</a></section>
+<section id="codeStep" hidden>
+<h2>Check your email</h2>
+<form id="codeForm">
+<p>We sent a code to <strong id="codeTo"></strong>. Type it below. It can take a minute to arrive, so also look in spam.</p>
+<label for="codeIn">Code</label><input id="codeIn" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required style="letter-spacing:.3em;text-align:center;font-size:22px">
+<p id="codeMsg" role="status"></p>
+<button>Confirm</button>
+<button type="button" id="codeResend" class="alt">Send a new code</button>
+</form>
+<a class="switch" href="#signup" id="codeBack">Use a different email</a></section>
 <section id="verify" hidden>
 <form id="verifyForm">
 <label for="name">Full name</label><input id="name" required minlength="2" maxlength="100">
@@ -1274,9 +1284,9 @@ addEventListener('resize', () => requestAnimationFrame(moveLens));
 addEventListener('orientationchange', () => setTimeout(moveLens, 250));
 if (window.ResizeObserver) new ResizeObserver(() => moveLens()).observe($('tabs'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
-function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage','walletPage','mapPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden;
-  { const pub = id === 'auth' || id === 'signup', rm = $('robotsMeta'); document.body.classList.toggle('authview', pub); if (rm) rm.content = pub ? 'index, follow' : 'noindex, nofollow'; } if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
-  const nav = approved && !['auth','signup','verify','done'].includes(id);
+function show(id){ for (const s of ['auth','signup','codeStep','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage','walletPage','mapPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup' || id === 'codeStep'; $('deleteBtn').hidden = $('logout').hidden;
+  { const pub = id === 'auth' || id === 'signup' || id === 'codeStep', rm = $('robotsMeta'); document.body.classList.toggle('authview', pub); if (rm) rm.content = pub && id !== 'codeStep' ? 'index, follow' : 'noindex, nofollow'; } if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
+  const nav = approved && !['auth','signup','codeStep','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread' || id === 'postPage'; document.body.classList.toggle('inpost', id === 'postPage'); if (id !== 'postPage' && id !== 'detail') navReset(); document.body.classList.toggle('hasnav', nav);
   document.body.classList.toggle('inthread', id === 'thread'); vvBind(id === 'thread'); document.body.classList.toggle('ingroup', id === 'group'); document.body.classList.toggle('inchats', id === 'chats'); $('newGroup').hidden = id !== 'groups' || !nav; $('postFab').hidden = id !== 'home' || !nav; closeDrawer(true); document.body.classList.toggle('inprof', id === 'detail' && !!document.querySelector('#detail .prof'));
   if (id === 'market') { document.querySelector('header').classList.remove('tuck'); syncHeader(); }
@@ -1290,7 +1300,7 @@ function resetSession(){
 async function route(){
   const { data:{ session } } = await db.auth.getSession();
   if (!session) { try { localStorage.removeItem('cp-hint'); } catch (e) {} resetSession(); approved = false; stopListening(); chatRows = []; groupRows = []; $('badge').hidden = true; $('tabs').querySelector('[data-tab=you] .ic').innerHTML = youIcon; }
-  if (!session) return show(location.hash === '#signup' ? 'signup' : 'auth');
+  if (!session) { if (location.hash === '#code' && codeEmail()) { $('codeTo').textContent = codeEmail(); return show('codeStep'); } return show(location.hash === '#signup' ? 'signup' : 'auth'); }
   if (me && me !== session.user.id) { resetSession(); stopListening(); }
   db.rpc('is_admin').then(r => { isAdmin = r.data === true; $('adminBtn').hidden = !isAdmin; });
   const { data, error } = await db.from('profiles').select('status').eq('id', session.user.id).maybeSingle();
@@ -1306,14 +1316,57 @@ async function route(){
   $('statusTitle').textContent = { pending:'Account created. A quick check is in progress. We will let you in as soon as it is done.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
   show('done');
 }
-async function signIn(e, action, login){
+// ---- email code step: after sign-up the student types the 6-digit code from their email
+const codeKey = 'cp-code-email';
+const codeEmail = () => { try { return sessionStorage.getItem(codeKey) || ''; } catch (e) { return ''; } };
+let codeTimer = 0;
+function codeCooldown(sec){
+  clearInterval(codeTimer); let n = sec; const b = $('codeResend');
+  const tick = () => { b.disabled = n > 0; b.textContent = n > 0 ? 'Send a new code in ' + n + 's' : 'Send a new code'; if (n-- <= 0) clearInterval(codeTimer); };
+  tick(); codeTimer = setInterval(tick, 1000);
+}
+function openCode(email, note){
+  try { sessionStorage.setItem(codeKey, email); } catch (e) {}
+  $('codeTo').textContent = email; $('codeIn').value = ''; $('codeMsg').textContent = note || ''; say('');
+  codeCooldown(60);
+  if (location.hash !== '#code') location.hash = '#code'; else show('codeStep');
+}
+async function signIn(e, action, login, isNew){
   const btn = e.submitter; btn.disabled = true; say('Please wait...');
   const { data, error } = await action(login);
   btn.disabled = false;
-  if (error) return say(error.message);
-  if (data && !data.session) return say('Check your email to confirm your account, then log in.');
+  if (error) {
+    if (/not confirmed/i.test(error.message || '')) {
+      const r = await db.auth.resend({ type: 'signup', email: login.email });
+      return openCode(login.email, r.error ? 'We could not send a code just now. Wait a minute, then tap "Send a new code".' : 'Your email is not confirmed yet. We sent you a new code.');
+    }
+    return say(error.message);
+  }
+  if (isNew && data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) return say('This email already has an account. Please log in.');
+  if (data && !data.session) { e.target.reset(); return openCode(login.email, ''); }
   e.target.reset(); say(''); route();
 }
+$('codeForm').onsubmit = async e => {
+  e.preventDefault();
+  const b = e.submitter, email = codeEmail(), token = $('codeIn').value.replace(/\D/g, ''), m = t => { $('codeMsg').textContent = t; };
+  if (!email) { location.hash = '#login'; return; }
+  if (token.length < 6) return m('Type the code from your email.');
+  b.disabled = true; m('Checking...');
+  let r; try { r = await db.auth.verifyOtp({ email, token, type: 'signup' }); } catch (err) { r = { error: err }; }
+  b.disabled = false;
+  if (r.error) return m(/expired|invalid|token/i.test(r.error.message || '') ? 'That code is wrong or has expired. Check it, or send a new code.' : (r.error.message || 'We could not check the code. Try again.'));
+  try { sessionStorage.removeItem(codeKey); } catch (err) {}
+  clearInterval(codeTimer); m(''); $('codeIn').value = '';
+  history.replaceState(null, '', location.pathname + location.search); route();
+};
+$('codeResend').onclick = async () => {
+  const email = codeEmail(); if (!email) return;
+  $('codeResend').disabled = true; $('codeMsg').textContent = 'Sending...';
+  let r; try { r = await db.auth.resend({ type: 'signup', email }); } catch (err) { r = { error: err }; }
+  $('codeMsg').textContent = r.error ? 'We could not send a code just now. Wait a minute and try again.' : 'A new code is on its way. Check your email, including spam.';
+  codeCooldown(60);
+};
+$('codeBack').onclick = e => { e.preventDefault(); try { sessionStorage.removeItem(codeKey); } catch (err) {} clearInterval(codeTimer); location.hash = '#signup'; };
 $('loginForm').onsubmit = e => {
   e.preventDefault();
   signIn(e, x => db.auth.signInWithPassword(x), { email: $('email').value, password: $('password').value });
@@ -1321,7 +1374,7 @@ $('loginForm').onsubmit = e => {
 $('signupForm').onsubmit = e => {
   e.preventDefault();
   if ($('newPassword').value !== $('again').value) return say('The two passwords do not match.');
-  signIn(e, x => db.auth.signUp(x), { email: $('newEmail').value, password: $('newPassword').value });
+  signIn(e, x => db.auth.signUp(x), { email: $('newEmail').value, password: $('newPassword').value }, true);
 };
 addEventListener('hashchange', () => { if (Date.now() - navPopAt < 250 || (navDepth > 0 && /^#\/(post|profile)\//.test(location.hash))) return; say(''); route(); });
 $('verifyForm').onsubmit = async e => {
