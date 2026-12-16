@@ -4314,7 +4314,7 @@ const MAP_CFG = {
     standard: { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attr: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors', max: 19, sub: 'abc' },
     satellite: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Tiles &copy; Esri, Maxar, Earthstar Geographics', max: 19 }
   },
-  overpass: 'https://overpass-api.de/api/interpreter', osmRadius: 1200, osmTtl: 7 * 864e5, dbTtl: 30 * 60e3, walkMPerMin: 75   // 4.5 km/h
+  overpass: ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'], osmRadius: 1200, osmTtl: 7 * 864e5, dbTtl: 30 * 60e3, walkMPerMin: 75   // 4.5 km/h
 };
 const MAP_ICON = {
   academic: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
@@ -4407,18 +4407,24 @@ async function mapLoadData(uni){
     mapCachePut(sessionStorage, 'cp_map_db_' + uni.id, db_rows);
   }
   // Extra places from OpenStreetMap (always shown as unverified). Saved on this phone for 7 days. Failure never blocks the map.
-  let osm = mapCacheGet(localStorage, 'cp_map_osm_' + uni.slug, MAP_CFG.osmTtl), osmFailed = false;
+  let osm = mapCacheGet(localStorage, 'cp_map_osm_' + uni.slug, MAP_CFG.osmTtl), osmFailed = false, osmErr = '';
   if (!osm) {
-    try {
-      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
-      const q = '[out:json][timeout:20];(node["name"](around:' + MAP_CFG.osmRadius + ',' + uni.center_lat + ',' + uni.center_lng + ');way["name"](around:' + MAP_CFG.osmRadius + ',' + uni.center_lat + ',' + uni.center_lng + '););out center tags 600;';
-      const res = await fetch(MAP_CFG.overpass, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
-      clearTimeout(to); if (!res.ok) throw new Error('osm'); osm = mapOsmRows(await res.json()); mapCachePut(localStorage, 'cp_map_osm_' + uni.slug, osm);
-    } catch (e) { osm = []; osmFailed = true; }
+    const around = '(around:' + MAP_CFG.osmRadius + ',' + uni.center_lat + ',' + uni.center_lng + ')', keys = '[~"^(amenity|building|leisure|barrier|entrance|shop|office|man_made|tourism)$"~"."]';
+    const q = '[out:json][timeout:25];(node["name"]' + keys + around + ';way["name"]' + keys + around + ';);out center tags 500;';
+    // Tries the main OpenStreetMap data service, then two backups. The first one that answers wins.
+    for (const url of MAP_CFG.overpass) {
+      try {
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+        const res = await fetch(url + '?data=' + encodeURIComponent(q), { signal: ctl.signal }); clearTimeout(to);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        osm = mapOsmRows(await res.json()); osmErr = ''; mapCachePut(localStorage, 'cp_map_osm_' + uni.slug, osm); break;
+      } catch (e) { osmErr = e && e.name === 'AbortError' ? 'timed out' : (e && e.message) || 'network'; }
+    }
+    if (!osm) { osm = []; osmFailed = true; }
   }
   // An OpenStreetMap place is dropped if an official one with the same name is within 60 m.
   const keep = osm.filter(o => !db_rows.some(d => d.name.toLowerCase() === o.name.toLowerCase() && mapDist(d, o) < 60));
-  return { rows: db_rows.concat(keep), osmFailed, osmCount: keep.length };
+  return { rows: db_rows.concat(keep), osmFailed, osmErr, osmCount: keep.length };
 }
 
 async function openCampusMap(){
@@ -4460,7 +4466,7 @@ async function openCampusMap(){
     mapFail(P, /universities|campus_locations|schema cache|does not exist/i.test(m) ? 'The Campus Map is not switched on yet. Run campus_map.sql in Supabase.' : m === 'none' ? 'No campus is switched on yet.' : 'Could not load the campus. Check your connection.', () => { exit(); openCampusMap(); }); return;
   }
   if (!alive()) return;
-  P.L = L; P.places = data.rows; P.osmFailed = data.osmFailed; P.byId = {}; P.places.forEach(p => { P.byId[p.id] = p; });
+  P.L = L; P.places = data.rows; P.osmFailed = data.osmFailed; P.osmErr = data.osmErr; P.byId = {}; P.places.forEach(p => { P.byId[p.id] = p; });
   const map = P.map = L.map(view, { zoomControl: false, attributionControl: true, minZoom: 12, maxZoom: 19 }).setView([uni.center_lat, uni.center_lng], uni.default_zoom || 16);
   P.layer = L.layerGroup().addTo(map); P.draw = () => mapDraw(P);
   mapTiles(P); map.on('moveend', () => { clearTimeout(P.timers.m); P.timers.m = setTimeout(() => alive() && mapDraw(P), 120); });
@@ -4522,7 +4528,12 @@ function mapHome(P){
   s.append(mapNew('h2', 'maptitle', 'Explore ' + (P.uni.slug === 'nsuk' ? 'NSUK' : P.uni.name)));
   s.append(mapNew('p', 'mapcount', P.places.length ? P.places.length + ' places · ' + ver + ' verified' + (osmN ? ' · ' + osmN + ' from OpenStreetMap (unverified)' : '') : 'No places yet.'));
   if (!ver) s.append(mapNew('p', 'mapwarn', 'No place has been checked and verified for this campus yet. Places from OpenStreetMap may be incomplete or wrong.'));
-  if (P.osmFailed) s.append(mapNew('p', 'mapwarn', 'OpenStreetMap places could not be loaded right now.'));
+  if (P.osmFailed) {
+    const w = mapNew('div', 'mapwarn'); w.append(document.createTextNode('OpenStreetMap places could not be loaded' + (P.osmErr ? ' (' + P.osmErr + ')' : '') + '. '));
+    const rb = mapNew('button', 'maplink', 'Try again'); rb.type = 'button';
+    rb.onclick = async () => { rb.disabled = true; rb.textContent = 'Loading…'; try { const d = await mapLoadData(P.uni); if (MP !== P) return; P.places = d.rows; P.osmFailed = d.osmFailed; P.osmErr = d.osmErr; P.byId = {}; P.places.forEach(p => { P.byId[p.id] = p; }); mapHome(P); } catch (e) { if (MP === P) { rb.disabled = false; rb.textContent = 'Try again'; } } };
+    w.append(rb); s.append(w);
+  }
   if (P.shownNote) s.append(mapNew('p', 'mapcount', P.shownNote));
   const group = (title, items) => {
     if (!items.length) return; const sec = mapNew('div', 'mapsec'); sec.append(mapNew('h3', '', title));
