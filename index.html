@@ -4314,7 +4314,7 @@ const MAP_CFG = {
     standard: { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attr: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors', max: 19, sub: 'abc' },
     satellite: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Tiles &copy; Esri, Maxar, Earthstar Geographics', max: 19 }
   },
-  overpass: ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'], osmRadius: 1200, osmTtl: 7 * 864e5, dbTtl: 30 * 60e3, walkMPerMin: 75   // 4.5 km/h
+  overpass: ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'], osmRadius: 1200, osmTtl: 7 * 864e5, dbTtl: 30 * 60e3, walkMPerMin: 75   // 4.5 km/h
 };
 const MAP_ICON = {
   academic: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
@@ -4427,7 +4427,7 @@ async function mapLoadData(uni){
         osm = mapOsmRows(j); mapCachePut(localStorage, 'cp_map_osm_' + uni.slug, osm); return true;
       } catch (e) { errs.push(host + ': ' + (e && e.name === 'AbortError' ? 'timed out' : (e && e.message) || 'network')); return false; }
     };
-    for (const url of MAP_CFG.overpass) { if (await tryOne(url, q)) break; }
+    let n = 0; for (const url of MAP_CFG.overpass) { if (n++) await new Promise(r => setTimeout(r, 800)); if (await tryOne(url, q)) break; }
     if (!osm) await tryOne(MAP_CFG.overpass[0], simple);
     osmErr = errs.join(' | ');
     if (!osm) { osm = []; osmFailed = true; }
@@ -4539,7 +4539,7 @@ function mapHome(P){
   s.append(mapNew('p', 'mapcount', P.places.length ? P.places.length + ' places · ' + ver + ' verified' + (osmN ? ' · ' + osmN + ' from OpenStreetMap (unverified)' : '') : 'No places yet.'));
   if (!ver) s.append(mapNew('p', 'mapwarn', 'No place has been checked and verified for this campus yet. Places from OpenStreetMap may be incomplete or wrong.'));
   if (P.osmFailed) {
-    const w = mapNew('div', 'mapwarn'); w.append(document.createTextNode('OpenStreetMap places could not be loaded' + (P.osmErr ? ' (' + P.osmErr + ')' : '') + '. '));
+    const w = mapNew('div', 'mapwarn'); w.append(document.createTextNode('OpenStreetMap places could not be loaded right now. The free OpenStreetMap servers are busy. ' + (P.osmErr ? '(Details: ' + P.osmErr.slice(0, 160) + ') ' : '')));
     const rb = mapNew('button', 'maplink', 'Try again'); rb.type = 'button';
     rb.onclick = async () => { rb.disabled = true; rb.textContent = 'Loading…'; try { const d = await mapLoadData(P.uni); if (MP !== P) return; P.places = d.rows; P.osmFailed = d.osmFailed; P.osmErr = d.osmErr; P.byId = {}; P.places.forEach(p => { P.byId[p.id] = p; }); mapHome(P); } catch (e) { if (MP === P) { rb.disabled = false; rb.textContent = 'Try again'; } } };
     w.append(rb); s.append(w);
