@@ -958,6 +958,31 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 .lvgnote{margin:12px 0 0;font-size:13px;opacity:.8;text-align:center}
 .lvgtest{all:unset;box-sizing:border-box;display:block;margin:10px auto 0;min-height:44px;padding:0 20px;line-height:44px;border-radius:22px;background:#fff;color:#111;font-weight:700;font-size:15px;cursor:pointer}.lvgtest[hidden]{display:none}.lvgtest:disabled{opacity:.5}.lvgtest:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lvgift,.lvgift.big{animation:lvgout .5s ease-in 2.7s forwards}}
+
+/* ---- wallet ---- */
+#walletPage{margin:0 -16px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.wl{padding:12px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.wlskel{height:96px;border-radius:16px}.wlskel.short{height:48px}
+.wlcard{display:grid;gap:14px;padding:16px;border-radius:18px;background:var(--bg-surface);border:1px solid var(--border-subtle)}
+.wlstat{display:flex;flex-direction:column;gap:2px}.wll{font-size:13px;color:var(--text-secondary)}.wlv{font-size:20px;font-weight:800;color:var(--text-primary)}.wlstat.big .wlv{font-size:30px}
+.wln{font-size:13px;color:var(--text-secondary)}.wlnote{margin:0;font-size:13px;color:var(--text-secondary)}
+.wlcta{all:unset;box-sizing:border-box;display:block;width:100%;min-height:48px;line-height:48px;text-align:center;border-radius:24px;background:var(--text-primary);color:var(--bg-base);font-weight:700;font-size:16px;cursor:pointer}
+.wlcta:disabled{opacity:.4;cursor:default}.wlcta:focus-visible,.wllink:focus-visible,.wltab:focus-visible,.wlx:focus-visible{outline:2px solid var(--accent,#1d9bf0);outline-offset:2px}
+.wlwhy{margin:0;font-size:13px;color:var(--text-secondary)}.wlwhy:empty{display:none}
+.wlbank{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--border-subtle)}.wlbi{flex:1;min-width:0;display:flex;flex-direction:column}
+.wllink{all:unset;box-sizing:border-box;min-height:44px;padding:0 14px;line-height:44px;border-radius:22px;font-weight:600;font-size:14px;color:var(--accent,#1d9bf0);cursor:pointer;text-align:center}.wllink:disabled{color:var(--text-secondary);cursor:default}.wllink[hidden]{display:none}
+.wlquick{display:flex;flex-wrap:wrap;gap:4px 8px}
+.wltabs{display:flex;gap:4px;border-bottom:1px solid var(--border-subtle);overflow-x:auto}
+.wltab{all:unset;box-sizing:border-box;flex:1;min-width:max-content;min-height:44px;line-height:44px;padding:0 12px;text-align:center;font-weight:600;font-size:14px;color:var(--text-secondary);cursor:pointer;border-bottom:3px solid transparent}.wltab.on{color:var(--text-primary);border-bottom-color:var(--accent,#1d9bf0)}
+.wlrow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--border-subtle)}.wlrl{flex:1;min-width:0;display:flex;flex-direction:column}.wlt{font-size:15px;font-weight:600;overflow-wrap:anywhere}.wlra{font-size:14px;text-align:right;flex:none;max-width:42%}
+.wlempty{margin:16px 0;text-align:center;color:var(--text-secondary);font-size:14px}.wlerr{text-align:center;padding:12px}.wlmore{display:block;margin:8px auto}
+.wlscrim{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5)}
+.wlsheet{position:fixed;z-index:91;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--bg-elevated);color:var(--text-primary);box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.wlgrab{width:40px;height:5px;border-radius:3px;background:var(--border-subtle);margin:0 auto 10px}.wlhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}.wlhead h2{flex:1;margin:0;font-size:20px;font-weight:800}
+.wlx{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:var(--bg-surface)}.wlx svg{width:20px;height:20px}
+.wlcontent{display:flex;flex-direction:column;gap:12px}.wlinfo{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--border-subtle)}.wlir{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:14px}.wlir+.wlir{border-top:1px solid var(--border-subtle)}
+.wlfield{display:flex;flex-direction:column;gap:6px}.wlfield input,.wlfield select{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);font-size:16px}
+.wlok{text-align:center;display:flex;flex-direction:column;gap:6px;padding:8px 0}.wlok strong{font-size:18px}.wlok p{margin:0}.wlresult{margin:0;font-weight:700}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1077,6 +1102,7 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 <section id="group" hidden></section>
 <section id="postPage" hidden></section>
 <section id="bookmarksPage" hidden></section>
+<section id="walletPage" hidden></section>
 <section id="settings" hidden></section>
 <div id="notes" hidden role="dialog" aria-label="Notifications"></div>
 <section id="soon" hidden><h2 id="soonTitle"></h2><div id="soonBody"></div></section>
@@ -1214,7 +1240,7 @@ addEventListener('resize', () => requestAnimationFrame(moveLens));
 addEventListener('orientationchange', () => setTimeout(moveLens, 250));
 if (window.ResizeObserver) new ResizeObserver(() => moveLens()).observe($('tabs'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
-function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden;
+function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage','walletPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden;
   { const pub = id === 'auth' || id === 'signup', rm = $('robotsMeta'); document.body.classList.toggle('authview', pub); if (rm) rm.content = pub ? 'index, follow' : 'noindex, nofollow'; } if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread' || id === 'postPage'; document.body.classList.toggle('inpost', id === 'postPage'); if (id !== 'postPage' && id !== 'detail') navReset(); document.body.classList.toggle('hasnav', nav);
@@ -3009,7 +3035,7 @@ function goProfile(person, ret){
   navPush('#/profile/' + person, () => { if (ret && ret.go) ret.go(); else openNotes(); });
   openProfile(person);
 }
-const SECTIONS = ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','bookmarksPage'];
+const SECTIONS = ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','bookmarksPage','walletPage'];
 function closePostPage(fromPop){
   postRun++;
   const pr = postPrev || { sec: 'home', y: 0 }; postPrev = null;
@@ -4081,6 +4107,169 @@ async function lvGiftSheet(S){
   };
 }
 
+// ===== Wallet (opened from the three-line menu). Every number comes from the database; the phone never sets a balance. =====
+const WL_ICON = '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>';
+const NGN = n => '₦' + Number(n || 0).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const wlWhen = t => { try { return new Date(t).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+let wlRun = 0;
+const wlMissing = m => /cp_wallet|cp_request|cp_creator_withdrawals|cp_bank|schema cache|does not exist/i.test(m || '');
+const wlNew = (tag, cls, text) => { const n = el(tag, text); if (cls) n.className = cls; return n; };
+const wlKey = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2));
+async function wlFnErr(r){
+  let m = ''; try { const j = await r.error.context.json(); m = j.error || j.message || ''; } catch (e) {}
+  return m || (r.data && r.data.error) || 'Could not reach the server. Try again.';
+}
+
+async function openWallet(){
+  say(''); show('walletPage'); scrollTo(0, 0); navReset();
+  const page = $('walletPage'), run = ++wlRun;
+  const back = button('', () => openHome(), true); back.className = 'round0'; back.setAttribute('aria-label', 'Back'); back.innerHTML = svgi(ICON.back);
+  const top = wlNew('div', 'pdtop'); top.append(back, el('h2', 'Wallet'));
+  const body = wlNew('div', 'wl'); page.replaceChildren(top, body);
+  await wlLoad(body, run);
+}
+async function wlLoad(body, run){
+  body.replaceChildren(wlNew('div', 'sk wlskel'), wlNew('div', 'sk wlskel short'));
+  body.setAttribute('aria-busy', 'true');
+  let r; try { r = await db.rpc('cp_wallet_summary'); } catch (e) { r = { error: { message: 'network' } }; }
+  if (run !== wlRun) return; body.removeAttribute('aria-busy');
+  if (r.error || !r.data) {
+    const msg = wlMissing(r.error && r.error.message) ? 'The wallet is not switched on yet. Run monetisation_phase1.sql and then wallet_withdraw.sql in Supabase.' : 'Could not load your wallet. Check your connection.';
+    const d = emptyState('wallet', msg, 'Try again', () => wlLoad(body, run)); body.replaceChildren(d); return;
+  }
+  wlRender(body, r.data, run);
+}
+function wlRender(body, s, run){
+  const card = wlNew('section', 'wlcard'); card.setAttribute('aria-label', 'Balances');
+  const stat = (label, value, note, big) => { const d = wlNew('div', 'wlstat' + (big ? ' big' : '')); d.append(wlNew('span', 'wll', label), wlNew('strong', 'wlv', value)); if (note) d.append(wlNew('span', 'wln', note)); return d; };
+  card.append(stat('Available to withdraw', NGN(s.available_ngn), s.held_ngn > 0 ? NGN(s.held_ngn) + ' is on hold for requests' : '', true),
+    stat('Coins', Number(s.coins || 0).toLocaleString('en-NG') + ' coins', 'Coins cannot be withdrawn'), stat('Pending earnings', NGN(s.pending_ngn)));
+  const kids = [card];
+  if (Number(s.test_ngn) > 0) kids.push(wlNew('p', 'wlnote', 'Practice earnings from test-mode gifts: ' + NGN(s.test_ngn) + '. These are not real money and cannot be withdrawn.'));
+  else if (s.test_mode) kids.push(wlNew('p', 'wlnote', 'Test mode is on: coins and gifts here are for practice only.'));
+  const go = wlNew('button', 'wlcta', 'Withdraw'); go.type = 'button'; go.disabled = !s.can_withdraw; go.onclick = () => wlWithdraw(s, () => wlLoad(body, run));
+  kids.push(go);
+  if (!s.can_withdraw) { const why = wlNew('p', 'wlwhy', s.block_reason || ''); why.id = 'wlWhy'; go.setAttribute('aria-describedby', 'wlWhy'); kids.push(why); }
+  // Bank account row
+  const bank = wlNew('div', 'wlbank'), bi = wlNew('div', 'wlbi');
+  if (s.bank) { bi.append(wlNew('strong', '', s.bank.bank_name + ' ' + s.bank.masked), wlNew('span', 'wln', s.bank.account_name + (s.bank.verified ? ' · Verified' : ' · Not verified'))); }
+  else bi.append(wlNew('strong', '', 'No bank account'), wlNew('span', 'wln', s.bank_verification_enabled ? 'Add one to withdraw.' : 'Bank verification is not switched on yet.'));
+  const bb = wlNew('button', 'wllink', s.bank ? 'Change' : 'Add'); bb.type = 'button'; bb.hidden = !s.bank_verification_enabled; bb.onclick = () => wlBank(s, () => wlLoad(body, run));
+  bank.append(bi, bb); kids.push(bank);
+  // Quick links
+  const links = wlNew('div', 'wlquick');
+  const buy = wlNew('button', 'wllink', 'Buy coins: not available yet'); buy.type = 'button'; buy.disabled = true;
+  const eh = wlNew('button', 'wllink', 'Earnings history'); eh.type = 'button'; eh.onclick = () => pickTab('earnings');
+  const wh = wlNew('button', 'wllink', 'Withdrawal history'); wh.type = 'button'; wh.onclick = () => pickTab('withdrawals');
+  links.append(buy, eh, wh); kids.push(links);
+  // Tabs
+  const tabs = wlNew('div', 'wltabs'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'History');
+  const list = wlNew('div', 'wllist'); list.setAttribute('role', 'tabpanel'); list.setAttribute('aria-live', 'polite');
+  const KINDS = [['earnings', 'Earnings'], ['coins', 'Coins'], ['gifts', 'Gifts'], ['withdrawals', 'Withdrawals']]; const tb = {};
+  let cur = '', seq = 0;
+  function pickTab(k){ cur = k; const my = ++seq; KINDS.forEach(([id]) => { tb[id].setAttribute('aria-selected', String(id === k)); tb[id].tabIndex = id === k ? 0 : -1; tb[id].classList.toggle('on', id === k); }); list.replaceChildren(); wlPage(list, k, null, () => my === seq && run === wlRun); }
+  KINDS.forEach(([id, label]) => { const b = wlNew('button', 'wltab', label); b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = () => pickTab(id); b.onkeydown = e => { const i = KINDS.findIndex(x => x[0] === id); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = KINDS[(i + (e.key === 'ArrowRight' ? 1 : 3)) % 4][0]; pickTab(n); tb[n].focus(); } }; tb[id] = b; tabs.append(b); });
+  kids.push(tabs, list); body.replaceChildren(...kids); pickTab('earnings');
+}
+const WL_SRC = { gift: 'Gifts from viewers', paid_live: 'Paid live', subscription: 'Subscription', sponsorship: 'Sponsorship', adjustment: 'Adjustment' };
+const WL_COIN = { test_grant: 'Free test coins', purchase: 'Coin purchase', gift_sent: 'Gift sent', refund: 'Refund', admin_adjustment: 'Adjustment' };
+const WL_ST = { pending: 'Pending review', processing: 'Processing', successful: 'Successful', failed: 'Failed', rejected: 'Rejected', available: 'Available', paid: 'Paid out', reversed: 'Reversed' };
+function wlRow(k, x){
+  const r = wlNew('div', 'wlrow'), l = wlNew('div', 'wlrl'), a = wlNew('strong', 'wlra'); let t = '', sub = '';
+  if (k === 'earnings') { t = WL_SRC[x.label] || x.label; a.textContent = '+' + NGN(x.amount); sub = wlWhen(x.at) + ' · ' + (WL_ST[x.status] || x.status) + (x.test ? ' · test (not real money)' : ''); }
+  else if (k === 'coins') { t = WL_COIN[x.label] || x.label; a.textContent = (x.amount > 0 ? '+' : '') + x.amount + ' coins'; sub = wlWhen(x.at) + ' · balance ' + x.balance; }
+  else if (k === 'gifts') { const got = x.direction === 'received'; t = (got ? 'Received ' : 'Sent ') + x.label + (got ? ' from ' : ' to ') + (x.other || 'a student'); a.textContent = got ? '+' + NGN(x.ngn) : '-' + x.coins + ' coins'; sub = wlWhen(x.at) + ' · ' + x.coins + ' coins' + (x.test ? ' · test (not real money)' : ''); }
+  else { t = NGN(x.amount) + ' to ' + x.bank_name + ' ' + x.masked; a.textContent = WL_ST[x.status] || x.status; sub = wlWhen(x.at) + (x.fee > 0 ? ' · fee ' + NGN(x.fee) : '') + (x.reason ? ' · ' + x.reason : ''); }
+  l.append(wlNew('span', 'wlt', t), wlNew('span', 'wln', sub)); r.append(l, a); return r;
+}
+async function wlPage(list, kind, cur, alive){
+  list.querySelector('.wlmore')?.remove(); list.querySelector('.wlerr')?.remove();
+  const sk = wlNew('div', 'sk wlskel short'); list.append(sk);
+  let r; try { r = await db.rpc('cp_wallet_list', { p_kind: kind, p_before_at: cur ? cur.at : null, p_before_id: cur ? cur.id : null, p_limit: 20 }); } catch (e) { r = { error: { message: 'network' } }; }
+  sk.remove(); if (!alive()) return;
+  if (r.error || !r.data) { const d = wlNew('div', 'wlerr'); d.append(wlNew('p', '', 'Could not load this list.')); const b = wlNew('button', 'wllink', 'Try again'); b.type = 'button'; b.onclick = () => wlPage(list, kind, cur, alive); d.append(b); list.append(d); return; }
+  const rows = r.data.rows || [];
+  if (!rows.length && !cur) { list.append(wlNew('p', 'wlempty', { earnings: 'No earnings yet. Gifts you receive on your lives show up here.', coins: 'No coin activity yet.', gifts: 'No gifts yet.', withdrawals: 'No withdrawals yet.' }[kind])); return; }
+  rows.forEach(x => list.append(wlRow(kind, x)));
+  if (r.data.has_more && rows.length) { const m = wlNew('button', 'wllink wlmore', 'Load more'); m.type = 'button'; m.onclick = () => wlPage(list, kind, rows[rows.length - 1], alive); list.append(m); }
+}
+
+// ---- small bottom sheet shared by the withdraw and bank screens ----
+function wlSheet(title){
+  const scrim = wlNew('div', 'wlscrim'), sh = wlNew('div', 'wlsheet'); sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', title);
+  const grab = wlNew('div', 'wlgrab'); grab.setAttribute('aria-hidden', 'true');
+  const head = wlNew('div', 'wlhead'), x = wlNew('button', 'wlx'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.innerHTML = svgi(ICON.close);
+  head.append(el('h2', title), x); const content = wlNew('div', 'wlcontent'); sh.append(grab, head, content);
+  const prev = document.activeElement;
+  const close = () => { scrim.remove(); sh.remove(); if (prev && prev.isConnected) prev.focus({ preventScroll: true }); };
+  scrim.onclick = close; x.onclick = close; sheetKeys(sh, close); swipeClose(grab, close);
+  document.body.append(scrim, sh); x.focus({ preventScroll: true });
+  return { sh, content, close, gone: () => !sh.isConnected };
+}
+function wlField(label, input){ const w = wlNew('label', 'wlfield'); w.append(wlNew('span', 'wll', label), input); return w; }
+
+function wlWithdraw(s, done){
+  const S = wlSheet('Withdraw'), c = S.content; let busy = false, key = null;
+  const amt = wlNew('input'); amt.type = 'text'; amt.inputMode = 'decimal'; amt.autocomplete = 'off'; amt.placeholder = '0.00'; amt.setAttribute('aria-describedby', 'wlAmtMsg');
+  const msg = wlNew('p', 'wlwhy', ''); msg.id = 'wlAmtMsg'; msg.setAttribute('role', 'alert');
+  const info = wlNew('div', 'wlinfo');
+  [['Available', NGN(s.available_ngn)], ['Minimum', NGN(s.min_ngn)], ['Estimated fee', NGN(s.fee_ngn)]].forEach(([a, b]) => { const r = wlNew('div', 'wlir'); r.append(wlNew('span', '', a), wlNew('strong', '', b)); info.append(r); });
+  const bk = wlNew('div', 'wlir'); bk.append(wlNew('span', '', 'To'), wlNew('strong', '', s.bank ? s.bank.bank_name + ' ' + s.bank.masked : 'No bank account')); info.append(bk);
+  const ky = wlNew('div', 'wlir'); ky.append(wlNew('span', '', 'Student verification'), wlNew('strong', '', s.kyc_ok ? 'Approved' : 'Not approved')); info.append(ky);
+  const go = wlNew('button', 'wlcta', 'Request withdrawal'); go.type = 'button'; go.disabled = true;
+  const check = () => {
+    const raw = amt.value.replace(/,/g, '').trim(); let m = '';
+    if (raw && !/^\d+(\.\d{1,2})?$/.test(raw)) m = 'Use numbers only, like 1500 or 1500.50.';
+    else if (raw) { const v = Number(raw); if (!(v > 0)) m = 'Enter an amount.'; else if (v < Number(s.min_ngn)) m = 'The minimum is ' + NGN(s.min_ngn) + '.'; else if (v > Number(s.available_ngn)) m = 'That is more than your available balance.'; else if (v <= Number(s.fee_ngn)) m = 'The amount must be more than the fee.'; }
+    msg.textContent = m; go.disabled = busy || !raw || !!m; return raw && !m ? Number(raw) : null;
+  };
+  amt.oninput = () => { check(); };
+  go.onclick = async () => {
+    const v = check(); if (v === null || busy) return; busy = true; go.disabled = true; go.textContent = 'Sending…'; msg.textContent = '';
+    key = key || wlKey();
+    let r; try { r = await db.rpc('cp_request_withdrawal', { p_amount: v, p_key: key }); } catch (e) { r = { error: { message: 'network' } }; }
+    busy = false; if (S.gone()) return; go.textContent = 'Request withdrawal';
+    if (r.error) {
+      const m = r.error.message || '', net = !r.error.code && /network|fetch/i.test(m);
+      if (net) { msg.textContent = 'No connection. Your request may have gone through: check Withdrawal history before trying again.'; go.disabled = false; return; }   // same key kept, so a retry can never create a second request
+      key = null; msg.textContent = wlMissing(m) ? 'Withdrawals are not switched on yet.' : m.replace(/^.*?:\s*/, ''); go.disabled = false; return;
+    }
+    const d = r.data || {}; c.replaceChildren();
+    const ok = wlNew('div', 'wlok'); ok.append(wlNew('strong', '', d.status === 'duplicate_ignored' ? 'This request was already sent' : 'Request sent'),
+      wlNew('p', '', NGN(d.amount) + ' to ' + (s.bank ? s.bank.bank_name + ' ' + s.bank.masked : 'your bank')), wlNew('p', 'wln', 'Status: ' + (WL_ST[d.withdrawal_status] || 'Pending review') + '. We will review it before anything is paid.'));
+    const fin = wlNew('button', 'wlcta', 'Done'); fin.type = 'button'; fin.onclick = () => { S.close(); done(); }; c.append(ok, fin); fin.focus();
+  };
+  c.append(info, wlField('Amount (₦)', amt), msg, go); amt.focus({ preventScroll: true });
+}
+
+function wlBank(s, done){
+  const S = wlSheet(s.bank ? 'Change bank account' : 'Add bank account'), c = S.content; let busy = false, found = null;
+  const sel = wlNew('select'); const o0 = wlNew('option', '', 'Choose your bank'); o0.value = ''; sel.append(o0);
+  (s.banks || []).forEach(b => { const o = wlNew('option', '', b.name); o.value = b.code; sel.append(o); });
+  const num = wlNew('input'); num.type = 'text'; num.inputMode = 'numeric'; num.maxLength = 10; num.autocomplete = 'off'; num.placeholder = '10-digit account number';
+  const msg = wlNew('p', 'wlwhy', ''); msg.setAttribute('role', 'alert'); const res = wlNew('p', 'wlresult', ''); res.hidden = true;
+  const chk = wlNew('button', 'wlcta', 'Check account'); chk.type = 'button'; chk.disabled = true;
+  const sv = wlNew('button', 'wlcta', 'Save this account'); sv.type = 'button'; sv.hidden = true;
+  const ready = () => { found = null; res.hidden = true; sv.hidden = true; chk.hidden = false; chk.disabled = busy || !sel.value || !/^\d{10}$/.test(num.value); };
+  sel.onchange = ready; num.oninput = () => { num.value = num.value.replace(/\D/g, '').slice(0, 10); ready(); };
+  const call = async action => {
+    const r = await db.functions.invoke('bank-resolve', { body: { action, bank_code: sel.value, account_number: num.value } });
+    if (r.error) { let m = await wlFnErr(r); if (/not found|failed to send|fetch/i.test(m)) m = 'Bank verification is not set up yet. The bank-resolve function is not deployed.'; throw new Error(m); }
+    if (!r.data || !r.data.ok) throw new Error((r.data && r.data.error) || 'Could not check that account.');
+    return r.data;
+  };
+  chk.onclick = async () => { if (busy) return; busy = true; chk.disabled = true; chk.textContent = 'Checking…'; msg.textContent = '';
+    try { found = await call('resolve'); if (S.gone()) return; res.textContent = 'Account name: ' + found.account_name; res.hidden = false; sv.hidden = false; chk.hidden = true; sv.focus(); }
+    catch (e) { if (!S.gone()) msg.textContent = e.message; }
+    busy = false; if (!S.gone()) { chk.textContent = 'Check account'; if (!chk.hidden) chk.disabled = !sel.value || !/^\d{10}$/.test(num.value); } };
+  sv.onclick = async () => { if (busy || !found) return; busy = true; sv.disabled = true; sv.textContent = 'Saving…'; msg.textContent = '';
+    try { await call('save'); if (S.gone()) return; S.close(); toast('Bank account saved.'); done(); }
+    catch (e) { if (!S.gone()) { msg.textContent = e.message; sv.disabled = false; sv.textContent = 'Save this account'; } }
+    busy = false; };
+  c.append(wlField('Bank', sel), wlField('Account number', num), msg, res, chk, sv, wlNew('p', 'wln', 'The account name is checked with your bank. Make sure it is your own account.'));
+  sel.focus({ preventScroll: true });
+}
+
 // ---------- About & Privacy sheet (opened from the small link under the login form) ----------
 (() => {
   const sh = $('aSheet'), link = $('aboutLink'); if (!sh || !link) return;
@@ -4228,6 +4417,7 @@ function drawerRow(ic, text, fn, danger){
   b.onclick = () => { closeDrawer(true); fn(); }; return b;
 }
 function fillDrawer(){
+  if (!ICON.wallet) ICON.wallet = WL_ICON;
   const head = $('drawerHead'), cached = profileCache.get(me);
   const paint = (name, handle) => {
     const av = face(name, me), nm = el('h3', name || 'Your account'); nm.className = 'dname';
@@ -4240,6 +4430,7 @@ function fillDrawer(){
     drawerRow('users', 'Communities', () => openGroups('mine')),
     drawerRow('bookmark', 'Bookmarks', () => openBookmarks()),
     drawerRow('bag', 'Saved items', () => $('savedBtn').click()),
+    drawerRow('wallet', 'Wallet', () => openWallet()),
     drawerRow('gear', 'Settings', () => { say(''); openSettings(); }),
     ...(isAdmin ? [drawerRow('shield', 'Admin', () => $('adminBtn').click())] : []),
     drawerRow('lock', 'Privacy notice', () => $('privacyBtn').click()),
