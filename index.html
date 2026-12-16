@@ -983,6 +983,41 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 .wlcontent{display:flex;flex-direction:column;gap:12px}.wlinfo{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--border-subtle)}.wlir{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:14px}.wlir+.wlir{border-top:1px solid var(--border-subtle)}
 .wlfield{display:flex;flex-direction:column;gap:6px}.wlfield input,.wlfield select{box-sizing:border-box;width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary);font-size:16px}
 .wlok{text-align:center;display:flex;flex-direction:column;gap:6px;padding:8px 0}.wlok strong{font-size:18px}.wlok p{margin:0}.wlresult{margin:0;font-weight:700}
+/* ---- campus map ---- */
+.mapfull{position:fixed;inset:0;z-index:66;background:var(--bg-base);color:var(--text-primary);overflow:hidden}
+.mapview{position:absolute;inset:0;width:100%;height:100%;background:#d9dfe4}
+.maptop{position:absolute;z-index:700;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;align-items:center}
+.mapsearch{flex:1;position:relative;display:flex;align-items:center}
+.mapsearch input{box-sizing:border-box;width:100%;min-height:46px;padding:0 14px 0 40px;border-radius:23px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-primary);font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.mapsi{position:absolute;left:13px;display:flex;color:var(--text-secondary);pointer-events:none}
+.mapbtn{all:unset;box-sizing:border-box;width:46px;height:46px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-subtle);box-shadow:0 2px 10px rgba(0,0,0,.15);flex:none}
+.mapbtn:focus-visible,.mapchip:focus-visible,.mapitem:focus-visible,.mapsr:focus-visible,.mapcta:focus-visible,.maplink:focus-visible,.mapgrab:focus-visible,.mapsearch input:focus-visible{outline:2px solid var(--accent,#1d9bf0);outline-offset:2px}
+.mapbtn[aria-pressed=true]{background:var(--accent,#1d9bf0);color:#fff}
+.mapsug{position:absolute;z-index:701;top:calc(62px + env(safe-area-inset-top));left:66px;right:10px;max-height:46vh;overflow:auto;border-radius:16px;background:var(--bg-elevated);border:1px solid var(--border-subtle);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mapsr,.mapitem{all:unset;box-sizing:border-box;display:flex;align-items:center;width:100%;min-height:52px;padding:6px 14px;cursor:pointer}.mapsr+.mapsr,.mapitem+.mapitem{border-top:1px solid var(--border-subtle)}
+.mapil{display:flex;flex-direction:column;min-width:0}.mapil strong{font-size:15px;overflow-wrap:anywhere}.mapcat{font-size:13px;color:var(--text-secondary)}
+.mapchips{position:absolute;z-index:700;top:calc(66px + env(safe-area-inset-top));left:0;right:0;display:flex;gap:8px;padding:0 10px;overflow-x:auto;scrollbar-width:none}.mapchips::-webkit-scrollbar{display:none}
+.mapchip{all:unset;box-sizing:border-box;flex:none;min-height:38px;line-height:38px;padding:0 14px;border-radius:19px;background:var(--bg-elevated);color:var(--text-primary);border:1px solid var(--border-subtle);font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}.mapchip.on{background:var(--text-primary);color:var(--bg-base)}
+.mapctl{position:absolute;z-index:700;right:10px;top:calc(120px + env(safe-area-inset-top));display:flex;flex-direction:column;gap:8px}
+.mapnote{position:absolute;z-index:702;left:10px;right:10px;top:calc(114px + env(safe-area-inset-top));padding:10px 14px;border-radius:12px;background:#b3261e;color:#fff;font-size:14px}.mapnote[hidden]{display:none}.mapnoteb{all:unset;margin-left:8px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}
+.mapsheet{position:absolute;z-index:700;left:0;right:0;bottom:0;max-height:48vh;overflow:auto;padding:8px 16px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--bg-elevated);box-shadow:0 -6px 24px rgba(0,0,0,.22)}
+.mapsheet.min{max-height:84px;overflow:hidden}
+.mapgrab{all:unset;display:block;box-sizing:border-box;width:100%;height:24px;cursor:pointer;position:relative}.mapgrab::after{content:"";position:absolute;left:50%;top:9px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:var(--border-subtle);filter:brightness(.7)}
+.maptitle{margin:0 0 2px;font-size:20px;font-weight:800}.mapcount{margin:2px 0 8px;font-size:13px;color:var(--text-secondary)}.mapmsg{margin:12px 14px;font-size:14px;color:var(--text-secondary)}
+.mapwarn{margin:6px 0 10px;padding:8px 12px;border-radius:10px;background:rgba(255,170,0,.16);font-size:13px}
+.mapsec h3{margin:12px 0 4px;font-size:15px;font-weight:700}.maplist{border-radius:12px;border:1px solid var(--border-subtle);overflow:hidden}.maplist:empty{display:none}
+.maplink{all:unset;box-sizing:border-box;min-height:44px;padding:0 12px;line-height:44px;font-weight:600;font-size:14px;color:var(--accent,#1d9bf0);cursor:pointer}.maplink[hidden]{display:none}
+.maphead{display:flex;align-items:center;gap:8px;margin-bottom:6px}.maphead h2{flex:1;margin:0;font-size:20px;font-weight:800;overflow-wrap:anywhere}.maphead .mapbtn{width:44px;height:44px;box-shadow:none}
+.mapmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}.mapbadge{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}.mapbadge.ok{background:rgba(34,197,94,.2);color:#15803d}.mapbadge.warn{background:rgba(255,170,0,.2)}
+html[data-theme=dark] .mapbadge.ok{color:#4ade80}
+.mapdesc{margin:0 0 8px;font-size:15px}.mapimg{display:block;width:100%;max-height:180px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.maprow{display:flex;gap:8px;margin-top:6px}.mapcta{all:unset;box-sizing:border-box;flex:1;min-height:46px;line-height:46px;text-align:center;border-radius:23px;background:var(--text-primary);color:var(--bg-base);font-weight:700;font-size:15px;cursor:pointer}.mapcta.alt{background:var(--bg-surface);color:var(--text-primary)}
+.maprt{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--border-subtle)}.maprt .mapil{flex:1;min-width:140px}
+.maprez{display:flex;flex-direction:column;gap:2px;margin:10px 0 4px}.maprez strong{font-size:17px}
+.mapfail{text-align:center;padding:12px 0}.mapfail .mapcta{display:block;max-width:220px;margin:8px auto}
+.mapmk{background:none;border:0}.mpin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mpin.c-academic{background:#2563eb}.mpin.c-student_facility{background:#16a34a}.mpin.c-essential{background:#dc2626}.mpin.unv{border-style:dashed;opacity:.92}
+@media (prefers-reduced-motion:reduce){.mapsheet{transition:none}}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1103,6 +1138,7 @@ body.inlive{overflow:hidden}body.inlive #toast{bottom:auto;top:calc(64px + env(s
 <section id="postPage" hidden></section>
 <section id="bookmarksPage" hidden></section>
 <section id="walletPage" hidden></section>
+<section id="mapPage" hidden></section>
 <section id="settings" hidden></section>
 <div id="notes" hidden role="dialog" aria-label="Notifications"></div>
 <section id="soon" hidden><h2 id="soonTitle"></h2><div id="soonBody"></div></section>
@@ -1240,7 +1276,7 @@ addEventListener('resize', () => requestAnimationFrame(moveLens));
 addEventListener('orientationchange', () => setTimeout(moveLens, 250));
 if (window.ResizeObserver) new ResizeObserver(() => moveLens()).observe($('tabs'));
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveLens);
-function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage','walletPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden;
+function show(id){ for (const s of ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','postPage','bookmarksPage','walletPage','mapPage']) $(s).hidden = s !== id; $('logout').hidden = id === 'auth' || id === 'signup'; $('deleteBtn').hidden = $('logout').hidden;
   { const pub = id === 'auth' || id === 'signup', rm = $('robotsMeta'); document.body.classList.toggle('authview', pub); if (rm) rm.content = pub ? 'index, follow' : 'noindex, nofollow'; } if ($('logout').hidden) $('adminBtn').hidden = true; document.body.classList.remove('intro');
   const nav = approved && !['auth','signup','verify','done'].includes(id);
   $('tabs').hidden = !nav || id === 'thread' || id === 'postPage'; document.body.classList.toggle('inpost', id === 'postPage'); if (id !== 'postPage' && id !== 'detail') navReset(); document.body.classList.toggle('hasnav', nav);
@@ -3035,7 +3071,7 @@ function goProfile(person, ret){
   navPush('#/profile/' + person, () => { if (ret && ret.go) ret.go(); else openNotes(); });
   openProfile(person);
 }
-const SECTIONS = ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','bookmarksPage','walletPage'];
+const SECTIONS = ['auth','signup','verify','done','market','detail','admin','privacy','soon','chats','thread','groups','group','settings','home','notesPage','bookmarksPage','walletPage','mapPage'];
 function closePostPage(fromPop){
   postRun++;
   const pr = postPrev || { sec: 'home', y: 0 }; postPrev = null;
@@ -4270,6 +4306,292 @@ function wlBank(s, done){
   sel.focus({ preventScroll: true });
 }
 
+// ===== Campus Map (opened from the three-line menu). Leaflet + OpenStreetMap, no keys, loaded only when the map is opened. =====
+const MAP_CFG = {
+  leaflet: { js: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', css: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css' },
+  // Change these two blocks to move to a paid map provider later. Nothing else in the map needs to change.
+  tiles: {
+    standard: { url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', attr: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors', max: 19, sub: 'abc' },
+    satellite: { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', attr: 'Tiles &copy; Esri, Maxar, Earthstar Geographics', max: 19 }
+  },
+  overpass: 'https://overpass-api.de/api/interpreter', osmRadius: 1200, osmTtl: 7 * 864e5, dbTtl: 30 * 60e3, walkMPerMin: 75   // 4.5 km/h
+};
+const MAP_ICON = {
+  academic: '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+  library: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  admin: '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  hostel: '<path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/>',
+  food: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  sports: '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  gate: '<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/>',
+  health: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>',
+  security: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  parking: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+  locate: '<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>', minus: '<path d="M5 12h14"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>', route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>'
+};
+const MAP_SUB = { faculty: 'Faculty', lecture_hall: 'Lecture hall', library: 'Library', lab: 'Laboratory', admin: 'Administration', hostel: 'Hostel', cafeteria: 'Food', student_centre: 'Student centre', shop: 'Shop', sports: 'Sports', gate: 'Gate', security: 'Security post', health: 'Health', parking: 'Parking', toilets: 'Toilets', atm: 'ATM', worship: 'Place of worship' };
+const MAP_CAT = { academic: 'Academic', student_facility: 'Student facility', essential: 'Essential' };
+const MAP_CHIPS = [['all', 'All'], ['academic', 'Academic'], ['hostel', 'Hostels'], ['food', 'Food'], ['admin', 'Admin'], ['health', 'Health'], ['sports', 'Sports'], ['gate', 'Gates']];
+const mapChipMatch = (p, k) => k === 'all' || (k === 'academic' ? p.category === 'academic' && p.sub !== 'admin' : k === 'hostel' ? p.sub === 'hostel' : k === 'food' ? p.sub === 'cafeteria' : k === 'admin' ? p.sub === 'admin' : k === 'health' ? p.sub === 'health' : k === 'sports' ? p.sub === 'sports' : k === 'gate' ? p.sub === 'gate' || p.sub === 'security' : true);
+const mapIconFor = p => MAP_ICON[p.sub === 'hostel' ? 'hostel' : p.sub === 'library' ? 'library' : p.sub === 'admin' ? 'admin' : p.sub === 'cafeteria' ? 'food' : p.sub === 'sports' ? 'sports' : p.sub === 'gate' ? 'gate' : p.sub === 'health' ? 'health' : p.sub === 'security' ? 'security' : p.sub === 'parking' ? 'parking' : p.category === 'academic' ? 'academic' : 'pin'];
+const mapSvg = (d, w) => '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const mapNew = (tag, cls, text) => { const n = el(tag, text); if (cls) n.className = cls; return n; };
+const mapIconBtn = (d, label) => { const b = mapNew('button', 'mapbtn'); b.type = 'button'; b.setAttribute('aria-label', label); b.innerHTML = mapSvg(d, 20); return b; };
+
+let mapLibP = null, MP = null;
+function loadLeaflet(){
+  if (window.L && window.L.map) return Promise.resolve(window.L);
+  if (mapLibP) return mapLibP;
+  mapLibP = new Promise((res, rej) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = MAP_CFG.leaflet.css; document.head.append(css);
+    const s = document.createElement('script'); s.src = MAP_CFG.leaflet.js; s.async = true;
+    s.onload = () => (window.L && window.L.map ? res(window.L) : (mapLibP = null, rej(new Error('lib'))));
+    s.onerror = () => { mapLibP = null; css.remove(); s.remove(); rej(new Error('lib')); };
+    document.head.append(s);
+  });
+  return mapLibP;
+}
+// How far apart two points are, in metres (straight line), and which way you would face.
+function mapDist(a, b){ const R = 6371000, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng), h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function mapBearing(a, b){ const r = x => x * Math.PI / 180, y = Math.sin(r(b.lng - a.lng)) * Math.cos(r(b.lat)), x = Math.cos(r(a.lat)) * Math.sin(r(b.lat)) - Math.sin(r(a.lat)) * Math.cos(r(b.lat)) * Math.cos(r(b.lng - a.lng)); const d = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(d / 45) % 8]; }
+const mapFmtDist = m => m < 1000 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1) + ' km';
+
+// Turns OpenStreetMap tags into one of our categories. Anything it cannot place is left out (we never guess).
+function mapClassify(t){
+  const name = t.name || '', n = name.toLowerCase(), am = t.amenity || '', bl = t.building || '', le = t.leisure || '';
+  if (t.barrier === 'gate' || t.entrance === 'main' || /\bgate\b/.test(n)) return ['essential', 'gate'];
+  if (/\bhostel\b|hall of residence|\bdormitor/.test(n) || bl === 'dormitory') return ['student_facility', 'hostel'];
+  if (am === 'library' || /\blibrary\b/.test(n)) return ['academic', 'library'];
+  if (/senate|registry|bursary|vice.?chancellor|administrative|admin block|\badmin\b/.test(n)) return ['academic', 'admin'];
+  if (/\bfaculty\b/.test(n)) return ['academic', 'faculty'];
+  if (/laborator|\blab\b/.test(n)) return ['academic', 'lab'];
+  if (/lecture|auditorium|\btheatre\b|\btheater\b|\bclassroom/.test(n)) return ['academic', 'lecture_hall'];
+  if (am === 'university' || am === 'college' || am === 'school' || bl === 'university' || bl === 'college' || /\b(department|school of|institute|centre for)\b/.test(n)) return ['academic', 'faculty'];
+  if (['cafe', 'restaurant', 'fast_food', 'food_court', 'canteen'].includes(am) || /cafeteria|canteen|buka/.test(n)) return ['student_facility', 'cafeteria'];
+  if (am === 'community_centre' || /student.?(centre|center|union)/.test(n)) return ['student_facility', 'student_centre'];
+  if (t.shop || am === 'marketplace') return ['student_facility', 'shop'];
+  if (['pitch', 'sports_centre', 'stadium', 'fitness_centre', 'track'].includes(le)) return ['student_facility', 'sports'];
+  if (am === 'police' || /security (post|unit)|\bsecurity\b/.test(n)) return ['essential', 'security'];
+  if (['clinic', 'hospital', 'doctors', 'pharmacy', 'dentist'].includes(am) || /clinic|health cent|medical/.test(n)) return ['essential', 'health'];
+  if (am === 'parking') return ['essential', 'parking'];
+  if (am === 'toilets') return ['essential', 'toilets'];
+  if (am === 'atm' || am === 'bank') return ['essential', 'atm'];
+  if (am === 'place_of_worship' || /mosque|chapel|church/.test(n)) return ['essential', 'worship'];
+  return null;
+}
+function mapOsmRows(json){
+  const out = [], seen = new Set();
+  (json && json.elements || []).forEach(e => {
+    const t = e.tags || {}; if (!t.name || t.highway) return;
+    const lat = e.lat !== undefined ? e.lat : e.center && e.center.lat, lng = e.lon !== undefined ? e.lon : e.center && e.center.lon;
+    if (typeof lat !== 'number' || typeof lng !== 'number') return;
+    const c = mapClassify(t); if (!c) return; const id = 'osm:' + e.type + e.id; if (seen.has(id)) return; seen.add(id);
+    out.push({ id, name: String(t.name).slice(0, 120), category: c[0], sub: c[1], description: t.description ? String(t.description).slice(0, 300) : '', lat, lng, image: '', status: 'unverified', src: 'osm' });
+  });
+  return out;
+}
+const mapCacheGet = (store, key, ttl) => { try { const v = JSON.parse(store.getItem(key) || 'null'); if (v && Date.now() - v.t < ttl) return v.rows; } catch (e) {} return null; };
+const mapCachePut = (store, key, rows) => { try { store.setItem(key, JSON.stringify({ t: Date.now(), rows })); } catch (e) {} };
+
+async function mapLoadData(uni){
+  // Official places (the database). One fetch, then kept in memory and for 30 minutes in this tab.
+  let db_rows = mapCacheGet(sessionStorage, 'cp_map_db_' + uni.id, MAP_CFG.dbTtl);
+  if (!db_rows) {
+    const r = await db.from('campus_locations').select('id,name,category,subcategory,description,lat,lng,image_url,verification_status').eq('university_id', uni.id).limit(1000);
+    if (r.error) throw r.error;
+    db_rows = (r.data || []).map(x => ({ id: x.id, name: x.name, category: x.category, sub: x.subcategory || '', description: x.description || '', lat: x.lat, lng: x.lng, image: x.image_url || '', status: x.verification_status, src: 'db' }));
+    mapCachePut(sessionStorage, 'cp_map_db_' + uni.id, db_rows);
+  }
+  // Extra places from OpenStreetMap (always shown as unverified). Saved on this phone for 7 days. Failure never blocks the map.
+  let osm = mapCacheGet(localStorage, 'cp_map_osm_' + uni.slug, MAP_CFG.osmTtl), osmFailed = false;
+  if (!osm) {
+    try {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
+      const q = '[out:json][timeout:20];(node["name"](around:' + MAP_CFG.osmRadius + ',' + uni.center_lat + ',' + uni.center_lng + ');way["name"](around:' + MAP_CFG.osmRadius + ',' + uni.center_lat + ',' + uni.center_lng + '););out center tags 600;';
+      const res = await fetch(MAP_CFG.overpass, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
+      clearTimeout(to); if (!res.ok) throw new Error('osm'); osm = mapOsmRows(await res.json()); mapCachePut(localStorage, 'cp_map_osm_' + uni.slug, osm);
+    } catch (e) { osm = []; osmFailed = true; }
+  }
+  // An OpenStreetMap place is dropped if an official one with the same name is within 60 m.
+  const keep = osm.filter(o => !db_rows.some(d => d.name.toLowerCase() === o.name.toLowerCase() && mapDist(d, o) < 60));
+  return { rows: db_rows.concat(keep), osmFailed, osmCount: keep.length };
+}
+
+async function openCampusMap(){
+  say(''); show('mapPage'); scrollTo(0, 0); navReset();
+  const old = document.querySelector('.mapfull'); if (old) old.remove();
+  const root = mapNew('div', 'mapfull'); root.setAttribute('role', 'region'); root.setAttribute('aria-label', 'Campus map');
+  const view = mapNew('div', 'mapview'); view.setAttribute('role', 'application'); view.setAttribute('aria-label', 'Map');
+  const top = mapNew('div', 'maptop'), back = mapIconBtn('<path d="m15 18-6-6 6-6"/>', 'Back'), sw = mapNew('div', 'mapsearch');
+  const inp = mapNew('input'); inp.type = 'search'; inp.placeholder = 'Search faculties, hostels, halls…'; inp.setAttribute('aria-label', 'Search the campus'); inp.autocomplete = 'off'; inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', 'mapSug');
+  const si = mapNew('span', 'mapsi'); si.innerHTML = mapSvg(MAP_ICON.search, 18); sw.append(si, inp); top.append(back, sw);
+  const sug = mapNew('div', 'mapsug'); sug.id = 'mapSug'; sug.setAttribute('role', 'listbox'); sug.hidden = true;
+  const chips = mapNew('div', 'mapchips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Filter places');
+  const ctl = mapNew('div', 'mapctl'), zi = mapIconBtn(MAP_ICON.plus, 'Zoom in'), zo = mapIconBtn(MAP_ICON.minus, 'Zoom out'), lay = mapIconBtn(MAP_ICON.layers, 'Satellite view'), loc = mapIconBtn(MAP_ICON.locate, 'My location'); lay.setAttribute('aria-pressed', 'false');
+  ctl.append(zi, zo, lay, loc);
+  const note = mapNew('div', 'mapnote'); note.hidden = true; note.setAttribute('role', 'status');
+  const sheet = mapNew('div', 'mapsheet'); sheet.setAttribute('role', 'region'); sheet.setAttribute('aria-label', 'Places');
+  root.append(view, top, sug, chips, ctl, note, sheet); document.body.append(root);
+  const prevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+  const P = MP = { root, run: (MP ? MP.run : 0) + 1, view, sheet, inp, sug, chips, note, places: [], chip: 'all', kind: 'standard', sel: null, from: null, to: null, pick: '', timers: {}, recent: [] };
+  try { P.recent = JSON.parse(localStorage.getItem('cp_map_recent') || '[]').slice(0, 5); } catch (e) {}
+  const alive = () => MP === P && root.isConnected;
+  const onKey = e => { if (e.key !== 'Escape' || MP !== P) return; e.stopPropagation(); if (!sug.hidden) mapSugHide(P); else if (P.pick || P.sel || P.from || P.to) mapHome(P); else exit(); };
+  document.addEventListener('keydown', onKey, true);
+  const exit = () => { document.removeEventListener('keydown', onKey, true); if (MP === P) { try { P.map && P.map.remove(); } catch (e) {} clearTimeout(P.timers.s); MP = null; } document.documentElement.style.overflow = prevOverflow; root.remove(); openHome(); };
+  P.exit = exit; back.onclick = () => { if (P.pick || P.sel || P.from || P.to) mapHome(P); else exit(); };
+  sheet.append(mapNew('p', 'mapmsg', 'Loading the campus…')); back.focus({ preventScroll: true });
+
+  let L, uni, data;
+  try {
+    const u = await db.from('universities').select('id,name,slug,center_lat,center_lng,default_zoom').eq('is_active', true).order('created_at').limit(5);
+    if (!alive()) return; if (u.error) throw u.error;
+    uni = (u.data || []).find(x => x.slug === 'nsuk') || (u.data || [])[0]; if (!uni) throw new Error('none');
+    P.uni = uni;
+    const libP = loadLeaflet(); const dataP = mapLoadData(uni);
+    try { L = await libP; } catch (e) { if (alive()) mapFail(P, 'The map could not load. Check your connection.', () => { exit(); openCampusMap(); }); return; }
+    data = await dataP;
+  } catch (e) {
+    if (!alive()) return; const m = e && e.message || '';
+    mapFail(P, /universities|campus_locations|schema cache|does not exist/i.test(m) ? 'The Campus Map is not switched on yet. Run campus_map.sql in Supabase.' : m === 'none' ? 'No campus is switched on yet.' : 'Could not load the campus. Check your connection.', () => { exit(); openCampusMap(); }); return;
+  }
+  if (!alive()) return;
+  P.L = L; P.places = data.rows; P.osmFailed = data.osmFailed; P.byId = {}; P.places.forEach(p => { P.byId[p.id] = p; });
+  const map = P.map = L.map(view, { zoomControl: false, attributionControl: true, minZoom: 12, maxZoom: 19 }).setView([uni.center_lat, uni.center_lng], uni.default_zoom || 16);
+  P.layer = L.layerGroup().addTo(map); P.draw = () => mapDraw(P);
+  mapTiles(P); map.on('moveend', () => { clearTimeout(P.timers.m); P.timers.m = setTimeout(() => alive() && mapDraw(P), 120); });
+  zi.onclick = () => map.zoomIn(); zo.onclick = () => map.zoomOut();
+  lay.onclick = () => { P.kind = P.kind === 'standard' ? 'satellite' : 'standard'; lay.setAttribute('aria-pressed', String(P.kind === 'satellite')); lay.setAttribute('aria-label', P.kind === 'satellite' ? 'Standard view' : 'Satellite view'); mapTiles(P); };
+  loc.onclick = () => mapLocate(P, false);
+  MAP_CHIPS.forEach(([id, label]) => { const b = mapNew('button', 'mapchip' + (id === 'all' ? ' on' : ''), label); b.type = 'button'; b.setAttribute('aria-pressed', String(id === 'all')); b.onclick = () => { P.chip = id; chips.querySelectorAll('.mapchip').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); }); mapDraw(P); }; chips.append(b); });
+  inp.oninput = () => { clearTimeout(P.timers.s); P.timers.s = setTimeout(() => alive() && mapSearch(P), 220); };
+  inp.onfocus = () => { if (inp.value.trim()) mapSearch(P); };
+  inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = sug.querySelector('.mapsr'); if (f) f.click(); } };
+  mapDraw(P); mapHome(P);
+}
+function mapFail(P, msg, retry){
+  P.sheet.replaceChildren(); P.sheet.classList.remove('min');
+  const d = mapNew('div', 'mapfail'); d.append(mapNew('p', 'mapmsg', msg)); const b = mapNew('button', 'mapcta', 'Try again'); b.type = 'button'; b.onclick = retry; d.append(b); P.sheet.append(d);
+}
+function mapTiles(P){
+  const T = MAP_CFG.tiles[P.kind], L = P.L; if (P.tile) P.map.removeLayer(P.tile);
+  P.note.hidden = true; let ok = 0, bad = 0;
+  P.tile = L.tileLayer(T.url, { attribution: T.attr, maxZoom: T.max, subdomains: T.sub || 'abc', crossOrigin: true }).addTo(P.map);
+  P.tile.on('tileload', () => { ok++; if (!P.note.dataset.k) P.note.hidden = true; });
+  P.tile.on('tileerror', () => { bad++; if (bad >= 3 && !ok) { P.note.dataset.k = 'tile'; P.note.replaceChildren(document.createTextNode('Map tiles unavailable. Check connection. ')); const r = mapNew('button', 'mapnoteb', 'Retry'); r.type = 'button'; r.onclick = () => { bad = 0; delete P.note.dataset.k; P.note.hidden = true; mapTiles(P); }; P.note.append(r); P.note.hidden = false; } });
+}
+function mapDraw(P){
+  if (!P.map || !P.layer) return; P.layer.clearLayers(); const L = P.L, b = P.map.getBounds().pad(0.1);
+  let list = P.places.filter(p => mapChipMatch(p, P.chip) && b.contains([p.lat, p.lng]));
+  if (list.length > 80) list = list.slice(0, 80);        // keeps the map smooth: zoom in to see more
+  list.forEach(p => {
+    const ic = L.divIcon({ className: 'mapmk', html: '<span class="mpin c-' + p.category + (p.status === 'verified' ? '' : ' unv') + '">' + mapSvg(mapIconFor(p), 16) + '</span>', iconSize: [30, 30], iconAnchor: [15, 15] });
+    const m = L.marker([p.lat, p.lng], { icon: ic, title: p.name, alt: p.name, keyboard: true, riseOnHover: true }); m.on('click', () => mapSelect(P, p, false)); m.addTo(P.layer);
+  });
+  const more = P.places.filter(p => mapChipMatch(p, P.chip)).length;
+  P.shownNote = list.length < more ? 'Showing the places in view. Zoom or move the map to see others.' : '';
+}
+function mapBadge(p){ const s = p.src === 'osm' ? 'Unverified · from OpenStreetMap' : p.status === 'verified' ? 'Verified' : p.status === 'pending' ? 'Pending check' : 'Unverified'; const b = mapNew('span', 'mapbadge ' + (p.status === 'verified' ? 'ok' : 'warn'), s); return b; }
+const mapSubLabel = p => MAP_SUB[p.sub] || MAP_CAT[p.category] || 'Place';
+function mapRemember(P, p){ P.recent = [p.id].concat(P.recent.filter(x => x !== p.id)).slice(0, 5); try { localStorage.setItem('cp_map_recent', JSON.stringify(P.recent)); } catch (e) {} }
+function mapSelect(P, p, fly){
+  P.sel = p; P.pick = ''; mapRemember(P, p); mapSugHide(P); P.inp.value = '';
+  if (fly !== false) P.map.flyTo([p.lat, p.lng], Math.max(P.map.getZoom(), 17), { duration: 0.6 });
+  if (P.selMk) P.layer.removeLayer(P.selMk);
+  P.selMk = P.L.circleMarker([p.lat, p.lng], { radius: 20, weight: 3, color: '#1d9bf0', fillOpacity: 0.08 }).addTo(P.layer);
+  const s = P.sheet; s.replaceChildren(); s.classList.remove('min');
+  const h = mapNew('div', 'maphead'); h.append(mapNew('h2', '', p.name)); const x = mapIconBtn('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 'Close'); x.onclick = () => mapHome(P); h.append(x); s.append(h);
+  const meta = mapNew('div', 'mapmeta'); meta.append(mapNew('span', 'mapcat', mapSubLabel(p)), mapBadge(p)); s.append(meta);
+  if (p.description) s.append(mapNew('p', 'mapdesc', p.description));
+  if (p.image) { const im = mapNew('img', 'mapimg'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.onerror = () => im.remove(); im.src = p.image; s.append(im); }
+  if (p.status !== 'verified') s.append(mapNew('p', 'mapwarn', 'Not checked by CampusPlug yet. The position or name may be wrong.'));
+  const row = mapNew('div', 'maprow'), d = mapNew('button', 'mapcta', 'Directions'), f = mapNew('button', 'mapcta alt', 'Start from here'); d.type = f.type = 'button';
+  d.onclick = () => { P.to = p; P.from = null; mapRoute(P, true); }; f.onclick = () => { P.from = p; P.to = null; mapRoute(P, true); };
+  row.append(d, f); s.append(row);
+}
+function mapHome(P){
+  P.sel = null; P.from = null; P.to = null; P.pick = ''; mapSugHide(P); P.inp.placeholder = 'Search faculties, hostels, halls…'; P.inp.value = '';
+  if (P.selMk) { P.layer.removeLayer(P.selMk); P.selMk = null; } if (P.line) { P.map.removeLayer(P.line); P.line = null; }
+  const s = P.sheet; s.replaceChildren(); s.classList.remove('min');
+  const grab = mapNew('button', 'mapgrab'); grab.type = 'button'; grab.setAttribute('aria-label', 'Expand or collapse the list'); grab.onclick = () => s.classList.toggle('min'); s.append(grab);
+  const dbN = P.places.filter(p => p.src === 'db').length, ver = P.places.filter(p => p.status === 'verified').length, osmN = P.places.length - dbN;
+  s.append(mapNew('h2', 'maptitle', 'Explore ' + (P.uni.slug === 'nsuk' ? 'NSUK' : P.uni.name)));
+  s.append(mapNew('p', 'mapcount', P.places.length ? P.places.length + ' places · ' + ver + ' verified' + (osmN ? ' · ' + osmN + ' from OpenStreetMap (unverified)' : '') : 'No places yet.'));
+  if (!ver) s.append(mapNew('p', 'mapwarn', 'No place has been checked and verified for this campus yet. Places from OpenStreetMap may be incomplete or wrong.'));
+  if (P.osmFailed) s.append(mapNew('p', 'mapwarn', 'OpenStreetMap places could not be loaded right now.'));
+  if (P.shownNote) s.append(mapNew('p', 'mapcount', P.shownNote));
+  const group = (title, items) => {
+    if (!items.length) return; const sec = mapNew('div', 'mapsec'); sec.append(mapNew('h3', '', title));
+    const list = mapNew('div', 'maplist'); let open = false;
+    const paint = () => { list.replaceChildren(); (open ? items : items.slice(0, 4)).forEach(p => list.append(mapItem(P, p))); more.hidden = items.length <= 4; more.textContent = open ? 'Show less' : 'See all ' + items.length; };
+    const more = mapNew('button', 'maplink'); more.type = 'button'; more.onclick = () => { open = !open; paint(); }; paint(); sec.append(list, more); s.append(sec);
+  };
+  const rec = P.recent.map(id => P.byId[id]).filter(Boolean);
+  group('Recently viewed', rec);
+  const sorted = a => a.slice().sort((x, y) => (y.status === 'verified') - (x.status === 'verified') || x.name.localeCompare(y.name));
+  group('Academic buildings', sorted(P.places.filter(p => p.category === 'academic')));
+  group('Student facilities', sorted(P.places.filter(p => p.category === 'student_facility')));
+  group('Essential locations', sorted(P.places.filter(p => p.category === 'essential')));
+  if (P.map) { mapDraw(P); }
+}
+function mapItem(P, p){
+  const b = mapNew('button', 'mapitem'); b.type = 'button'; const l = mapNew('span', 'mapil'); l.append(mapNew('strong', '', p.name), mapNew('span', 'mapcat', mapSubLabel(p) + (p.status === 'verified' ? ' · Verified' : ' · Unverified'))); b.append(l);
+  b.onclick = () => mapSelect(P, p, true); return b;
+}
+// ---- search: runs on the phone, over the places already loaded ----
+function mapSugHide(P){ P.sug.hidden = true; P.sug.replaceChildren(); P.inp.setAttribute('aria-expanded', 'false'); }
+function mapSearch(P){
+  const q = P.inp.value.trim().toLowerCase(); if (!q) return mapSugHide(P);
+  const toks = q.split(/\s+/);
+  const hit = P.places.map(p => { const n = p.name.toLowerCase(), h = n + ' ' + mapSubLabel(p).toLowerCase() + ' ' + (MAP_CAT[p.category] || '').toLowerCase() + ' ' + (p.description || '').toLowerCase(); return toks.every(t => h.includes(t)) ? { p, k: (n.startsWith(q) ? 0 : n.includes(q) ? 1 : 2) + (p.status === 'verified' ? 0 : 0.5) } : null; }).filter(Boolean).sort((a, b) => a.k - b.k || a.p.name.localeCompare(b.p.name)).slice(0, 6);
+  P.sug.replaceChildren(); P.sug.hidden = false; P.inp.setAttribute('aria-expanded', 'true');
+  if (!hit.length) { P.sug.append(mapNew('p', 'mapmsg', 'No ' + (P.places.some(p => p.status === 'verified') ? '' : 'listed ') + 'location found at ' + (P.uni.slug === 'nsuk' ? 'NSUK' : P.uni.name) + ' for “' + P.inp.value.trim().slice(0, 40) + '”.')); return; }
+  hit.forEach(({ p }) => { const b = mapNew('button', 'mapsr'); b.type = 'button'; b.setAttribute('role', 'option'); const l = mapNew('span', 'mapil'); l.append(mapNew('strong', '', p.name), mapNew('span', 'mapcat', mapSubLabel(p) + (p.status === 'verified' ? ' · Verified' : ' · Unverified'))); b.append(l);
+    b.onclick = () => { if (P.pick) { P[P.pick] = p; P.pick = ''; P.inp.placeholder = 'Search faculties, hostels, halls…'; P.inp.value = ''; mapSugHide(P); mapRoute(P, false); } else mapSelect(P, p, true); }; P.sug.append(b); });
+}
+// ---- my location: only when asked, never watched in the background ----
+function mapLocate(P, forRoute){
+  return new Promise(res => {
+    if (!navigator.geolocation) { toast('This phone cannot share its location.'); return res(null); }
+    navigator.geolocation.getCurrentPosition(pos => {
+      if (MP !== P) return res(null); const me = { id: 'me', name: 'My location', category: 'essential', sub: '', lat: pos.coords.latitude, lng: pos.coords.longitude, status: 'verified', src: 'gps', description: '' };
+      P.me = me; if (P.meMk) P.map.removeLayer(P.meMk); if (P.meAcc) P.map.removeLayer(P.meAcc);
+      P.meAcc = P.L.circle([me.lat, me.lng], { radius: Math.min(pos.coords.accuracy || 30, 500), weight: 1, color: '#1d9bf0', fillOpacity: 0.1 }).addTo(P.map);
+      P.meMk = P.L.circleMarker([me.lat, me.lng], { radius: 8, weight: 3, color: '#fff', fillColor: '#1d9bf0', fillOpacity: 1 }).addTo(P.map);
+      const far = mapDist(me, { lat: P.uni.center_lat, lng: P.uni.center_lng }) > 5000;
+      if (!forRoute) P.map.flyTo([me.lat, me.lng], far ? P.map.getZoom() : Math.max(P.map.getZoom(), 17), { duration: 0.6 });
+      if (far) toast('You are not on the campus right now. Directions will be approximate.');
+      res(me);
+    }, err => { toast(err && err.code === 1 ? 'Location is blocked. You can still choose a start point by searching.' : 'Could not get your location. Try again, or search for a start point.'); res(null); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  });
+}
+// ---- directions: honest straight-line distance only (no footpath data exists for this campus) ----
+async function mapRoute(P, first){
+  P.sel = null; if (P.selMk) { P.layer.removeLayer(P.selMk); P.selMk = null; }
+  if (first && P.to && !P.from) { const me = await mapLocate(P, true); if (MP !== P) return; if (me) P.from = me; }
+  const s = P.sheet; s.replaceChildren(); s.classList.remove('min');
+  const h = mapNew('div', 'maphead'); h.append(mapNew('h2', '', 'Directions')); const x = mapIconBtn('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>', 'Close'); x.onclick = () => mapHome(P); h.append(x); s.append(h);
+  const line = (label, p, which) => {
+    const r = mapNew('div', 'maprt'), l = mapNew('span', 'mapil'); l.append(mapNew('span', 'mapcat', label), mapNew('strong', '', p ? p.name : 'Choose a place'));
+    const c = mapNew('button', 'maplink', p ? 'Change' : 'Search'); c.type = 'button'; c.onclick = () => { P.pick = which; P.inp.placeholder = which === 'from' ? 'Search a start point' : 'Search a destination'; P.inp.focus(); toast(which === 'from' ? 'Search for your start point.' : 'Search for your destination.'); };
+    r.append(l, c);
+    if (which === 'from') { const g = mapNew('button', 'maplink', 'Use my location'); g.type = 'button'; g.onclick = async () => { const me = await mapLocate(P, true); if (me && MP === P) { P.from = me; mapRoute(P, false); } }; r.append(g); }
+    return r;
+  };
+  s.append(line('Start', P.from, 'from'), line('Destination', P.to, 'to'));
+  if (P.line) { P.map.removeLayer(P.line); P.line = null; }
+  if (!P.from || !P.to) { s.append(mapNew('p', 'mapcount', !P.from && !P.to ? 'Choose a start and a destination.' : !P.from ? 'Location is not available. Search for a start point.' : 'Search for a destination.')); return; }
+  const d = mapDist(P.from, P.to), mins = Math.max(1, Math.round(d / MAP_CFG.walkMPerMin));
+  P.line = P.L.polyline([[P.from.lat, P.from.lng], [P.to.lat, P.to.lng]], { color: '#1d9bf0', weight: 4, dashArray: '8 8' }).addTo(P.map);   // dashed = approximate, never a real footpath
+  P.map.fitBounds(P.line.getBounds().pad(0.3), { maxZoom: 18 });
+  const r = mapNew('div', 'maprez'); r.append(mapNew('strong', '', 'About ' + mapFmtDist(d) + ' · head ' + mapBearing(P.from, P.to)), mapNew('span', 'mapcat', 'Roughly ' + mins + ' min on foot at an easy walking pace (straight line, not a real path).')); s.append(r);
+  s.append(mapNew('p', 'mapwarn', 'Approximate campus direction. Verified footpaths are not available for this route, so there are no turn-by-turn steps.'));
+}
+
 // ---------- About & Privacy sheet (opened from the small link under the login form) ----------
 (() => {
   const sh = $('aSheet'), link = $('aboutLink'); if (!sh || !link) return;
@@ -4418,6 +4740,7 @@ function drawerRow(ic, text, fn, danger){
 }
 function fillDrawer(){
   if (!ICON.wallet) ICON.wallet = WL_ICON;
+  if (!ICON.mappin) ICON.mappin = MAP_ICON.pin;
   const head = $('drawerHead'), cached = profileCache.get(me);
   const paint = (name, handle) => {
     const av = face(name, me), nm = el('h3', name || 'Your account'); nm.className = 'dname';
@@ -4430,6 +4753,7 @@ function fillDrawer(){
     drawerRow('users', 'Communities', () => openGroups('mine')),
     drawerRow('bookmark', 'Bookmarks', () => openBookmarks()),
     drawerRow('bag', 'Saved items', () => $('savedBtn').click()),
+    drawerRow('mappin', 'Campus Map', () => openCampusMap()),
     drawerRow('wallet', 'Wallet', () => openWallet()),
     drawerRow('gear', 'Settings', () => { say(''); openSettings(); }),
     ...(isAdmin ? [drawerRow('shield', 'Admin', () => $('adminBtn').click())] : []),
