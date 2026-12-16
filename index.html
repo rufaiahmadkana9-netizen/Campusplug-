@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>CampusPlug — Your Campus. Your Community. Your Marketplace.</title>
-<meta name="description" content="CampusPlug connects verified Nigerian university students through campus communities, social feeds, stories, direct messaging and a student marketplace.">
+<meta name="description" content="CampusPlug connects Nigerian university students through campus communities, social feeds, stories, direct messaging and a student marketplace.">
 <link rel="canonical" href="https://rufaiahmadkana9-netizen.github.io/Campusplug-/">
 <meta name="robots" id="robotsMeta" content="index, follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="CampusPlug"><meta property="og:locale" content="en_NG">
@@ -36,7 +36,7 @@
    "@type": "WebPage",
    "@id": "https://rufaiahmadkana9-netizen.github.io/Campusplug-/#webpage",
    "name": "CampusPlug — Your Campus. Your Community. Your Marketplace.",
-   "description": "CampusPlug connects verified Nigerian university students through campus communities, social feeds, stories, direct messaging and a student marketplace.",
+   "description": "CampusPlug connects Nigerian university students through campus communities, social feeds, stories, direct messaging and a student marketplace.",
    "url": "https://rufaiahmadkana9-netizen.github.io/Campusplug-/",
    "inLanguage": "en",
    "isPartOf": {
@@ -1018,6 +1018,13 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 .mapmk{background:none;border:0}.mpin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .mpin.c-academic{background:#2563eb}.mpin.c-student_facility{background:#16a34a}.mpin.c-essential{background:#dc2626}.mpin.unv{border-style:dashed;opacity:.92}
 @media (prefers-reduced-motion:reduce){.mapsheet{transition:none}}
+
+/* ---- blue tick apply ---- */
+.vfcard{margin:12px 0 4px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.vfcard:empty{display:none}
+.vfbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:20px}.vfbtn svg{width:18px;height:18px;flex:none;color:#1d9bf0}.vfbtn:disabled{opacity:.6}
+.vfnote{margin:0;font-size:14px;color:var(--text-primary)}
+.wlfield textarea{box-sizing:border-box;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border-subtle,rgba(128,128,128,.35));background:transparent;color:var(--text-primary);font:inherit;font-size:16px;resize:vertical;min-height:80px}
+.wlfield input[type=file]{padding:10px 14px;min-height:48px;font-size:14px}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
 .note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -1060,8 +1067,7 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <form id="verifyForm">
 <label for="name">Full name</label><input id="name" required minlength="2" maxlength="100">
 <label for="uni">University</label><select id="uni"></select>
-<label for="matric">Matric number</label><input id="matric" required minlength="3" maxlength="40">
-<p><label><input type="checkbox" required style="width:auto;min-height:0"> I agree that CampusPlug may store these details to check that I am a student. I can ask for them to be deleted by contacting Rufaiahmadkana9@gmail.com.</label></p>
+<p><label><input type="checkbox" required style="width:auto;min-height:0"> I agree that CampusPlug may store these details to run my account. I can ask for them to be deleted by contacting Rufaiahmadkana9@gmail.com.</label></p>
 <button>Join CampusPlug</button>
 </form></section>
 <section id="done" hidden><h2 id="statusTitle"></h2></section>
@@ -1095,7 +1101,7 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <section id="install" hidden><div class="ibody"><strong>Add CampusPlug to your home screen</strong><small id="iosHint" hidden>Tap Share, then “Add to Home Screen”.</small></div><button id="installBtn" type="button" hidden>Install</button><button id="installX" type="button" aria-label="Dismiss"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button></section>
 <section id="admin" hidden>
 <h2>Admin</h2>
-<label for="which">Students</label><select id="which"><option value="pending">Waiting for review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option></select>
+<label for="which">Students</label><select id="which"><option value="pending">Waiting for review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="suspended">Suspended</option><option value="ticks">Blue tick requests</option></select>
 <div id="people"></div>
 <button id="purgeIds" class="alt" type="button">Delete old ID photos (30+ days after approval)</button>
 <h3>Reported listings</h3><div id="reports"></div>
@@ -1105,10 +1111,10 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <button id="closeAdmin" class="alt">Back to the app</button></section>
 <section id="privacy" hidden>
 <h2>Privacy notice</h2>
-<p><strong>What we collect:</strong> your email, name, university, matric number, and anything you post.</p>
+<p><strong>What we collect:</strong> your email, name, university, and anything you post.</p>
 <p><strong>Why:</strong> to check you are a student and run the marketplace.</p>
-<p><strong>Who sees it:</strong> only CampusPlug admins see your matric number. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Verified students can also see the course, bio and profile photo you choose to add. Profile and listing photos can be opened by anyone who has their link.</p>
-<p><strong>Communities:</strong> posts, likes and comments in a community can be seen by verified students at your university.</p>
+<p><strong>Who sees it:</strong> only CampusPlug admins see the optional proof photo you can send when you apply for a blue tick. Students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Verified students can also see the course, bio and profile photo you choose to add. Profile and listing photos can be opened by anyone who has their link.</p>
+<p><strong>Communities:</strong> posts, likes and comments in a community can be seen by students at your university.</p>
 <p><strong>Where it is kept:</strong> with our database provider, Supabase.</p>
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
 <button id="closePrivacy">Close</button></section>
@@ -1183,7 +1189,7 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <h2>About CampusPlug</h2>
 <p>CampusPlug is a social platform for Nigerian university students. It puts campus life in one app: a feed, communities, private messages, and a marketplace.</p>
 <h2>Who it is for</h2>
-<p>CampusPlug is for verified university students in Nigeria. Students see people and listings from their own university.</p>
+<p>CampusPlug is for university students in Nigeria. Students see people and listings from their own university.</p>
 <h2>What you can do</h2>
 <ul>
 <li><strong>Campus communities:</strong> join or start a community, then post, comment and like with students at your university.</li>
@@ -1192,7 +1198,7 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <li><strong>Direct messaging:</strong> chat privately with other students, with photos and voice notes.</li>
 </ul>
 <h2>Verification and Privacy</h2>
-<p>A student signs up with their name, university, and matric number. CampusPlug checks the details automatically, and a matric number can only be used once. Accounts that do not pass the check are reviewed by an admin. Only CampusPlug admins see your matric number. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Profile and listing photos can be opened by anyone who has their link.</p>
+<p>A student signs up with their name, email and university and can start using CampusPlug straight away. A blue tick is only given after an admin reviews a request for it. Only CampusPlug admins see the optional proof photo you can send with that request. Students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Profile and listing photos can be opened by anyone who has their link.</p>
 <h2>Safety when buying and selling</h2>
 <p>See the item or apartment before you pay anyone. CampusPlug does not handle payments yet.</p>
 <p><button type="button" id="aFull" class="text-link ulink">Read the full privacy notice</button></p>
@@ -1313,7 +1319,7 @@ async function route(){
     if (location.hash === '#chats') { lastTab = 'chats'; return openChats(); }
     { const m = location.hash.match(/^#\/(post|profile)\/([0-9a-fA-F-]+)$/); if (m) { lastTab = 'home'; await openHome(); return m[1] === 'post' ? openPostPage(m[2], 'home') : openProfile(m[2]); } }
     lastTab = 'home'; return openHome(); }
-  $('statusTitle').textContent = { pending:'Account created. A quick check is in progress. We will let you in as soon as it is done.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
+  $('statusTitle').textContent = { pending:'Your account is waiting for review. Email Rufaiahmadkana9@gmail.com if this takes long.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
   show('done');
 }
 // ---- email code step: after sign-up the student types the 6-digit code from their email
@@ -1381,9 +1387,9 @@ $('verifyForm').onsubmit = async e => {
   e.preventDefault(); say('Checking...');
   const btn = e.submitter; btn.disabled = true;
   try {
-    const { data, error } = await db.rpc('auto_join_student', { p_name: $('name').value.trim(), p_university: $('uni').value, p_matric: $('matric').value.trim() });
-    if (error) throw new Error(error.code === 'PGRST202' ? 'Sign-up needs one database update. Run auto_verify.sql in Supabase.' : (/duplicate key|violates/i.test(error.message) ? 'We could not create your account. Please try again.' : error.message));
-    say(data && data.approved ? 'Student verified. Welcome!' : ''); await route();
+    const { data, error } = await db.rpc('join_student', { p_name: $('name').value.trim(), p_university: $('uni').value });
+    if (error) throw new Error(error.code === 'PGRST202' ? 'Sign-up needs one database update. Run verification.sql in Supabase.' : (/duplicate key|violates/i.test(error.message) ? 'We could not create your account. Please try again.' : error.message));
+    say(data && data.approved ? 'Welcome to CampusPlug!' : ''); await route();
   } catch (err) { say(err.message); }
   btn.disabled = false;
 };
@@ -1894,13 +1900,13 @@ function drawProfile(person, d, nav, first){
     if (d.about.bio) { const b = el('p', d.about.bio); b.className = 'bio'; info.append(b); }
     else if (self) { const b = el('p', 'No bio yet. Tap Edit Profile to add one.'); b.className = 'muted'; info.append(b); }
     const uni = el('p', d.who.university); uni.className = 'muted'; info.append(uni);
-    if (!d.who.verified) { const vs = el('p', 'Not verified'); vs.className = 'muted sm'; info.append(vs); }
     if (d.about.course) { const c = el('p', 'Course: ' + d.about.course); c.className = 'muted'; info.append(c); }
     const jt = d.joined ? new Date(d.joined) : null;
     if (jt && !isNaN(jt)) { const jn = el('p'); jn.className = 'pjoined'; jn.innerHTML = svgi(ICON.cal); jn.append(el('span', 'Joined ' + jt.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }))); info.append(jn); }
     if (so) { const g = el('div'); g.className = 'social-graph'; g.dataset.p = person; g.innerHTML = '<span><strong data-k="following">0</strong> Following</span><span><strong data-k="followers">0</strong> <span data-l="followers">Followers</span></span>'; fcounts(g); info.append(g); }
     else if (self && d.socialOff) { const n = el('p', 'Usernames, followers and search need one database update. Run follows.sql in Supabase.'); n.className = 'muted sm'; info.append(n); }
   }
+  if (self && d) info.append(vfCard());
   root.append(cover, top, info);
   let tabs = null;
   if (d) { profBack = () => { backTo = nav.ret; openProfile(person); }; tabs = profileTabs(person, d, self); root.append(tabs.bar, tabs.panel); }
@@ -2076,11 +2082,12 @@ $('sellForm').onsubmit = async e => {
   btn.disabled = false;
 };
 async function loadPeople(){
+  if ($('which').value === 'ticks') return loadTicks();
   const { data, error } = await db.from('profiles').select('*').eq('status', $('which').value).order('created_at').limit(20);
   if (error) return say(error.message);
   $('people').replaceChildren(...(data.length ? data.map(person => {
     const card = el('article');
-    card.append(el('h3', person.full_name), el('p', person.university), el('p', 'Matric: ' + person.matric));
+    card.append(el('h3', person.full_name), el('p', person.university));
     const view = el('button', 'View ID and selfie'); view.className = 'alt';
     view.onclick = async () => {
       view.disabled = true;
@@ -4293,7 +4300,7 @@ function wlWithdraw(s, done){
   const info = wlNew('div', 'wlinfo');
   [['Available', NGN(s.available_ngn)], ['Minimum', NGN(s.min_ngn)], ['Estimated fee', NGN(s.fee_ngn)]].forEach(([a, b]) => { const r = wlNew('div', 'wlir'); r.append(wlNew('span', '', a), wlNew('strong', '', b)); info.append(r); });
   const bk = wlNew('div', 'wlir'); bk.append(wlNew('span', '', 'To'), wlNew('strong', '', s.bank ? s.bank.bank_name + ' ' + s.bank.masked : 'No bank account')); info.append(bk);
-  const ky = wlNew('div', 'wlir'); ky.append(wlNew('span', '', 'Student verification'), wlNew('strong', '', s.kyc_ok ? 'Approved' : 'Not approved')); info.append(ky);
+  const ky = wlNew('div', 'wlir'); ky.append(wlNew('span', '', 'Blue tick'), wlNew('strong', '', s.kyc_ok ? 'Approved' : 'Not approved')); info.append(ky);
   const go = wlNew('button', 'wlcta', 'Request withdrawal'); go.type = 'button'; go.disabled = true;
   const check = () => {
     const raw = amt.value.replace(/,/g, '').trim(); let m = '';
@@ -4653,6 +4660,107 @@ async function mapRoute(P, first){
   P.map.fitBounds(P.line.getBounds().pad(0.3), { maxZoom: 18 });
   const r = mapNew('div', 'maprez'); r.append(mapNew('strong', '', 'About ' + mapFmtDist(d) + ' · head ' + mapBearing(P.from, P.to)), mapNew('span', 'mapcat', 'Roughly ' + mins + ' min on foot at an easy walking pace (straight line, not a real path).')); s.append(r);
   s.append(mapNew('p', 'mapwarn', 'Approximate campus direction. Verified footpaths are not available for this route, so there are no turn-by-turn steps.'));
+}
+
+// ---- blue tick: apply from the You tab, and the admin review list.
+// Only the server (cp_apply_verification / cp_admin_review_verification) can change a tick.
+const VF_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>';
+const VF_SQL = 'Blue tick requests need one database update. Run verification.sql in Supabase.';
+const vfMissing = e => !!e && (/PGRST202|PGRST205|42703|42P01|42883/.test(e.code || '') || /schema cache|does not exist|Could not find/i.test(e.message || ''));
+const vfMsg = e => vfMissing(e) ? VF_SQL : ((e && e.message) || 'Something went wrong. Please try again.').replace(/^.*?:\s+(?=[A-Z])/, '');
+
+function vfCard(){ const box = el('div'); box.className = 'vfcard'; vfFill(box); return box; }
+async function vfFill(box){
+  let r; try { r = await db.from('profiles').select('is_verified, verification_status, verification_rejection_reason').eq('id', me).maybeSingle(); } catch (e) { r = { error: e }; }
+  if (!box.isConnected && !box.parentNode) return;
+  if (r.error || !r.data) { if (r.error && vfMissing(r.error)) { const n = el('p', VF_SQL); n.className = 'muted sm'; box.replaceChildren(n); } else box.replaceChildren(); return; }
+  const d = r.data, st = d.verification_status, kids = [];
+  if (d.is_verified) { box.replaceChildren(); return; }
+  const btn = (label, disabled) => { const b = el('button'); b.type = 'button'; b.className = 'outline vfbtn'; b.innerHTML = VF_ICON; b.append(el('span', label)); b.disabled = !!disabled; if (!disabled) b.onclick = () => vfSheet(box); return b; };
+  if (st === 'pending') { kids.push(btn('Verification pending', true)); const n = el('p', 'An admin is reviewing your request. This page will update when they decide.'); n.className = 'muted sm'; kids.push(n); }
+  else if (st === 'rejected') { const n = el('p', 'Your request was not approved' + (d.verification_rejection_reason ? ': ' + d.verification_rejection_reason : '.')); n.className = 'vfnote'; kids.push(n, btn('Reapply')); }
+  else { kids.push(btn('Apply for Verification')); const n = el('p', 'Get the blue tick next to your name. An admin reviews every request.'); n.className = 'muted sm'; kids.push(n); }
+  box.replaceChildren(...kids);
+}
+
+async function vfSheet(box){
+  const S = wlSheet('Apply for Verification'), c = S.content; let busy = false;
+  let nm = '', uni = '', course = '';
+  try { const r = await db.rpc('student_card', { person: me }); const x = r.data && r.data[0]; if (x) { nm = x.full_name || ''; uni = x.university || ''; } } catch (e) {}
+  try { const r = await db.from('about').select('course').eq('id', me).maybeSingle(); course = (r.data && r.data.course) || ''; } catch (e) {}
+  if (S.gone()) return;
+  const inp = (v, max) => { const i = wlNew('input'); i.type = 'text'; i.value = v; i.maxLength = max; i.autocomplete = 'off'; return i; };
+  const fName = inp(nm, 100), fUni = inp(uni, 150), fCourse = inp(course, 100);
+  const fLevel = wlNew('select'); [['', 'Choose (optional)'], ...['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Postgraduate'].map(x => [x, x])].forEach(([v, t]) => { const o = wlNew('option', '', t); o.value = v; fLevel.append(o); });
+  const fNote = wlNew('textarea'); fNote.maxLength = 500; fNote.rows = 3; fNote.placeholder = 'Anything that helps the admin (optional)';
+  const fFile = wlNew('input'); fFile.type = 'file'; fFile.accept = 'image/jpeg,image/png,image/webp';
+  const hint = wlNew('p', 'wln', 'Proof photo is optional. Only admins can see it, and it is deleted after your request is reviewed. Never send your matric number.');
+  const msg = wlNew('p', 'wlwhy', ''); msg.setAttribute('role', 'alert');
+  const go = wlNew('button', 'wlcta', 'Send request'); go.type = 'button';
+  go.onclick = async () => {
+    if (busy) return;
+    const n = fName.value.trim(), u = fUni.value.trim();
+    if (n.length < 2) { msg.textContent = 'Please enter your full name.'; return; }
+    if (u.length < 2) { msg.textContent = 'Please enter your university.'; return; }
+    const f = fFile.files[0];
+    if (f && !/^image\//.test(f.type)) { msg.textContent = 'Please choose a photo.'; return; }
+    busy = true; go.disabled = true; go.textContent = 'Sending…'; msg.textContent = '';
+    let path = null;
+    try {
+      if (f) {
+        const blob = await shrink(f, true, 1600, false); path = me + '/' + Date.now() + '.jpg';
+        const up = await db.storage.from('verification-proofs').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false });
+        if (up.error) { path = null; throw up.error; }
+      }
+      const r = await db.rpc('cp_apply_verification', { p_name: n, p_university: u, p_course: fCourse.value.trim(), p_level: fLevel.value, p_note: fNote.value.trim(), p_proof: path });
+      if (r.error) throw r.error;
+    } catch (e) {
+      if (path) { try { await db.storage.from('verification-proofs').remove([path]); } catch (x) {} }
+      busy = false; if (S.gone()) return; go.disabled = false; go.textContent = 'Send request';
+      msg.textContent = /Bucket not found|not found/i.test((e && e.message) || '') && !vfMissing(e) ? 'The photo could not be saved. Try without a photo.' : vfMsg(e); return;
+    }
+    busy = false; if (S.gone()) { vfFill(box); return; }
+    c.replaceChildren(); const ok = wlNew('div', 'wlok');
+    ok.append(wlNew('strong', '', 'Request sent'), wlNew('p', 'wln', 'An admin will review it. You will see the result on your profile.'));
+    const fin = wlNew('button', 'wlcta', 'Done'); fin.type = 'button'; fin.onclick = () => { S.close(); vfFill(box); }; c.append(ok, fin); fin.focus(); vfFill(box);
+  };
+  c.append(wlField('Full name', fName), wlField('University', fUni), wlField('Course or department (optional)', fCourse), wlField('Level (optional)', fLevel), wlField('Note (optional)', fNote), wlField('Proof photo (optional)', fFile), hint, msg, go);
+  fName.focus({ preventScroll: true });
+}
+
+// ---- admin: pending blue tick requests (rendered in the existing Admin page)
+async function loadTicks(){
+  const r = await db.from('verification_applications').select('*').eq('status', 'pending').order('created_at').limit(30);
+  if (r.error) { say(vfMsg(r.error)); return; }
+  say('');
+  $('people').replaceChildren(...(r.data.length ? r.data.map(a => {
+    const card = el('article');
+    card.append(el('h3', a.full_name), el('p', a.university));
+    const bits = [a.course, a.level].filter(Boolean).join(' · '); if (bits) card.append(el('p', bits));
+    if (a.note) card.append(el('p', 'Note: ' + a.note));
+    if (a.proof_path) {
+      const v = el('button', 'View proof photo'); v.className = 'alt'; v.type = 'button';
+      v.onclick = async () => {
+        v.disabled = true;
+        const s = await db.storage.from('verification-proofs').createSignedUrl(a.proof_path, 60);
+        if (s.error) { v.disabled = false; say(s.error.message); return; }
+        const img = el('img'); img.src = s.data.signedUrl; img.alt = 'Proof photo'; img.style.objectFit = 'contain'; v.replaceWith(img);
+      };
+      card.append(v);
+    }
+    const decide = async (approve) => {
+      let why = null;
+      if (approve) { if (!confirm('Give ' + a.full_name + ' the blue tick?')) return; }
+      else { why = prompt('Reason for rejecting (the student will see this):'); if (why === null) return; why = why.trim(); if (why.length < 3) { say('Please write a reason of at least 3 characters.'); return; } }
+      const x = await db.rpc('cp_admin_review_verification', { p_id: a.id, p_approve: approve, p_reason: why });
+      if (x.error) { say(vfMsg(x.error)); return; }
+      if (a.proof_path) { try { await db.storage.from('verification-proofs').remove([a.proof_path]); } catch (e) {} }
+      loadTicks();
+    };
+    const ap = el('button', 'Approve'); ap.type = 'button'; ap.onclick = () => decide(true);
+    const rj = el('button', 'Reject'); rj.type = 'button'; rj.className = 'alt'; rj.onclick = () => decide(false);
+    card.append(ap, rj); return card;
+  }) : [emptyState('users', 'No blue tick requests waiting.')]));
 }
 
 // ---------- About & Privacy sheet (opened from the small link under the login form) ----------
