@@ -3054,7 +3054,7 @@ function navPush(hash, back){
   try { history.pushState({ cp: 1 }, '', hash); navDepth++; } catch (e) {}
 }
 function navReset(){ if (navDepth || /^#\/(post|profile)\//.test(location.hash)) { navDepth = 0; navBack = null; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} } }
-addEventListener('popstate', () => { navPopAt = Date.now(); if (navDepth > 0) { navDepth--; const b = navBack; navBack = null; if (b) b(true); } });
+addEventListener('popstate', () => { if (navDepth > 0) { navPopAt = Date.now(); navDepth--; const b = navBack; navBack = null; if (b) b(true); } });
 function goProfile(person, ret){
   backTo = ret || { label: 'Back', go: openNotes };
   navPush('#/profile/' + person, () => { if (ret && ret.go) ret.go(); else openNotes(); });
