@@ -4409,18 +4409,20 @@ async function mapLoadData(uni){
   // Extra places from OpenStreetMap (always shown as unverified). Saved on this phone for 7 days. Failure never blocks the map.
   let osm = mapCacheGet(localStorage, 'cp_map_osm_' + uni.slug, MAP_CFG.osmTtl), osmFailed = false, osmErr = '';
   if (!osm) {
-    const around = '(around:' + MAP_CFG.osmRadius + ',' + uni.center_lat + ',' + uni.center_lng + ')', keys = '[~"^(amenity|building|leisure|barrier|entrance|shop|office|man_made|tourism)$"~"."]';
-    const q = '[out:json][timeout:25];(node["name"]' + keys + around + ';way["name"]' + keys + around + ';);out center tags 500;';
-    const simple = '[out:json][timeout:25];(node["name"]' + around + ';way["name"]' + around + ';);out center tags 500;';
+    const around = '(around:' + MAP_CFG.osmRadius + ',' + uni.center_lat + ',' + uni.center_lng + ')';
+    // Plain, standard Overpass syntax: named things that are an amenity, building, leisure spot, gate, shop or office.
+    const parts = ['amenity', 'building', 'leisure', 'barrier', 'shop', 'office'].map(k => 'node["name"]["' + k + '"]' + around + ';way["name"]["' + k + '"]' + around + ';').join('');
+    const q = '[out:json][timeout:25];(' + parts + ');out center 800;';
+    const simple = '[out:json][timeout:25];(node["name"]' + around + ';way["name"]' + around + ';);out center 500;';
     const errs = [];
     // Tries the main OpenStreetMap data service, then two backups. The first one that answers with real data wins.
     const tryOne = async (url, query) => {
       const host = url.replace(/^https:\/\//, '').split('/')[0];
       try {
-        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
         const res = await fetch(url + '?data=' + encodeURIComponent(query), { signal: ctl.signal }); const txt = await res.text(); clearTimeout(to);
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        let j; try { j = JSON.parse(txt); } catch (e) { throw new Error('not data: ' + txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)); }
+        let j; try { j = JSON.parse(txt); } catch (e) { const plain = txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(), er = plain.match(/(?:Error|error)[^.]{0,120}/); throw new Error('not data: ' + (er ? er[0] : plain.slice(0, 80))); }
         if (!j || !Array.isArray(j.elements)) throw new Error('no elements');
         osm = mapOsmRows(j); mapCachePut(localStorage, 'cp_map_osm_' + uni.slug, osm); return true;
       } catch (e) { errs.push(host + ': ' + (e && e.name === 'AbortError' ? 'timed out' : (e && e.message) || 'network')); return false; }
