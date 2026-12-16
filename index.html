@@ -1051,10 +1051,8 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <label for="name">Full name</label><input id="name" required minlength="2" maxlength="100">
 <label for="uni">University</label><select id="uni"></select>
 <label for="matric">Matric number</label><input id="matric" required minlength="3" maxlength="40">
-<label for="idcard">Photo of student ID</label><input id="idcard" type="file" accept="image/jpeg,image/png,image/webp" required>
-<label for="selfie">Selfie</label><input id="selfie" type="file" accept="image/jpeg,image/png,image/webp" required>
-<p><label><input type="checkbox" required style="width:auto;min-height:0"> I agree that CampusPlug may store these details and photos to check that I am a student. I can ask for them to be deleted by contacting Rufaiahmadkana9@gmail.com.</label></p>
-<button>Submit for review</button>
+<p><label><input type="checkbox" required style="width:auto;min-height:0"> I agree that CampusPlug may store these details to check that I am a student. I can ask for them to be deleted by contacting Rufaiahmadkana9@gmail.com.</label></p>
+<button>Join CampusPlug</button>
 </form></section>
 <section id="done" hidden><h2 id="statusTitle"></h2></section>
 <div id="market" hidden>
@@ -1097,9 +1095,9 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <button id="closeAdmin" class="alt">Back to the app</button></section>
 <section id="privacy" hidden>
 <h2>Privacy notice</h2>
-<p><strong>What we collect:</strong> your email, name, university, matric number, student ID photo and selfie, and anything you post.</p>
+<p><strong>What we collect:</strong> your email, name, university, matric number, and anything you post.</p>
 <p><strong>Why:</strong> to check you are a student and run the marketplace.</p>
-<p><strong>Who sees it:</strong> only CampusPlug admins see your ID, selfie and matric number. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Verified students can also see the course, bio and profile photo you choose to add. Profile and listing photos can be opened by anyone who has their link.</p>
+<p><strong>Who sees it:</strong> only CampusPlug admins see your matric number. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Verified students can also see the course, bio and profile photo you choose to add. Profile and listing photos can be opened by anyone who has their link.</p>
 <p><strong>Communities:</strong> posts, likes and comments in a community can be seen by verified students at your university.</p>
 <p><strong>Where it is kept:</strong> with our database provider, Supabase.</p>
 <p><strong>Your choices:</strong> you can delete your account at any time, or write to Rufaiahmadkana9@gmail.com.</p>
@@ -1184,7 +1182,7 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <li><strong>Direct messaging:</strong> chat privately with other students, with photos and voice notes.</li>
 </ul>
 <h2>Verification and Privacy</h2>
-<p>Every account is checked before it is approved. A student signs up, then sends their name, university, and matric number. Only CampusPlug admins see your ID and selfie. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Profile and listing photos can be opened by anyone who has their link.</p>
+<p>A student signs up with their name, university, and matric number. CampusPlug checks the details automatically, and a matric number can only be used once. Accounts that do not pass the check are reviewed by an admin. Only CampusPlug admins see your matric number. Verified students at your university see your name and listings. Your chats are seen by you and the other person; admins can read a chat only if someone reports it. Profile and listing photos can be opened by anyone who has their link.</p>
 <h2>Safety when buying and selling</h2>
 <p>See the item or apartment before you pay anyone. CampusPlug does not handle payments yet.</p>
 <p><button type="button" id="aFull" class="text-link ulink">Read the full privacy notice</button></p>
@@ -1305,7 +1303,7 @@ async function route(){
     if (location.hash === '#chats') { lastTab = 'chats'; return openChats(); }
     { const m = location.hash.match(/^#\/(post|profile)\/([0-9a-fA-F-]+)$/); if (m) { lastTab = 'home'; await openHome(); return m[1] === 'post' ? openPostPage(m[2], 'home') : openProfile(m[2]); } }
     lastTab = 'home'; return openHome(); }
-  $('statusTitle').textContent = { pending:'Your ID is being reviewed.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
+  $('statusTitle').textContent = { pending:'Account created. A quick check is in progress. We will let you in as soon as it is done.', approved:'You are a verified student.', rejected:'We could not verify your ID. Email Rufaiahmadkana9@gmail.com for help.', suspended:'Your account is suspended. To appeal, email Rufaiahmadkana9@gmail.com.' }[data.status];
   show('done');
 }
 async function signIn(e, action, login){
@@ -1327,22 +1325,12 @@ $('signupForm').onsubmit = e => {
 };
 addEventListener('hashchange', () => { if (Date.now() - navPopAt < 250 || (navDepth > 0 && /^#\/(post|profile)\//.test(location.hash))) return; say(''); route(); });
 $('verifyForm').onsubmit = async e => {
-  e.preventDefault(); say('Uploading...');
+  e.preventDefault(); say('Checking...');
   const btn = e.submitter; btn.disabled = true;
   try {
-    const { data:{ user } } = await db.auth.getUser();
-    const upload = async (input, label) => {
-      const file = $(input).files[0];
-      const path = `${user.id}/${label}-${Date.now()}`;
-      const { error } = await db.storage.from('student-ids').upload(path, file);
-      if (error) throw error;
-      return path;
-    };
-    const id_path = await upload('idcard','id');
-    const selfie_path = await upload('selfie','selfie');
-    const { error } = await db.from('profiles').insert({ id:user.id, full_name:$('name').value.trim(), university:$('uni').value, matric:$('matric').value.trim(), id_path, selfie_path });
-    if (error) throw error;
-    say(''); await route();
+    const { data, error } = await db.rpc('auto_join_student', { p_name: $('name').value.trim(), p_university: $('uni').value, p_matric: $('matric').value.trim() });
+    if (error) throw new Error(error.code === 'PGRST202' ? 'Sign-up needs one database update. Run auto_verify.sql in Supabase.' : (/duplicate key|violates/i.test(error.message) ? 'We could not create your account. Please try again.' : error.message));
+    say(data && data.approved ? 'Student verified. Welcome!' : ''); await route();
   } catch (err) { say(err.message); }
   btn.disabled = false;
 };
@@ -2044,6 +2032,7 @@ async function loadPeople(){
     view.onclick = async () => {
       view.disabled = true;
       for (const [path, label] of [[person.id_path, 'Student ID'], [person.selfie_path, 'Selfie']]) {
+        if (!path) continue;
         const { data, error } = await db.storage.from('student-ids').createSignedUrl(path, 60);
         if (error) { view.disabled = false; return say(error.message); }
         const img = el('img'); img.src = data.signedUrl; img.alt = label; img.style.objectFit = 'contain';
@@ -2051,7 +2040,7 @@ async function loadPeople(){
       }
       view.remove();
     };
-    if (person.ids_deleted_at) card.append(el('p', 'ID photos deleted on ' + new Date(person.ids_deleted_at).toLocaleDateString())); else card.append(view);
+    if (person.ids_deleted_at) card.append(el('p', 'ID photos deleted on ' + new Date(person.ids_deleted_at).toLocaleDateString())); else if (person.id_path || person.selfie_path) card.append(view); else card.append(el('p', person.verification_method === 'automatic' ? 'Approved automatically (no ID photo).' : 'No ID photo on file.'));
     const actions = { pending:[['Approve','approved'],['Reject','rejected']], approved:[['Suspend','suspended']], rejected:[['Approve','approved']], suspended:[['Restore','approved']] }[person.status];
     for (const [label, status] of actions) {
       const b = el('button', label);
@@ -2075,7 +2064,7 @@ $('purgeIds').onclick = async () => {
     if (!confirm('Permanently delete ID photos for ' + due.data.length + ' approved student(s)? This cannot be undone.')) return;
     const done = [];
     for (const p of due.data) {
-      const r = await db.storage.from('student-ids').remove([p.id_path, p.selfie_path]);
+      const r = await db.storage.from('student-ids').remove([p.id_path, p.selfie_path].filter(Boolean));
       if (r.error) { console.error('ID photo delete failed', p.id, r.error); continue; }
       done.push(p.id);
     }
