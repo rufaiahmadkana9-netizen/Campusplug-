@@ -4947,6 +4947,62 @@ $('verifyForm').onsubmit = e => {
 };
 obGo(1, false);
 
+// ---- CampusGPT: tiny loader. The chat itself lives in campusgpt.js and is fetched only when a student opens it from the menu.
+const CG_ICON = '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>';
+const CG_VER = '1';
+let cgMod = null, cgApi = null, cgShell = null, cgPrevBack = null, cgPushed = false, cgLoading = false;
+function cgShellCss(){
+  if (document.getElementById('cgx-css')) return;
+  const st = document.createElement('style'); st.id = 'cgx-css';
+  st.textContent = '.cgx{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:80;display:flex;flex-direction:column;background:var(--bg,#F8F9FA);color:var(--ink,#111418)}'
+    + '.cgx-top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;border-bottom:1px solid var(--line,rgba(128,128,128,.18));background:var(--glass,rgba(255,255,255,.8))}'
+    + '.cgx-top button{display:grid;place-items:center;width:44px;height:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;box-shadow:none;color:inherit}'
+    + '.cgx-top svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
+    + '.cgx-top b{font-size:18px;font-weight:800}.cgx-body{padding:18px;max-width:760px;width:100%;margin:0 auto}'
+    + '.cgx-sk{height:14px;border-radius:8px;margin:14px 0;background:linear-gradient(90deg,rgba(128,128,128,.12) 25%,rgba(128,128,128,.24) 37%,rgba(128,128,128,.12) 63%);background-size:400% 100%;animation:cgxsh 1.4s ease infinite}'
+    + '@keyframes cgxsh{0%{background-position:100% 50%}100%{background-position:0 50%}}'
+    + '.cgx-err{text-align:center;padding:30px 10px}.cgx-err p{margin:0 0 14px;color:var(--soft,#6B7280)}.cgx-err button{display:inline-flex;width:auto;min-height:44px;padding:0 18px;margin:0 4px;border:0;border-radius:12px;background:#046A38;box-shadow:none;color:#fff;font:inherit;font-weight:700}'
+    + '@media (prefers-reduced-motion:reduce){.cgx-sk{animation:none}}';
+  document.head.append(st);
+}
+function cgSkeleton(){
+  const s = el('div'); s.className = 'cgx'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'CampusGPT'); s.setAttribute('aria-modal', 'true');
+  const top = el('div'); top.className = 'cgx-top'; const b = el('button'); b.type = 'button'; b.setAttribute('aria-label', 'Back'); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>'; b.onclick = () => cgptClose(false);
+  const t = el('b', 'CampusGPT'); top.append(b, t);
+  const body = el('div'); body.className = 'cgx-body'; body.setAttribute('aria-busy', 'true');
+  for (let i = 0; i < 4; i++) { const k = el('div'); k.className = 'cgx-sk'; k.style.width = [60, 90, 75, 45][i] + '%'; body.append(k); }
+  s.append(top, body); return s;
+}
+function cgptClose(fromPop){
+  if (!cgShell) return;
+  try { if (cgApi) cgApi.destroy(); } catch (e) {}
+  cgShell.remove(); cgShell = null; cgApi = null;
+  if (cgPushed) {
+    cgPushed = false; const prev = cgPrevBack;
+    if (!fromPop && navDepth > 0) { navBack = null; addEventListener('popstate', () => { navBack = prev; }, { once: true }); history.back(); }
+    else navBack = prev;
+  }
+  try { $('menuBtn').focus({ preventScroll: true }); } catch (e) {}
+}
+async function openCampusGPT(){
+  if (cgShell || cgLoading) return;
+  cgLoading = true; cgShellCss(); say('');
+  const shell = cgSkeleton(); cgShell = shell; document.body.append(shell);
+  cgPrevBack = navBack;
+  try { history.pushState({ cp: 1 }, '', location.href); navDepth++; navBack = () => cgptClose(true); cgPushed = true; } catch (e) {}
+  try {
+    cgMod = cgMod || await import('./campusgpt.js?v=' + CG_VER);
+    if (cgShell !== shell) return;                      // the student already left
+    cgApi = cgMod.mount({ db, url: SUPABASE_URL, key: SUPABASE_KEY, isAdmin: isAdmin === true, close: () => cgptClose(false) }, shell);
+  } catch (e) {
+    if (cgShell !== shell) return;
+    let body = shell.querySelector('.cgx-body'); if (!body) { shell.replaceChildren(...cgSkeleton().children); body = shell.querySelector('.cgx-body'); } body.removeAttribute('aria-busy');
+    const box = el('div'); box.className = 'cgx-err'; box.append(el('p', 'CampusGPT could not load. Check your internet and try again.'));
+    const r = el('button', 'Try again'); r.type = 'button'; r.onclick = () => { cgptClose(false); setTimeout(openCampusGPT, 60); };
+    const c = el('button', 'Close'); c.type = 'button'; c.onclick = () => cgptClose(false); box.append(r, c); body.replaceChildren(box);
+  } finally { cgLoading = false; }
+}
+
 // ---------- About & Privacy sheet (opened from the small link under the login form) ----------
 (() => {
   const sh = $('aSheet'), link = $('aboutLink'); if (!sh || !link) return;
@@ -5096,6 +5152,7 @@ function drawerRow(ic, text, fn, danger){
 function fillDrawer(){
   if (!ICON.wallet) ICON.wallet = WL_ICON;
   if (!ICON.mappin) ICON.mappin = MAP_ICON.pin;
+  if (!ICON.sparkles) ICON.sparkles = CG_ICON;
   const head = $('drawerHead'), cached = profileCache.get(me);
   const paint = (name, handle) => {
     const av = face(name, me), nm = el('h3', name || 'Your account'); nm.className = 'dname';
@@ -5108,6 +5165,7 @@ function fillDrawer(){
     drawerRow('users', 'Communities', () => openGroups('mine')),
     drawerRow('bookmark', 'Bookmarks', () => openBookmarks()),
     drawerRow('bag', 'Saved items', () => $('savedBtn').click()),
+    drawerRow('sparkles', 'CampusGPT', () => openCampusGPT()),
     drawerRow('mappin', 'Campus Map', () => openCampusMap()),
     drawerRow('wallet', 'Wallet', () => openWallet()),
     drawerRow('gear', 'Settings', () => { say(''); openSettings(); }),
