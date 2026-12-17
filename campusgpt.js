@@ -303,6 +303,21 @@ export function mount(ctx, root) {
     return (j && j.error) || 'CampusGPT could not answer right now. Please try again.';
   };
 
+  const techOf = (e) => ((e && (e.name || 'Error')) + ': ' + ((e && e.message) || '')).slice(0, 140);
+  async function viaInvoke(text, retry) {   // backup route: the same method CampusPlug Live uses (no word-by-word streaming)
+    try {
+      const r = await db.functions.invoke('campusgpt-chat', { body: { message: text, mode: S.mode, conversation_id: S.conv, retry: !!retry, stream: false } });
+      if (!r.error && r.data && typeof r.data.reply === 'string' && r.data.reply) return { ok: true, d: r.data };
+      if (r.error) {
+        let j = null, st = 0; try { st = r.error.context.status; j = await r.error.context.json(); } catch (e) { /* no body */ }
+        if (j && j.conversation_id) S.conv = j.conversation_id;
+        if (j || st) return { failed: { text: reasonMsg(j, st), code: j && j.code } };
+        return { net: techOf(r.error) };
+      }
+    } catch (e) { return { net: techOf(e) }; }
+    return { net: 'no reply in response' };
+  }
+
   async function go(text, retry) {
     text = (text || '').trim(); if (!text || S.busy || dead) return;
     if (S.st && S.st.state === 'ok' && S.st.used >= S.st.limit) { quota(); return; }
@@ -344,7 +359,13 @@ export function mount(ctx, root) {
     } catch (e) {
       if (e && e.name === 'AbortError') { /* the student pressed Stop, or left */ }
       else if (e && e.code === 'auth') failed = { text: 'Please sign in again.' };
-      else if (!acc) failed = { text: httpDone ? 'The connection dropped. Please try again.' : (navigator.onLine === false ? 'No connection. Check your internet and try again.' : 'Could not reach CampusGPT. Please try again in a moment.' + (ctx.isAdmin ? ' (Admin: check that the campusgpt-chat function is deployed with Verify JWT switched off.)' : '')), retry: true };
+      else if (!acc) {
+        const tech1 = techOf(e);
+        const fb = httpDone ? null : await viaInvoke(text, retry);
+        if (fb && fb.ok) { S.conv = fb.d.conversation_id || S.conv; acc = fb.d.reply; gotDone = true; if (S.st) S.st.used = fb.d.used || S.st.used + 1; }
+        else if (fb && fb.failed) failed = fb.failed;
+        else failed = { text: httpDone ? 'The connection dropped. Please try again.' : (navigator.onLine === false ? 'No connection. Check your internet and try again.' : 'Could not reach CampusGPT. Please try again in a moment.'), retry: true, tech: tech1 + (fb && fb.net ? ' | backup: ' + fb.net : '') };
+      }
       else srvErr = 'The reply was cut short. What you see was saved.';
     }
     if (raf) cancelAnimationFrame(raf);
@@ -353,7 +374,7 @@ export function mount(ctx, root) {
       ai.r.remove();
       if (!acc && !failed && ctl.signal.aborted) { if (S.st && !S.conv) { /* stopped before anything arrived */ } quota(); say('Stopped'); input.focus({ preventScroll: true }); return; }
       const f = failed || { text: srvErr || 'CampusGPT could not answer right now. Please try again.' };
-      const er = h('div', 'cg-err'); er.setAttribute('role', 'alert'); er.append(h('div', '', f.text));
+      const er = h('div', 'cg-err'); er.setAttribute('role', 'alert'); er.append(h('div', '', f.text)); if (f.tech) { const t = h('div', 'cg-msg', 'Details: ' + f.tech); t.style.wordBreak = 'break-word'; er.append(t); }
       if (f.code !== 'limit' && f.code !== 'global_limit' && f.code !== 'disabled' && f.code !== 'not_eligible' && f.code !== 'restricted' && f.code !== 'needs_tick') {
         const rb = h('button', 'cg-sm'); rb.type = 'button'; rb.append(icon('retry'), h('span', '', 'Try again')); rb.onclick = () => { er.remove(); go(S.pending.text, true); }; er.append(rb);
       } else if (f.code === 'limit' && S.st) { S.st.used = S.st.limit; setBlocked(); }
