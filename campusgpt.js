@@ -344,7 +344,7 @@ export function mount(ctx, root) {
     } catch (e) {
       if (e && e.name === 'AbortError') { /* the student pressed Stop, or left */ }
       else if (e && e.code === 'auth') failed = { text: 'Please sign in again.' };
-      else if (!acc) failed = { text: httpDone ? 'The connection dropped. Please try again.' : 'No connection. Check your internet and try again.', retry: true };
+      else if (!acc) failed = { text: httpDone ? 'The connection dropped. Please try again.' : (navigator.onLine === false ? 'No connection. Check your internet and try again.' : 'Could not reach CampusGPT. Please try again in a moment.' + (ctx.isAdmin ? ' (Admin: check that the campusgpt-chat function is deployed with Verify JWT switched off.)' : '')), retry: true };
       else srvErr = 'The reply was cut short. What you see was saved.';
     }
     if (raf) cancelAnimationFrame(raf);
