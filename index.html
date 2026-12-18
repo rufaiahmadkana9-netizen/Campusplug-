@@ -1108,6 +1108,12 @@ html[data-glass=performance] #send:not(.recording) .round,html[data-glass=perfor
 #lb .lbb.r{left:auto;right:12px}
 #lb .lbb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){.msg.new{animation:none}}
+/* with a wallpaper the glass lets it show through */
+html[data-theme=dark] #thread.hasWall .bar #threadBack,html[data-theme=dark] #thread.hasWall .tpill,html[data-theme=dark] #thread.hasWall .bar #threadWho{background:rgba(24,24,27,.42)}
+html[data-theme=dark] #thread.hasWall #send:not(.recording) .round,html[data-theme=dark] #thread.hasWall #send:not(.recording) input#text{background:rgba(24,24,27,.42)!important}
+html[data-theme=light] #thread.hasWall .bar #threadBack,html[data-theme=light] #thread.hasWall .tpill,html[data-theme=light] #thread.hasWall .bar #threadWho{background:rgba(255,255,255,.5)}
+html[data-theme=light] #thread.hasWall #send:not(.recording) .round,html[data-theme=light] #thread.hasWall #send:not(.recording) input#text{background:rgba(255,255,255,.55)!important}
+#thread.hasWall .bar #threadBack,#thread.hasWall .tpill,#thread.hasWall .bar #threadWho,#thread.hasWall #send:not(.recording) .round,#thread.hasWall #send:not(.recording) input#text{-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%)}
 </style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
