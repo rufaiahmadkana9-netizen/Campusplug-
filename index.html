@@ -4949,7 +4949,7 @@ obGo(1, false);
 
 // ---- CampusGPT: tiny loader. The chat itself lives in campusgpt.js and is fetched only when a student opens it from the menu.
 const CG_ICON = '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/>';
-const CG_VER = '3';
+const CG_VER = '5';
 let cgMod = null, cgApi = null, cgShell = null, cgPrevBack = null, cgPushed = false, cgLoading = false;
 function cgShellCss(){
   if (document.getElementById('cgx-css')) return;
@@ -4962,6 +4962,7 @@ function cgShellCss(){
     + '.cgx-sk{height:14px;border-radius:8px;margin:14px 0;background:linear-gradient(90deg,rgba(128,128,128,.12) 25%,rgba(128,128,128,.24) 37%,rgba(128,128,128,.12) 63%);background-size:400% 100%;animation:cgxsh 1.4s ease infinite}'
     + '@keyframes cgxsh{0%{background-position:100% 50%}100%{background-position:0 50%}}'
     + '.cgx-err{text-align:center;padding:30px 10px}.cgx-err p{margin:0 0 14px;color:var(--soft,#6B7280)}.cgx-err button{display:inline-flex;width:auto;min-height:44px;padding:0 18px;margin:0 4px;border:0;border-radius:12px;background:#046A38;box-shadow:none;color:#fff;font:inherit;font-weight:700}'
+    + 'html[data-theme=dark] .cgx{background:#141716}@media (prefers-color-scheme:dark){html:not([data-theme=light]) .cgx{background:#141716}}'
     + '@media (prefers-reduced-motion:reduce){.cgx-sk{animation:none}}';
   document.head.append(st);
 }
