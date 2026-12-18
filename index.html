@@ -1046,7 +1046,69 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 #verifyForm .obagree{display:flex;align-items:flex-start;gap:12px;margin:8px 0}#verifyForm .obagree input{flex:none;width:22px;height:22px;min-height:0;margin:2px 0 0}#verifyForm .obagree p{margin:0;font-size:14px;line-height:1.4}#verifyForm .obagree .text-link{display:inline;min-height:0;padding:0;line-height:inherit;text-decoration:underline;font-size:inherit}
 #verifyForm .obpick{border:1px solid var(--border-subtle,rgba(128,128,128,.35));color:var(--text-primary)}
 .note{border-left:3px solid transparent}.note.new{border-left-color:#F2A93B}.note>button:first-child{display:flex;align-items:center;gap:10px}.note .nav{flex:none;width:40px;height:40px}.note .ntxt{min-width:0;flex:1}
-.note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}</style></head><body class="intro">
+.note .nline{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}/* ---- chat look, phase 1 ---- */
+#wall{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;pointer-events:none}
+#wall::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+html[data-theme=dark] #wall::after{background:rgba(0,0,0,.42)}
+#thread:not(.hasWall) #wall{display:none}
+#bubbles{position:relative;z-index:1;margin:0 -10px;padding:0 10px}
+#thread .bar{justify-content:flex-start;gap:8px}
+#thread .bar #threadBack,#thread .tpill,#thread .bar #threadWho{border:1px solid var(--bar-edge);background:var(--bar-bg);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 20px rgba(0,0,0,.1)}
+html[data-theme=dark] #thread .bar #threadBack,html[data-theme=dark] #thread .tpill,html[data-theme=dark] #thread .bar #threadWho{border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 20px rgba(0,0,0,.25)}
+#thread .bar #threadBack{position:static;flex:none;width:44px;min-height:44px;height:44px}
+#thread .bar #threadWho{flex:1 1 auto;min-width:0;max-width:none;justify-content:flex-start;padding:4px 16px 4px 4px;text-align:left}
+#threadWho>span:last-child{min-width:0}#threadWho strong,#threadWho small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#threadWho strong{font-size:17px;font-weight:800}
+#thread .tpill{flex:none;display:flex;align-items:center;gap:2px;height:44px;padding:0 3px;border-radius:999px}
+#thread .tpill button{display:grid;place-items:center;width:40px;min-height:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--ink)}
+#thread .tpill button:active{background:var(--fill)}
+#thread .tpill .i,.tpill svg{width:22px;height:22px}
+/* bubbles */
+.msg{position:relative;display:flow-root;max-width:80%;padding:8px 12px 7px 14px;border-radius:20px 20px 20px 4px}
+.msg.mine{border-radius:20px 20px 4px 20px;background:linear-gradient(180deg,#22784A,#1B6540);color:#fff}
+html[data-theme=dark] .msg:not(.mine):not(.photo){background:rgba(28,28,30,.88);color:#fff}
+html[data-theme=light] .msg:not(.mine):not(.photo){background:rgba(255,255,255,.94);color:#111418;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg.photo{padding:0;background:none!important;border-radius:0;box-shadow:none!important}
+.mrow.last .msg:not(.photo)::after{content:"";position:absolute;bottom:0;left:-9px;width:10px;height:16px;background:inherit;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M10 0C10 9 7 14 0 16H10z'/%3E%3C/svg%3E") no-repeat center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M10 0C10 9 7 14 0 16H10z'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.mrow.last .msg.mine:not(.photo)::after{left:auto;right:-9px;transform:scaleX(-1)}
+.msg .ts{float:right;display:inline-flex;align-items:center;gap:3px;margin:9px -2px -3px 12px;font-size:11px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.7}
+.msg .tick{display:inline-flex}.msg .tick svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.msg.mine .tick.seen{color:#9fe8ff;opacity:1}
+.msg .voice~.ts{float:none;display:flex;justify-content:flex-end;margin:2px 0 0}
+.msg.photo .ts{position:absolute;right:8px;bottom:8px;float:none;margin:0;padding:3px 8px;border-radius:99px;background:rgba(0,0,0,.52);color:#fff;opacity:1}
+.msg img.ph{display:block;width:min(260px,72vw);aspect-ratio:4/5;max-height:340px;min-height:0;border-radius:18px;border:0;object-fit:cover;background:var(--fill);cursor:zoom-in}
+.prow{display:flex;align-items:center;gap:8px;max-width:100%}
+.shbtn{flex:none;display:grid;place-items:center;width:40px;min-height:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(120,120,128,.55);color:#fff;box-shadow:none}
+.shbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mrow{margin-bottom:3px}.mrow.last{margin-bottom:9px}
+#thread.hasWall .day,#thread.hasWall #threadHead{padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.42);color:#fff}
+/* floating composer */
+#send{padding:0;border:0;border-radius:0;background:none;box-shadow:none;gap:8px;margin:8px 0 calc(10px + env(safe-area-inset-bottom))}
+html[data-theme] #send{-webkit-backdrop-filter:none;backdrop-filter:none}
+#send:not(.recording) .round,#send:not(.recording) input#text{border:1px solid var(--send-edge);background:var(--send-bg)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),var(--send-shadow)!important}
+#send:not(.recording) input#text{min-height:46px;border-radius:23px;padding:0 16px;font-size:16px;color:var(--ink)}
+#send #attach,#send #cam{color:var(--ink)!important}
+#send:not(.recording) #mic,#send:not(.recording) #go{background:#1E6F44!important;color:#fff!important;border-color:transparent}
+#send.recording{padding:8px;border:1px solid var(--send-edge);border-radius:28px;background:var(--send-bg);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--send-shadow)}
+html[data-glass=performance] #send:not(.recording) .round,html[data-glass=performance] #send:not(.recording) input#text,html[data-glass=performance] #thread .bar #threadBack,html[data-glass=performance] #thread .tpill,html[data-glass=performance] #thread .bar #threadWho{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* wallpaper sheet + photo viewer */
+#wallSheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end}
+#wallSheet .wscrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#wallSheet .wpanel{position:relative;width:100%;max-width:520px;margin:0 auto;padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+#wallSheet h3{margin:0 0 12px;font-size:18px}
+#wallSheet .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+#wallSheet .wsw{display:block;width:100%;height:72px;min-height:72px;margin:0;padding:0;border:2px solid transparent;border-radius:14px;box-shadow:none}
+#wallSheet .wsw[aria-pressed=true]{border-color:#1E6F44;outline:2px solid #fff;outline-offset:-5px}
+#wallSheet .wbtn{display:flex;width:100%;min-height:48px;margin:8px 0 0;justify-content:center;align-items:center;border-radius:14px;background:#1E6F44;color:#fff;font-weight:700;box-shadow:none}
+#wallSheet .wbtn.alt{background:var(--fill);color:var(--ink)}
+#wallSheet .wnote{margin:10px 0 0;font-size:13px;color:var(--soft);min-height:18px}
+#lb{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.95)}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;touch-action:pinch-zoom;border-radius:0;border:0;min-height:0;width:auto}
+#lb .lbb{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;display:grid;place-items:center;width:44px;min-height:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:rgba(120,120,128,.5);color:#fff;box-shadow:none}
+#lb .lbb.r{left:auto;right:12px}
+#lb .lbb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.msg.new{animation:none}}
+</style></head><body class="intro">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="lgBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3BE0A5" stop-opacity=".9"/><stop offset=".55" stop-color="#0E8A5A" stop-opacity=".78"/><stop offset="1" stop-color="#075A3A" stop-opacity=".86"/></linearGradient>
 <linearGradient id="lgRim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient>
@@ -1207,16 +1269,20 @@ html[data-theme=dark] .mapbadge.ok{color:#4ade80}
 <div class="pad"><label for="chatSearch" class="vh">Search chats</label><div class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="chatSearch" type="search" placeholder="Search" autocomplete="off"></div></div>
 <div id="chatList"></div></section>
 <div id="thread" hidden>
+<div id="wall" aria-hidden="true"></div>
 <div class="bar">
 <button id="threadBack" class="round" aria-label="Back to chats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button id="threadWho" aria-label="View profile"></button>
+<div id="threadTools" class="tpill"><button type="button" id="wallBtn" aria-label="Chat wallpaper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button></div>
 </div>
 <div id="threadHead"></div>
 <div id="bubbles" aria-live="polite"></div>
 <form id="send">
-<button type="button" id="attach" class="round" aria-label="Send a photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></button>
+<button type="button" id="attach" class="round" aria-label="Send a photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <input id="photoPick" type="file" accept="image/*" hidden>
 <input id="text" aria-label="Message" placeholder="Message" maxlength="1000" autocomplete="off" enterkeyhint="send">
+<button type="button" id="cam" class="round" aria-label="Take a photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></button>
+<input id="camPick" type="file" accept="image/*" capture="environment" hidden>
 <button id="go" class="round" aria-label="Send" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <button type="button" id="mic" class="round" aria-label="Record a voice message"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4"/></svg></button>
 <button type="button" id="recCancel" class="round" aria-label="Cancel recording" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
@@ -2311,7 +2377,7 @@ async function openThread(id, draft){
   let chat = chatRows.find(c => c.id === id);
   if (!chat) { const error = await refreshChats(); if (error) return say(error.message); chat = chatRows.find(c => c.id === id); }
   if (!chat) return say('This chat is not available.');
-  dropRec(); show('thread'); current = id; other = chat.other; say(''); drawn = null;
+  dropRec(); show('thread'); current = id; other = chat.other; say(''); drawn = null; applyWall(id);
   { const t = $('thread'); t.classList.remove('enter'); void t.offsetWidth; t.classList.add('enter'); t.addEventListener('animationend', () => t.classList.remove('enter'), { once:true }); }
   const face = el('span', chat.other_name.slice(0, 1).toUpperCase()); face.className = 'face';
   const who = el('span'); who.append(el('strong', chat.other_name), el('small', 'View profile'));
@@ -2360,12 +2426,7 @@ function voicePlayer(getSrc, secs){
 }
 const clockTime = t => new Date(t).toLocaleTimeString('en-NG', { hour:'2-digit', minute:'2-digit' });
 function stamp(m){ return clockTime(m.created_at) + (m.sender === me ? (m.read_at ? ' · Seen' : ' · Sent') : ''); }
-function setMeta(wrap, m, show){
-  let meta = wrap.querySelector('.meta');
-  if (!show) { if (meta) meta.remove(); return; }
-  if (!meta) { meta = el('div'); meta.className = 'meta'; wrap.append(meta); }
-  meta.textContent = stamp(m);
-}
+function setMeta(wrap, m, show){ wrap.classList.toggle('last', !!show); const t = wrap.querySelector('.ts'); if (t) paintTs(t, m); }
 function messageSheet(){
   let sh = $('sheet'); if (sh) return sh;
   sh = el('div'); sh.id = 'sheet'; sh.hidden = true; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'Message options');
@@ -2399,11 +2460,12 @@ function makeBubble(m, fresh){
   wrap.className = 'mrow' + (mine ? ' mine' : '');
   bubble.className = 'msg' + (mine ? ' mine' : '') + (fresh ? ' new' : '') + (m.kind === 'image' ? ' photo' : '');
   if (m.kind === 'image') {
-    const img = el('img'); img.alt = 'Photo'; img.decoding = 'async';
-    signed(m.media_path).then(u => { if (u) { img.onload = () => { if (nearEnd()) stick(); }; img.src = u; img.onclick = e => { e.stopPropagation(); open(u, '_blank', 'noopener'); }; } else img.alt = 'Photo could not load'; });
+    const img = el('img'); img.alt = 'Photo'; img.decoding = 'async'; img.loading = 'lazy'; img.className = 'ph';
+    signed(m.media_path).then(u => { if (u) { img.onload = () => { if (img.naturalWidth) img.style.aspectRatio = img.naturalWidth + '/' + img.naturalHeight; if (nearEnd()) stick(); }; img.src = u; bubble.dataset.u = u; img.onclick = e => { e.stopPropagation(); openPhoto(u); }; } else img.alt = 'Photo could not load'; });
     bubble.append(img);
   } else if (m.kind === 'voice') bubble.append(voicePlayer(() => signed(m.media_path), m.seconds));
   else bubble.append(el('span', m.body));
+  bubble.append(tsEl(m));
   if (mine) {
     const hint = el('span', ' Press Enter for message options.'); hint.className = 'vh'; bubble.append(hint);
     bubble.tabIndex = 0; bubble.setAttribute('aria-haspopup', 'dialog');
@@ -2414,7 +2476,8 @@ function makeBubble(m, fresh){
     bubble.addEventListener('contextmenu', e => { e.preventDefault(); messageOptions(m, bubble); });
     bubble.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === bubble) { e.preventDefault(); messageOptions(m, bubble); } });
   }
-  wrap.append(bubble); return wrap;
+  if (m.kind === 'image' && canShareFiles) { const pr = el('div'); pr.className = 'prow'; const sb = shareBtn(bubble); if (mine) pr.append(sb, bubble); else pr.append(bubble, sb); wrap.append(pr); } else wrap.append(bubble);
+  return wrap;
 }
 // One scroll-to-latest per frame, only on request; never while the reader is up in the history.
 let stickRaf = 0;
@@ -2499,11 +2562,11 @@ function typed(){
   if ($('text').value.trim()) {
     if (Date.now() - lastTrack > 2500) tell(true);
     clearTimeout(typingOff); typingOff = setTimeout(() => tell(false), 3000);
-  } const has = !!$('text').value.trim(); $('go').hidden = !has; $('mic').hidden = has; }
+  } const has = !!$('text').value.trim(); $('go').hidden = !has; $('mic').hidden = has; $('cam').hidden = has; }
 $('text').oninput = typed;
 $('attach').onclick = () => $('photoPick').click();
-$('photoPick').onchange = async () => {
-  const file = $('photoPick').files[0]; $('photoPick').value = '';
+const sendPicked = async inp => {
+  const file = inp.files[0]; inp.value = '';
   if (!file) return;
   say('Sending photo...');
   const out = await shrink(file, true, 1200, false);   // chat photos stay JPEG (the chat bucket only accepts JPEG)
@@ -2511,11 +2574,14 @@ $('photoPick').onchange = async () => {
   if (out.size > 5e6) return say('That photo is too big.');
   await sendMedia(out, 'jpg', 'image/jpeg', 'image', null);
 };
+$('photoPick').onchange = () => sendPicked($('photoPick'));
+$('camPick').onchange = () => sendPicked($('camPick'));
+$('cam').onclick = () => $('camPick').click();
 let rec = null;
 function recUi(state){
   const live = state === 'live', prev = state === 'preview';
   $('send').classList.toggle('recording', live || prev);
-  for (const id of ['attach', 'text']) $(id).hidden = live || prev;
+  for (const id of ['attach', 'text', 'cam']) $(id).hidden = live || prev;
   $('go').hidden = true; $('mic').hidden = live || prev;
   if (!live && !prev) typed();
   $('recCancel').hidden = !(live || prev); $('recLive').hidden = !live; $('recStop').hidden = !live;
@@ -5002,6 +5068,109 @@ async function openCampusGPT(){
     const r = el('button', 'Try again'); r.type = 'button'; r.onclick = () => { cgptClose(false); setTimeout(openCampusGPT, 60); };
     const c = el('button', 'Close'); c.type = 'button'; c.onclick = () => cgptClose(false); box.append(r, c); body.replaceChildren(box);
   } finally { cgLoading = false; }
+}
+
+// ---- Chat look (phase 1): wallpaper, in-app photo viewer, photo share, delivery ticks
+const TICK1 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const TICK2 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1.5 12.5 4.5 4.5L15.5 7.5"/><path d="m10.5 16.5 1.2 1.2L21.5 7.5"/></svg>';
+function paintTs(s, m){
+  s.replaceChildren(document.createTextNode(clockTime(m.created_at)));
+  if (m.sender === me) {
+    const t = document.createElement('span'); t.className = 'tick' + (m.read_at ? ' seen' : ''); t.setAttribute('role', 'img'); t.setAttribute('aria-label', m.read_at ? 'Seen' : 'Sent');
+    t.innerHTML = m.read_at ? TICK2 : TICK1; s.append(t);
+  }
+}
+function tsEl(m){ const s = document.createElement('span'); s.className = 'ts'; paintTs(s, m); return s; }
+const WALLS = [
+  ['Teal dusk', 'linear-gradient(160deg,#3f7580 0%,#2c5560 45%,#173039 100%)'],
+  ['Forest', 'linear-gradient(160deg,#3a7556 0%,#21493a 55%,#112a1f 100%)'],
+  ['Midnight', 'linear-gradient(160deg,#27345f 0%,#141c3d 60%,#090d22 100%)'],
+  ['Sand', 'linear-gradient(160deg,#e0cba8 0%,#bf9f70 55%,#8f7449 100%)'],
+  ['Rose', 'linear-gradient(160deg,#c47585 0%,#8f4a63 55%,#5a2a43 100%)'],
+  ['Slate', 'linear-gradient(160deg,#6a7781 0%,#434e56 55%,#262d33 100%)'],
+];
+function readWall(id){ try { return JSON.parse(localStorage.getItem('cpWall:' + id) || 'null'); } catch { return null; } }
+function writeWall(id, w){ try { if (w) localStorage.setItem('cpWall:' + id, JSON.stringify(w)); else localStorage.removeItem('cpWall:' + id); return true; } catch { return false; } }
+function applyWall(id){
+  const w = readWall(id); let css = '';
+  if (w && WALLS[w.g]) css = WALLS[w.g][1];
+  else if (w && typeof w.d === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(w.d)) css = 'url("' + w.d + '")';
+  $('wall').style.backgroundImage = css; $('thread').classList.toggle('hasWall', !!css);
+}
+async function wallFromFile(file){
+  const u = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+    for (const [max, q] of [[1000, .72], [800, .65], [600, .6]]) {
+      const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * s)); c.height = Math.max(1, Math.round(img.naturalHeight * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      const d = c.toDataURL('image/jpeg', q); if (d.length < 900000) return d;
+    }
+    return null;
+  } finally { URL.revokeObjectURL(u); }
+}
+function openWallSheet(){
+  const old = $('wallSheet'); if (old) old.remove();
+  const id = current, sh = el('div'); sh.id = 'wallSheet'; sh.setAttribute('role', 'dialog'); sh.setAttribute('aria-modal', 'true'); sh.setAttribute('aria-label', 'Chat wallpaper');
+  const scrim = el('div'), panel = el('div'), grid = el('div'), note = el('p', 'Saved on this phone only.'), msg = el('p'); scrim.className = 'wscrim'; panel.className = 'wpanel'; grid.className = 'wgrid'; note.className = 'wnote'; msg.className = 'wnote'; msg.setAttribute('role', 'status');
+  const close = () => { sh.remove(); const b = $('wallBtn'); if (b) b.focus({ preventScroll: true }); };
+  const cur = readWall(id);
+  WALLS.forEach(([name, css], i) => { const b = el('button'); b.type = 'button'; b.className = 'wsw'; b.style.background = css; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', String(!!cur && cur.g === i)); b.onclick = () => { if (!writeWall(id, { g: i })) { msg.textContent = 'This phone could not save it.'; return; } applyWall(id); close(); }; grid.append(b); });
+  const pick = el('input'); pick.type = 'file'; pick.accept = 'image/*'; pick.hidden = true;
+  const photo = el('button', 'Choose a photo'), none = el('button', 'No wallpaper'), done = el('button', 'Close'); photo.type = none.type = done.type = 'button'; photo.className = 'wbtn'; none.className = 'wbtn alt'; done.className = 'wbtn alt';
+  photo.onclick = () => pick.click();
+  pick.onchange = async () => {
+    const f = pick.files[0]; pick.value = ''; if (!f) return; msg.textContent = 'Preparing…';
+    let d = null; try { d = await wallFromFile(f); } catch { d = null; }
+    if (!d) { msg.textContent = 'Could not use that photo. Try another one.'; return; }
+    if (!writeWall(id, { d })) { msg.textContent = 'This phone has no room to save it. Try a built-in one.'; return; }
+    applyWall(id); close();
+  };
+  none.onclick = () => { writeWall(id, null); applyWall(id); close(); };
+  scrim.onclick = done.onclick = close;
+  panel.append(el('h3', 'Chat wallpaper'), grid, photo, none, note, msg, done, pick); sh.append(scrim, panel); document.body.append(sh);
+  sh.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key === 'Tab') { const f = [...sh.querySelectorAll('button')]; const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+  });
+  grid.firstChild.focus({ preventScroll: true });
+}
+$('wallBtn').onclick = openWallSheet;
+
+// Photos open in the app (not a new browser tab); Share only where this phone can really share a picture file.
+const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(['x'], 'a.jpg', { type: 'image/jpeg' })] })); } catch { return false; } })();
+async function shareImage(url){
+  try {
+    const b = await (await fetch(url)).blob(), f = new File([b], 'campusplug-photo.jpg', { type: b.type || 'image/jpeg' });
+    if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else say('This phone cannot share that photo.');
+  } catch (e) { if (!e || e.name !== 'AbortError') say('Could not share this photo.'); }
+}
+const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4 6 6-6 6"/><path d="M21 10H9a6 6 0 0 0-6 6v3"/></svg>';
+function shareBtn(bubble){
+  const b = el('button'); b.type = 'button'; b.className = 'shbtn'; b.setAttribute('aria-label', 'Share photo'); b.innerHTML = SHARE_ICON;
+  b.onclick = e => { e.stopPropagation(); if (bubble.dataset.u) shareImage(bubble.dataset.u); else say('The photo is still loading.'); };
+  return b;
+}
+let lbEl = null, lbPrev = null, lbPushed = false;
+function closePhoto(fromPop){
+  if (!lbEl) return;
+  lbEl.remove(); lbEl = null; document.removeEventListener('keydown', lbKey);
+  if (lbPushed) {
+    lbPushed = false; const prev = lbPrev;
+    if (!fromPop && navDepth > 0) { navBack = null; addEventListener('popstate', () => { navBack = prev; }, { once: true }); history.back(); }
+    else navBack = prev;
+  }
+}
+function lbKey(e){ if (e.key === 'Escape') { e.preventDefault(); closePhoto(false); } }
+function openPhoto(url){
+  if (lbEl) return;
+  const lb = el('div'), img = el('img'), x = el('button'); lbEl = lb; lb.id = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo');
+  img.alt = 'Photo'; img.src = url; x.type = 'button'; x.className = 'lbb'; x.setAttribute('aria-label', 'Close photo'); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  x.onclick = () => closePhoto(false); lb.onclick = e => { if (e.target === lb) closePhoto(false); }; lb.append(img, x);
+  if (canShareFiles) { const s = el('button'); s.type = 'button'; s.className = 'lbb r'; s.setAttribute('aria-label', 'Share photo'); s.innerHTML = SHARE_ICON; s.onclick = () => shareImage(url); lb.append(s); }
+  document.body.append(lb); document.addEventListener('keydown', lbKey); x.focus({ preventScroll: true });
+  lbPrev = navBack; try { history.pushState({ cp: 1 }, '', location.href); navDepth++; navBack = () => closePhoto(true); lbPushed = true; } catch (e) {}
 }
 
 // ---------- About & Privacy sheet (opened from the small link under the login form) ----------
