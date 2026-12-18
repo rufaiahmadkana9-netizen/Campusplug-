@@ -370,6 +370,7 @@ export function mount(ctx, root) {
   }
   function paintMd(body, text, streaming) {
     // Draw off-screen, then swap in only the blocks that changed, so finished paragraphs and tables are not rebuilt (no flicker, table scroll kept).
+    text = String(text).replace(/\u3010[^\u3011]*(\u3011|$)/g, '');   // stray citation marks some AI models invent, such as 【1†L1-L3】
     const tmp = h('div'); renderInto(tmp, text, copyFn);
     if (streaming) { const c = h('span', 'cg-cur'); c.setAttribute('aria-hidden', 'true'); const l = tmp.lastElementChild; (l && /^(P|LI|H2|H3|H4|H5)$/.test(l.tagName) ? l : tmp).append(c); }
     const nw = [...tmp.children], old = [...body.children];
