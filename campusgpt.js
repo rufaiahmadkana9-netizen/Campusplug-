@@ -63,7 +63,6 @@ html[data-theme=dark] .cg{--cg-bg:#141716;--cg-surface:#1E2220;--cg-border:rgba(
 @keyframes cgblink{50%{opacity:0}}
 .cg-dots{display:inline-flex;gap:5px;padding:9px 0}
 .cg-dots i{width:7px;height:7px;border-radius:50%;background:var(--cg-soft);animation:cgdot 1.2s ease-in-out infinite}
-.cg-dots b{align-self:center;margin-left:8px;font-weight:500;font-size:13.5px;color:var(--cg-soft)}
 .cg-dots i:nth-child(2){animation-delay:.15s}.cg-dots i:nth-child(3){animation-delay:.3s}
 @keyframes cgdot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
 .cg-act{display:flex;gap:2px;margin:4px 0 0 -10px;min-height:0}
@@ -370,7 +369,6 @@ export function mount(ctx, root) {
   }
   function paintMd(body, text, streaming) {
     // Draw off-screen, then swap in only the blocks that changed, so finished paragraphs and tables are not rebuilt (no flicker, table scroll kept).
-    text = String(text).replace(/\u3010[^\u3011]*(\u3011|$)/g, '');   // stray citation marks some AI models invent, such as 【1†L1-L3】
     const tmp = h('div'); renderInto(tmp, text, copyFn);
     if (streaming) { const c = h('span', 'cg-cur'); c.setAttribute('aria-hidden', 'true'); const l = tmp.lastElementChild; (l && /^(P|LI|H2|H3|H4|H5)$/.test(l.tagName) ? l : tmp).append(c); }
     const nw = [...tmp.children], old = [...body.children];
@@ -453,7 +451,6 @@ export function mount(ctx, root) {
             let ev; try { ev = JSON.parse(line.slice(5)); } catch (e) { continue; }
             if (ev.type === 'meta') { S.conv = ev.conversation_id || S.conv; if (S.st) { S.st.used = ev.used; S.st.limit = ev.limit; } }
             else if (ev.type === 'delta') { acc += ev.text; if (!raf) raf = requestAnimationFrame(paint); }
-            else if (ev.type === 'status') { if (!acc && !sk.querySelector('b') && typeof ev.text === 'string') { sk.append(h('b', '', ev.text.slice(0, 40))); say(ev.text.slice(0, 40)); } }
             else if (ev.type === 'done') gotDone = true;
             else if (ev.type === 'error') srvErr = ev.message || 'CampusGPT could not answer right now. Please try again.';
           }
